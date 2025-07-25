@@ -1,93 +1,190 @@
 # FateSeqNN
 
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand).
 
 
-## Getting started
+It consists of 3  major components ([doc](doc/) only contains images for documentation):
+* [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol and in the corresponding article (in writing).
+* [GLOW](GLOW/README.md): GUI for Live-cell Observation Workflow containing all the scripts to use our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch Cell-event pipeline in parallel on a SLURM cluster. Additional tools allow users to manually correct the death time and rerun interactive report generation with custom options.
+* [ScPARK](ScPARK/README.md): Single-cell Phenotyping and Automated Report Kit containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+* [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
+cell death within the same live-cell experiment, operating on time-lapse movies
+to perform cell segmentation, tracking, and feature extraction. It has to be installed from a different Gitlab repository (see [Installation Instructions](#installation-instructions)).
+* [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
+* [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
+data aggregation, and report generation. In trajectory analysis, various
+filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
+of choice, usually the FRET ratio. Smoothed trajectories are then modeled and
+model parameter k and the maximum slope are calculated; these are used for
+identify outliers indicative of drug-sensitive and drug-tolerant cells.
+Data aggregation involves reading the JSON files per film and aggregating into
+one pkl file of FRET ratios per experiment, or aggregating into one npz file
+per experiment with morphological features that are used for the neural network. It also contains helpers to use our datasets with Matlab. Report generation operates on the pkl file of FRET ratios and produces an
+interactive report in HTML via Plotly and a static PDF report. Additional
+software generates a report for microdissection from the prediction (below) and
+from the json, tiff, and raw czi data.  
+* [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) consists of two separate modules. The
+[neural net](ScPARK/phenotype_prediction/easidrug_nn_model_train.py) software operates on a bevy
+of features extracted from the microscopy images, including FRET ratios,
+flourescence, and morphological characterisits. Earlier scripts predict cell
+fate based on the model parameters on FRET ratio calculated during post
+processing. Predictions are used as input to produce the microdissection report. This folrder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
+* [RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
+cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
+to calculate differential gene expression; results are plotted as heatmaps,
+volcano plots, and boxplots.
+* [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py) and [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) scripts during installation.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+Most scripts will display their usage when run with the `-h` flag, e.g.:
 ```
-cd existing_repo
-git remote add origin https://gitlab.inria.fr/jrxlab/fateseqnn.git
-git branch -M main
-git push -uf origin main
+source ~path/to/fateseqnn/fateseq_venv/bin/activate
+python ~path/to/fateseqnn/fateseq_venv/phenotype_prediction/test-and_predict/model_test.py -h
 ```
 
-## Integrate with your tools
+### Installation Instructions
 
-- [ ] [Set up project integrations](https://gitlab.inria.fr/jrxlab/fateseqnn/-/settings/integrations)
+1. **Ensure Python 3.10 is installed:**
+   Make sure you have Python 3.10 installed on your system. You can check your Python version by running:
+   ```sh
+   python --version
+   ```
+   If Python 3.10 is not installed, download and install it from the official [Python website](https://www.python.org/downloads/release/python-3100/).
 
-## Collaborate with your team
+2. **Clone the repository:**
+   ```sh
+   git clone https://gitlab.inria.fr/jrxlab/fateseqnn.git
+   cd fateseqnn
+   ```
+3. **Download database from Zenodo into fateseqnn/Database**
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+4. **Create a virtual environment and activate it:**
 
-## Test and Deploy
+   Linux and MacOSX:
+   ```sh
+   python -m venv fateseqnn_venv
+   source fateseqnn_venv/bin/activate
+   ```
+   Windows:
 
-Use the built-in continuous integration in GitLab.
+   Find the path to your Python executable, often at `C:\Users\%username%\AppData\Local\Programs\Python\Python36\python.exe`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+   Install `virtualenv` if it isn't already, then run
+   ```sh
+   pip install virtualenv
+   virtualenv --python C:\Path\To\Python\python.exe venv
+   ```
 
-***
+5. **Upgrade pip:**
+   ```sh
+   pip install --upgrade pip
+   ```
 
-# Editing this README
+6. **Install cell-event-pipeline in ScPARK folder:**
+```sh
+git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPARK/cell-events-pipeline
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+7. **(Optional) Install cell-events-pipeline requirements:**
+   The cell-events-pipeline pipeline requires tensorrt, which is not supported on MacOSX or Windows.
+   cell-events-pipeline has more specific requirements, so it should be installed first if using.
+   ```sh
+   pip install -r ScPARK/cell-events-pipeline/requirements.txt   
+   ```
+   Another option for cell-events-pipeline is to use the Docker, see the [README](cell-events-pipeline/README.md)  
 
-## Suggestions for a good README
+8. **Install the requirements:**
+   ```sh
+   pip install -r ScPARK/requirements.txt
+   ```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
+9. **Test the installation:**
+   ```sh
+   pytest ScPARK/tests -v --gpu
+   # Uncomment the below to test cell-events-pipeline
+   # You will need to specify the model file in tests/input_files/config.ini
+   #pytest tests --gpu
+   python GLOW/launch_cell_events_pipeline.py
+   ```
+   Please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline for more information on testing that portion of the pipeline.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Running FateSeq
+Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The cell-events-pipeline pipeline runs on a [SLURM cluster](https://slurm.schedmd.com/overview.html).
+if you run `launch_cell_event_pipeline.py` without a SLURM cluster, the necessary
+`config.ini` and `config_LCM_plot.ini` files will still be created, as will the SLURM script files. You can later run these
+via `sbatch <script>`.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+When you want to rerun the pipeline, having already run it once, create the new folder with the `metadata.xlsx` inside
+BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Installing FateSeq as a spyder project
+* Open Projects
+* New project
+* Click existing directory
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+![Screenshot of Spyder window after opening Projects](doc/images/open_new_project_existing_directory.png)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+* Modify Location to path_to_fateseq/fateseq/
+* Create
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+FateSeq project should appear to the left
 
-## License
-For open source projects, say how it is licensed.
+## Run a FateSeq .py scripts
+* Open the .py
+* Modify the pathways in the main section if necessary
+* Run (Ctrl + F5)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+If arguments need to be parse, before running:
+* Open Run
+* Open Configuration Per File (Ctrl + F6)
+* Tick "Run with custom configuration"
+* In **General Setting**, modify Command Line Option with the arguments
+
+## Testing
+Unit tests are set up for various tasks in [tests](ScPARK/tests) and continuous
+integration tests (CI/CD) are set up in Gitlab. Currently we have unit tests
+for analyzing trajectories and cell-events-pipeline; the latter is run via `pytest tests --gpu` on a GPU-enabled machine (i.e. not in CI).
+
+To test scripts in `GLOW`, run them and verify behavior.
+
+To test html outputs, use [Diffchecker](https://www.diffchecker.com/text-compare/)
+
+## Troubleshooting
+* Remember to check that the virtual environment is activated; unusual problems crop up when this is not the case.
+* When you run the pipeline, logs/ and scripts/ directories show you what was actually run; to re-run a script, simply
+navigate to the scripts directory, find the script you want to run (e.g. `readJsons_slurm_script.sh`) and type `sbatch readJsons_slurm_script.sh`
+* To check on jobs, type `squeue`. When something failed, you will see something like the below:
+   ```
+   JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+   9103   main     emailPlo   jrxlab PD       0:00      1 (DependencyNeverSatisfied)
+   ```
+   To further investigate, use the following command where the <jobid> is the first column of the above
+   `scontrol show job <jobid>`.  For the above this would be `scontrol show job 9103`.
+   That command gives output like the below (with other lines omitted):
+   ```
+   JobId=9103 JobName=emailPlotse=1G MinTmpDiskNode=0
+   UserId=jrxlab(1002) GroupId=jrxlab(1002) MCS_label=N/A
+   Priority=4294901674 Nice=0 Account=(null) QOS=normal
+   JobState=PENDING Reason=DependencyNeverSatisfied Dependency=afterok:9102(failed),afterok:9101(unfulfilled)
+   .
+   .
+   .
+   WorkDir=/home/jrxlab/Workspace/02-Analysed_data/Image_analysis/20231130_LCM_DLD_BB6_TRAIL
+   StdErr=/home/jrxlab/Workspace/02-Analysed_data/Image_analysis/20231130_LCM_DLD_BB6_TRAIL/log/emailPlots-9103.err
+   .
+   .
+  ```
+  Here we see that this job didn't launch due to another job, 9102, failing. We also see which directory
+  we were running in. To see the error, navigate to the log directory for that experiments
+
+  `cd /home/jrxlab/Workspace/02-Analysed_data/Image_analysis/20231130_LCM_DLD_BB6_TRAIL/log/`
+  Then look at the output of the failed job (remember, the failed job is 9102)
+
+  `cat *9102*`

@@ -1,0 +1,242 @@
+---- ---- ---- ---- DATE: 2025-07-25 ---- ---- ---- ----
+12:03:10(I) | Warning Interception: ON +00s :130.8MB
+12:03:13(I) | New handler "2025-07-25T12-03-13-544" with class "console_rich_handler_t" and level INFO +03s :784.5MB
+12:03:13(I) | Now Intercepting LOGs from: PIL, PIL.Image, PIL.ImageFile, PIL.PngImagePlugin, absl, aicsimageio, aicsimageio.aics_image, aicsimageio.metadata, aicsimageio.metadata.utils, aicsimageio.readers, aicsimageio.readers.array_like_reader, aicsimageio.readers.bfio_reader, aicsimageio.readers.czi_reader, aicsimageio.readers.ome_tiff_reader, aicsimageio.readers.sldy_reader, aicsimageio.readers.sldy_reader.sldy_image, asyncio, bfio, bfio.backends, bfio.backends.PythonReader, bfio.backends.PythonWriter, bfio.backends.ZarrReader, bfio.backends.ZarrWriter, bfio.bfio, bfio.bfio.BioReader, bfio.bfio.BioWriter, bfio.init, botocore, charset_normalizer, concurrent, concurrent.futures, dask, dask.sizeof, dill, fasteners, fasteners._utils, fasteners.process_lock, flexparser, fsspec, fsspec.local, h5py, h5py._conv, imageio, matplotlib, matplotlib._afm, matplotlib._constrained_layout, matplotlib._layoutgrid, matplotlib.artist, matplotlib.axes, matplotlib.axes._axes, matplotlib.axes._base, matplotlib.axis, matplotlib.backend_bases, matplotlib.category, matplotlib.colorbar, matplotlib.dates, matplotlib.dviread, matplotlib.figure, matplotlib.font_manager, matplotlib.gridspec, matplotlib.image, matplotlib.lines, matplotlib.mathtext, matplotlib.pyplot, matplotlib.style, matplotlib.style.core, matplotlib.texmanager, matplotlib.text, matplotlib.textpath, matplotlib.ticker, napari_plugin_engine, napari_plugin_engine.manager, networkx, networkx.utils, networkx.utils.backends, numcodecs, ome_zarr, ome_zarr.format, ome_zarr.io, ome_zarr.reader, pint, pint.util, pkg_resources, pkg_resources.extern, pkg_resources.extern.packaging, pkg_resources.extern.packaging.tags, py, requests, rich, root, setuptools, setuptools.config, setuptools.config._apply_pyprojecttoml, setuptools.config.pyprojecttoml, setuptools.extern, setuptools.extern.packaging, setuptools.extern.packaging.tags, tensorflow, tqdm, tqdm.cli, urllib3, urllib3.connection, urllib3.connectionpool, urllib3.poolmanager, urllib3.response, urllib3.util, urllib3.util.retry, xarray, xarray.backends, xarray.backends.common, xmlschema, xsdata, xsdata.logger +03s :784.5MB
+12:03:13(I) | READING PIPELINE CONFIGURATION @ run_pipeline:<module>:61 +03s :784.5MB
+12:03:13(I) | New handler "2025-07-25T12-03-13-552" with class "file_handler_t" and level INFO +03s :785.3MB
+12:03:13(W) | /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseq_venv/lib/python3.10/site-packages/logger_36/task/inspection.py:64: UserWarning: The '__version__' attribute is deprecated and will be removed in MarkupSafe 3.1. Use feature detection, or `importlib.metadata.version("markupsafe")`, instead.
+  version = getattr(module, "__version__", "?").strip()
+ @ warnings:_showwarnmsg:109 +03s :786.9MB
+12:03:13(I) | SYSTEM DETAILS +03s :786.9MB
+                                   Node: CellEmax
+                                Machine: x86_64
+                              Processor: 
+                           Architecture: ('64bit', 'ELF')
+                                 System: Linux
+                                Release: 5.10.0-26-amd64
+                                Version: #1 SMP Debian 5.10.197-1 (2023-09-29)
+                               Platform: Linux-5.10.0-26-amd64-x86_64-with-glibc2.31
+                  Python_implementation: CPython
+                         Python_version: 3.10.13
+                        Python_revision: 
+                          Python_branch: 
+                        Python_compiler: GCC 10.2.1 20210110
+                           Python_build: ('main', 'Nov 30 2023 17:33:23')
+                         Python Modules:
+                  aa8f2297d25b4dc6fd3d98411eb3ba53823c4f42=?    absl=2.3.1                                    aicsimageio=4.14.0                            aicspylibczi=3.3.1
+                  asciitree=?                                   astunparse=1.6.3                              attr=25.3.0                                   babel=2.17.0
+                  better_exceptions=0.3.3                       bfio=2.3.0                                    botocore=1.31.17                              box=7.3.2
+                  catalog=?                                     cell_tracking_BC=?                            certifi=2025.07.14                            charset_normalizer=3.4.2
+                  cloudpickle=3.1.1                             conf_ini_g=2023.19                            config=?                                      cycler=0.12.1
+                  cython_runtime=?                              czifile=2019.7.2.1                            czitools=0.4.1                                dask=2025.7.0
+                  dateutil=2.9.0.post0                          dill=0.4.0                                    elementpath=5.0.3                             fasteners=0.19
+                  flatbuffers=25.2.10                           flexcache=0.3                                 flexparser=0.4                                fsspec=2023.6.0
+                  gast=?                                        google=?                                      h5py=3.14.0                                   idna=3.10
+                  im_tools_36=2023.10                           imagecodecs=2025.3.30                         imageio=2.27.0                                importlib_metadata=?
+                  issue_manager=2024.1                          jinja2=3.1.6                                  json_any=2023.12                              keras=2.11.0
+                  kiwisolver=1.4.8                              lazy_loader=0.4                               leb128=?                                      logger_36=2024.11
+                  lxml=4.9.4                                    markupsafe=3.0.2                              matplotlib=3.10.3                             mpl_toolkits=?
+                  mrc=0.3.1                                     msgpack=1.1.1                                 napari=0.5.5                                  napari_plugin_engine=0.2.0
+                  nd2=0.10.3                                    networkx=3.4.2                                numcodecs=0.13.1                              numpy=1.24.2
+                  ome_types=0.5.3                               ome_zarr=?                                    opt_einsum=3.4.0                              packaging=25.0
+                  pandas=2.1.3                                  pca_b_stream=2024.2                           PIL=11.3.0                                    pint=0.24.4
+                  pipeline=?                                    pkg_resources=?                               platformdirs=4.3.8                            plotext=5.3.2
+                  psutil=7.0.0                                  pydantic=1.10.22                              pydantic_compat=0.1.2                         pygments=2.19.2
+                  pylibCZIrw=?                                  pyparsing=3.2.3                               pytz=2025.2                                   pywt=1.8.0
+                  requests=2.32.4                               resource_backed_dask_array=0.1.0              rich=?                                        ruamel=?
+                  scipy=1.14.0                                  setuptools=65.5.0                             simplejson=3.20.1                             six=1.17.0
+                  skimage=0.20.0                                sphinxcontrib=?                               task=?                                        tensorboard=2.11.2
+                  tensorflow=2.11.0                             tensorrt=8.5.3.1                              termcolor=?                                   tifffile=2022.4.8
+                  tlz=1.0.0                                     toml=0.10.2                                   tomli=2.2.1                                   tomli_w=1.2.0
+                  toolz=1.0.0                                   tqdm=4.67.1                                   typing_extensions=?                           uncertainties=3.2.3
+                  urllib3=1.26.20                               validators=0.35.0                             wrapt=1.17.2                                  xarray=2025.6.1
+                  xlsxwriter=3.2.0                              xmlschema=4.1.0                               xmltodict=0.14.2                              xsdata=24.3.1
+                  xsdata_pydantic_basemodel=0.1.0               yaml=6.0.2                                    zarr=2.15.0                                   zipp=?
+12:03:13(I) | GPU-RELATED DETAILS +03s :916.7MB
+                              GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+                              CPUs: [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+                              Cuda: 11.2
+                             CuDNN: 8
+                        Tensorflow: 2.11.0
+                  Tensorflow Build: OrderedDict([('cpu_compiler', '/dt9/usr/bin/gcc'), ('cuda_compute_capabilities', ['sm_35', 'sm_50', 'sm_60', 'sm_70', 'sm_75', 'compute_80']), ('cuda_version', '11.2'), ('cudnn_version', '8'), ('is_cuda_build', True), ('is_rocm_build', False), ('is_tensorrt_build', True)])
+                          TensorRT: 8.5.3.1
+12:03:13(I) | CONFIGURATION from: /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files/config.ini @ run_pipeline:<module>:75 +03s :916.7MB
+              SAVING PIPELINE STAGES in folder: /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/expected_output/original_run_cell_event_pipeline
+12:03:13(I) | Configuration @ run_pipeline:<module>:80 +03s :916.7MB
+                  config_t
+                      analysis.death_threshold_for_entropy                       = 0.25:float
+                      analysis.division_threshold_for_entropy                    = None:NoneType
+                      analysis.event_detection_method                            = global max:str
+                      analysis.show_division_and_death_responses                 = False:bool
+                      analysis.trust_division_more_than_death                    = True:bool
+                      channels.background_suffix                                 = ⊖bckgnd:str
+                      channels.channels_for_background                           = ['CFP', 'YFP']:list
+                      channels.ratio_channels                                    = [('CFP', 'YFP')]:list
+                      channels.ratio_symbol                                      = ÷:str
+                      channels.show_computed_channels                            = False:bool
+                      features.cell_map_margin                                   = -50.0:float
+                      features.entropy_cell_map_margin                           = 10.0:float
+                      features.entropy_channel                                   = POL optimized:str
+                      features.entropy_feature                                   = POL entropy:str
+                      features.n_bins_for_entropy_computation                    = 20:int
+                      final_display.show_all_results_at_end                      = False:bool
+                      path                                                       = /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files/config.ini:PosixPath
+                      pipeline.result_folder                                     = /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/expected_output/original_run_cell_event_pipeline:PosixPath
+                      pipeline.structure_result_folder                           = False:bool
+                      registration.reference_channel                             = YFP:str
+                      registration.register_channels                             = True:bool
+                      registration.show_registered_channels                      = False:bool
+                      registration.target_channel                                = CFP:str
+                      segmentation.channels                                      = [('cells', 'YFP')]:list
+                      segmentation.max_area_discrepancy_for_fused_cell_splitting = 0.5:float
+                      segmentation.max_compartment_hole_area                     = [10]:list
+                      segmentation.min_compartment_area                          = [100]:list
+                      segmentation.min_jaccard_for_fused_cell_splitting          = 0.3:float
+                      segmentation.network_thresholds                            = [0.9]:list
+                      segmentation.networks                                      = [PosixPath('ScPARK/cell-events-pipeline/model/Hela_PANC_DLD_segmentation_model')]:list
+                      segmentation.show                                          = False:bool
+                      segmentation.show_prediction                               = False:bool
+                      segmentation.temporal_gap_filling                          = 1:int
+                      sequence.channels                                          = ['CFP', 'YFP', 'POL']:list
+                      sequence.default_plot_channel                              = YFP:str
+                      sequence.first_frame                                       = 0:int
+                      sequence.folder                                            = /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files:PosixPath
+                      sequence.last_frame                                        = 400:int
+                      sequence.loading_module                                    = czitools:str
+                      sequence.name                                              = test_data.czi:str
+                      sequence.show                                              = False:bool
+                      sequence.show_statistics                                   = False:bool
+                      tracking.max_frames_under_min_area                         = 3:int
+                      tracking.min_cell_area_along_track                         = 200:int
+                      tracking.min_jaccard_for_cell_division                     = 0.2:float
+                      tracking.min_jaccard_for_tracking                          = 0.02:float
+                      tracking.min_track_length                                  = 10:int
+                      tracking.root_time_point_interval                          = (0, 0):tuple
+                      tracking.show                                              = False:bool
+                      tracking.track_cells                                       = True:bool
+12:03:13(I) | READING SEQUENCE: /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files/test_data.czi @ run_pipeline:<module>:86 +03s :916.7MB
+12:03:14(W) | /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseq_venv/lib/python3.10/site-packages/keras/layers/core/lambda_layer.py:324: UserWarning: unet_with_data_augmentation is not loaded, but a Lambda layer uses it. It may cause errors.
+  function = cls._parse_function_from_config(
+ @ warnings:_showwarnmsg:109 +03s :1.9GB
+12:03:15(W) | Resizing sequence from actual size (513, 512) (full shape=(61, 3, 513, 512)) to expected size (512, 512) @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.type.acquisition.sequence:NewFromFrames:148 +05s :2.0GB
+12:03:22(I) | Resizing done. New sequence shape=(61, 3, 512, 512) @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.type.acquisition.sequence:NewFromFrames:157 +11s :2.4GB
+12:03:47(I) | Sequence @ run_pipeline:<module>:114 +37s :2.2GB
+              sequence_t.mNn8Z4χδγ➒
+                  Path: /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files/test_data.czi
+                  Acquired channels: ('CFP', 'YFP', 'POL')
+                  Computed channels: ()
+                  Extrema: CFP:float64=[0.375,1.39e+03], YFP:float64=[0.378,1.76e+03], POL:float64=[6.45,3.9e+04]
+                  Shape: (512, 512)
+                  Length: 61
+                  Processed length: 61 from frame idx 0
+12:03:47(I) | REGISTRATION on YFP: True @ run_pipeline:<module>:125 +37s :2.2GB
+12:03:52(I) | CELL SEGMENTATION on [('cells', 'YFP')] @ run_pipeline:<module>:162 +41s :2.2GB
+12:03:52(W) | /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseq_venv/lib/python3.10/site-packages/keras/layers/core/lambda_layer.py:324: UserWarning: unet_with_data_augmentation is not loaded, but a Lambda layer uses it. It may cause errors.
+  function = cls._parse_function_from_config(
+ @ warnings:_showwarnmsg:109 +42s :2.3GB
+12:04:05(E) | [gray53]Segmentation maps 0:: [/]Synthetic cytoplasms and nuclei maps. @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.task.segmentation.sequence:AllCompartmentsFromSome:158 +55s :2.9GB
+              [gray53]Segmentation maps 1:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 2:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 3:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 4:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 5:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 6:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 7:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 8:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 9:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 10:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 11:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 12:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 13:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 14:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 15:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 16:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 17:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 18:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 19:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 20:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 21:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 22:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 23:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 24:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 25:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 26:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 27:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 28:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 29:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 30:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 31:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 32:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 33:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 34:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 35:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 36:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 37:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 38:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 39:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 40:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 41:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 42:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 43:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 44:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 45:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 46:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 47:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 48:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 49:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 50:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 51:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 52:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 53:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 54:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 55:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 56:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 57:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 58:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 59:: [/]Synthetic cytoplasms and nuclei maps.
+              [gray53]Segmentation maps 60:: [/]Synthetic cytoplasms and nuclei maps.
+12:04:05(I) | ADD COMPUTED CHANNEL(S) @ run_pipeline:<module>:181 +55s :2.8GB
+12:04:50(I) | Sequence with Computed Channel(s) @ run_pipeline:<module>:200 +01m 40s :3.3GB
+              sequence_t.mNn8Z4χδγ➒
+                  Path: /home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/ScPARK/tests/input_files/test_data.czi
+                  Acquired channels: ('CFP', 'YFP', 'POL')
+                  Computed channels: ('POL optimized', 'YFP⊖bckgnd', 'CFP÷YFP', 'CFP⊖bckgnd÷YFP⊖bckgnd', 'CFP⊖bckgnd')
+                  Extrema: CFP:float64=[0.375,1.39e+03], YFP:float64=[0.378,1.76e+03], POL:float64=[6.45,3.9e+04], CFP⊖bckgnd:float64=[0.0,9.7e+02], YFP⊖bckgnd:float64=[0.0,1.3e+03], POL optimized:float64=[0.0,2.55e+02], CFP÷YFP:float64=[0.557,1.34], CFP⊖bckgnd÷YFP⊖bckgnd:float64=[0.557,1.34]
+                  Shape: (512, 512)
+                  Length: 61
+                  Processed length: 61 from frame idx 0
+12:04:50(I) | CELL CREATION @ run_pipeline:<module>:210 +01m 40s :3.3GB
+12:04:56(I) | CELL TRACKING @ run_pipeline:<module>:216 +01m 45s :3.3GB
+12:04:56(I) | Tracks: valid=2; invalid=Unstructured track: None, Thread track: 2, Forking track: None; fully pruned=0 @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.type.track.multiple.structured:PrintValidInvalidSummary:415 +01m 46s :3.3GB
+              Thread track:
+                  Track 1: Touches frame border: C1T0 / C4T1 / ... / C68T22 / C71T23
+                  Track 4: 28: Invalid root time point. Expected=0..0. | Touches frame border: C82T28 / C85T29 / ... / C139T47 / C142T48
+12:04:56(I) | CELL FEATURES @ run_pipeline:<module>:227 +01m 46s :3.3GB
+12:06:22(I) | ANALYSIS - Event Detection @ run_pipeline:<module>:251 +03m 11s :3.2GB
+12:06:22(I) | Partial or full pruning of track 2 after dead cell at time point 57 @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.type.track.single.structured:MarkDeadCells:297 +03m 11s :3.2GB
+12:06:22(I) | Partial or full pruning of track 3 after dead cell at time point 13 @ fateseq_venv.lib.python3.10.site-packages.cell_tracking_BC.type.track.single.structured:MarkDeadCells:297 +03m 11s :3.2GB
+12:06:22(I) | SAVING RESULTS @ run_pipeline:<module>:289 +03m 11s :3.2GB
+12:06:25(W) | SAVING RESULTS: Sequence Annotations; /!\ Potentially long task... @ run_pipeline:<module>:300 +03m 14s :3.2GB
+12:06:33(I) | PIPELINE ENDED @ run_pipeline:<module>:312 +03m 22s :3.2GB
+12:06:33(I) | Memory Usage: Max=3GB near structured.PrintValidInvalidSummary.415 +03m 22s :3.2GB
+              warnings._showwarnmsg.109               ▉▉▉▉▉▉▉▉▉▉▉▌         1_913_888_768
+              sequence.NewFromFrames.148              ▉▉▉▉▉▉▉▉▉▉▉▉▎        2_017_660_928
+              sequence.NewFromFrames.157              ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▌      2_401_492_992
+              run_pipeline.<module>.114               ▉▉▉▉▉▉▉▉▉▉▉▉▉▎       2_186_362_880
+              run_pipeline.<module>.125               ▉▉▉▉▉▉▉▉▉▉▉▉▉▎       2_186_362_880
+              run_pipeline.<module>.162               ▉▉▉▉▉▉▉▉▉▉▉▉▉▍       2_221_084_672
+              warnings._showwarnmsg.109               ▉▉▉▉▉▉▉▉▉▉▉▉▉▊       2_287_403_008
+              sequence.AllCompartmentsFromSome.158    ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▋   2_919_813_120
+              run_pipeline.<module>.181               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▊    2_780_676_096
+              run_pipeline.<module>.200               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▊ 3_272_945_664
+              run_pipeline.<module>.210               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▊ 3_272_949_760
+              run_pipeline.<module>.216               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▊ 3_278_163_968
+              structured.PrintValidInvalidSummary.415 ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉ 3_278_589_952
+              run_pipeline.<module>.227               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉ 3_278_589_952
+              run_pipeline.<module>.251               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▍ 3_207_426_048
+              structured.MarkDeadCells.297            ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▍ 3_207_426_048
+              structured.MarkDeadCells.297            ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▍ 3_207_426_048
+              run_pipeline.<module>.289               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▍ 3_207_426_048
+              run_pipeline.<module>.300               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▌ 3_216_515_072
+              run_pipeline.<module>.312               ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▌ 3_218_726_912
+12:06:33(I) | Elapsed Time: 03m 22s +03m 22s :3.2GB

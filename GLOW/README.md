@@ -1,0 +1,74 @@
+# GLOW: Graphical User Interface for Live-cell Observation Workflow
+
+## Description
+This repository contains graphical user interface scripts for entering metadata and running the pipeline.
+- The [edit_global_metadata.py](edit_global_metadata.py) script is installed on the computer connected to the microscope and allows the scientist to
+enter in data while still fresh (especially Time of Treatment and Time of Acquisition)
+- The [edit_metadata_per_well.py](edit_metadata_per_well.py) script is installed on the cluster and obtains all the necessary metadata information from the user, including reading the text file created by Edit_global_Metadata if it's there, then saves it to an Excel file
+- The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script is installed on the cluster and reads the Excel file created by edit_metadata_per_well.py to
+launch SLURM jobs on the cluster, running the Cell Events Pipeline for each sequence. Users can also optionally edit
+the configuration file in a separate tab.
+- The [generate_LCM_interactive_plot.py](generate_LCM_interactive_report.py) script allows
+users to select options both for the analysis of the FRET ratios and for the
+colors in the plots and will regenerate the interactive HTML plot.
+- The [correct_death_time.py](correct_death_time.py) script reads in the pkl file and
+enables users to edit the death time and save to a new corrected pkl file.  
+
+
+## Usage - edit metadata
+The  edit global metadata script is installed on the computer connected to the microscope and allows the scientist to
+enter in data while still fresh (especially Time of Treatment and Time of Acquisition). A file "metadata.txt" is
+saved; this should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. After acquisition, the metadata.txt file should be copied over along with the czi files (split by scene).
+
+The script "edit_metadata_per_well" should be run on the cluster. The output path structure is assumed to be /Database/02-Analyzed_data/Image_analysis/2024.
+
+After launching "edit_metadata_per_well", click "Open Folder" and choose a folder containing the ".czi" files (Probably in Database/01_Raw_data if you follow our database organization). Unix will not normally show the files when you're trying
+to open a folder, so be sure to click far enough down so that you're within the folder. ![Opening folder on Unix](./doc/images/open_folder_unix.png)
+
+After selecting the folder, it might take a few seconds for the interface to load. This is because it's reading the .czi
+files to obtain the metadata. The text entry fields are then enabled. ![Edit metadata without metadata.txt](./doc/images/edit_metadata_per_well1.png)
+
+If the metadata.txt file exists in that folder
+(created by the above global metadata script, or manually) the upper fields will be automatically filled with that
+information.  ![Edit metadata with metadata.txt](./doc/images/edit_metadata_per_well2.png) In either case, these can be edited and there's no
+restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
+
+The user must then fill out all the information per well by double clicking on the row in the table. This will bring up
+a new window. ![Edit well metadata window](./doc/images/edit_metadata_per_well_well.png)
+
+The "Control Well" should be the well containing the sample you wish to use for normalizing the treatment signal. If there are additional treatments or doses to add, you can do so via the "Add additional treatment..." button.
+For now this will only be stored as metadata in the metadata.xlsx file and not used for plot generation.
+![Edit metadata filled out](./doc/images/edit_metadata_per_well3.png)
+
+After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically
+create a new folder under the directory $Database/02_Analysed_data/Image_analysis/ with the same name as the CZI folder name. Beneath that directory, the file
+metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
+![Save message with folder](doc/images/save_message.png)
+
+## Usage - launch cell events pipeline
+The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script runs off the previously created metadata.xlsx file. You can also manually create it, or edit a
+previously created one if, for example, you don't want to run on all the czi files.
+
+Because `launch_cell_events_pipeline` creates another Excel file that's later used to read the json feature files, it's important to set up your folders the way
+you want to before you run. For example, if you want to run everything with the Division filter and then with the Death filter, you should first
+rename the top folder and then launch the pipeline, rather than launching the pipeline and then renaming the folder.
+
+
+## Usage - correct death time
+This simple user interface loads the data frame stored in a pickle (pkl) file and allows the user to modify the death time of the cell.
+
+A death time of `inf` indicates no death; a death time of `nan` indicates an invalid cell that we no longer want to use. Otherwise the death time
+is given as the frame number where death occured. If this number is negative, this indicates that death was determined due to losing the cell track
+(and there are no features computed beyond that frame).
+
+You may save frequently and reload; the software always saves to whatever file was opened + "_corrected.pkl". Once you are done with all the
+corrections, be sure to delete intermediary files and rename the final version so that there's only one "_corrected" in the name.
+
+
+## Usage - generate LCM interactive report
+
+## Usage - generate LCM2uDIS files
+
+## Usage - generate LCMM report
+
+## Usage - readJson2pkl
