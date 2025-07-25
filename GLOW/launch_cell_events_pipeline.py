@@ -12,6 +12,71 @@ class LaunchCellEventsPipeline(tk.Tk):
     def __init__(self):
         super().__init__()
 
+        home_dir = os.environ.get('HOME', "~")
+        # Get config gui file
+        config_glow_file = "config_glow.ini"
+        current_folder = os.path.dirname(os.path.abspath(__file__))
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
+        # Get configuration for processing trajectories
+        config_glow = configparser.ConfigParser()
+        config_glow.read(os.path.join(current_folder, config_glow_file))
+        model_path = config_glow.get('Paths','path_to_phenotrack_model')
+        self.model_path = model_path
+        default_saving_folder = config_glow.get('Paths','default_saving_folder')
+
+        self.default_saving_folder = default_saving_folder
+
+        parameters = [
+            ("sequence__channels", "list[str]", "['CFP', 'YFP', 'POL']"),
+            ("sequence__default_plot_channel", "string", "YFP"),
+            ("sequence__first_frame", "int", 0),
+            ("sequence__last_frame", "int", 400),
+            ("sequence__show_statistics", "bool", False),
+            ("sequence__show", "bool", False),
+            ("sequence__loading_module", "string", "czitools"),  # aicsimageio
+            ("registration__reference_channel", "string", "YFP"),
+            ("registration__target_channel", "string", "CFP"),
+            ("registration__register_channels", "bool", True),
+            ("registration__show_registered_channels", "bool", False),
+            ("channels__channels_for_background", "list[str]", "['CFP', 'YFP']"),
+            ("channels__background_suffix", "string", "\u2296bckgnd"),
+            ("channels__ratio_channels", "list[tuple]", "[('CFP', 'YFP')]"),
+            ("channels__ratio_symbol", "string", "\u00F7"),
+            ("channels__show_computed_channels", "bool", False),
+            ("segmentation__channels", "list[tuple]", "[('cells','YFP')]"),
+            ("segmentation__networks", "list[path]", f"[\"{self.model_path}\"]"),
+            ("segmentation__network_thresholds", "list[float]", "[0.9]"),
+            ("segmentation__min_compartment_area", "list[int]", "[100]"),
+            ("segmentation__max_compartment_hole_area", "list[int]", "[10]"),
+            ("segmentation__temporal_gap_filling", "int", 1),
+            ("segmentation__min_jaccard_for_fused_cell_splitting", "float", 0.3),
+            ("segmentation__max_area_discrepancy_for_fused_cell_splitting", "float", 0.5),
+            ("segmentation__show_prediction", "bool", False),
+            ("segmentation__show", "bool", False),
+            ("features__entropy_channel", "string", "POL optimized"),
+            ("features__entropy_feature", "string", "POL entropy"),
+            ("features__n_bins_for_entropy_computation", "int", 20),
+            ("features__cell_map_margin", "float", -50.0),
+            ("features__entropy_cell_map_margin", "float", 10.0),
+            ("tracking__track_cells", "bool", True),
+            ("tracking__min_jaccard_for_tracking", "float", 0.02),
+            ("tracking__min_jaccard_for_cell_division", "float", 0.2),
+            ("tracking__root_time_point_interval", "tuple", "(0, 0)"),
+            ("tracking__min_track_length", "int", 10),
+            ("tracking__min_cell_area_along_track", "int", 200),
+            ("tracking__max_frames_under_min_area", "int", 3),
+            ("tracking__show", "bool", False),
+            ("analysis__division_threshold_for_entropy", "float_or_none", None),
+            ("analysis__death_threshold_for_entropy", "float_or_none", 0.25),
+            ("analysis__event_detection_method", "string", "global max"),
+            ("analysis__show_division_and_death_responses", "bool", False),
+            ("final_display__show_all_results_at_end", "bool", False),
+            # ("pipeline__structure_result_folder", "bool", False), # False is jrxlab default
+            # ("pipeline__result_folder", "string", "")
+        ]
+        self.parameters = parameters
+
         self.title("Launch Cell Events Pipeline")
         self.geometry("600x600")  # Setting the initial size of the app window
 
@@ -28,7 +93,7 @@ class LaunchCellEventsPipeline(tk.Tk):
         self._setup_tab2()
         self._setup_tab3()
 
-        self.launch_btn = ttk.Button(self, text="Launch Pipeline", command=self.launch_pipeline)
+        self.launch_btn = ttk.Button(self, text="Launch Cell Events Pipeline", command=self.launch_pipeline)
         # Using grid for layout
         self.notebook.grid(row=0, column=0, padx=10, pady=10, sticky="nsew")
         self.launch_btn.grid(row=1, column=0, pady=20)
@@ -37,11 +102,13 @@ class LaunchCellEventsPipeline(tk.Tk):
         self.grid_rowconfigure(0, weight=1)  # Makes row 0 (notebook) expand
         self.grid_columnconfigure(0, weight=1)  # Makes column 0 (also notebook) expand
 
+
+
     def _setup_tab1(self):
         self.tab1.grid_columnconfigure(0, weight=0)
         self.tab1.grid_columnconfigure(1, weight=1)
 
-        self.choose_btn = ttk.Button(self.tab1, text="Choose MetaData...", command=self.choose_file)
+        self.choose_btn = ttk.Button(self.tab1, text="Choose MetaData.xlsx", command=self.choose_file)
         self.choose_btn.grid(row=0, column=0, columnspan=2, pady=20)
 
         # Metadata filename label and value
@@ -85,8 +152,8 @@ class LaunchCellEventsPipeline(tk.Tk):
         # Get the directory where the script is located
         script_dir = script_path.parents[1]
 
-        # Path to the config_plot.ini file
-        default_config_path = script_dir / 'post_processing' / 'report_generation' / 'config_plot.ini'
+        # Path to the config_LCM_plot.ini file
+        default_config_path = script_dir /"ScPARK"/ 'post_raw_data_processing' / 'report_generation' /'LCMM_reports'/'config_files_template'/ 'config_LCM_plot.ini'
 
         self.plot_vars = {}
         self.config_plot = configparser.ConfigParser()
@@ -104,7 +171,8 @@ class LaunchCellEventsPipeline(tk.Tk):
         self.canvas3.create_window((0, 0), window=self.scrollable_frame3, anchor="nw", tags="self.scrollable_frame3")
 
         # Make sure the scroll region and width of the scrollable frame is updated
-        # when the scrollable frame or the canvas changes size
+        # when the scrollable frame or the canvas changes    home_dir = os.environ.get('HOME', "~")
+
         self.canvas3.bind("<Configure>", self._on_canvas_configure)
         self.scrollable_frame3.bind("<Configure>", lambda e: self._on_frame_configure(self.canvas3))
 
@@ -139,79 +207,28 @@ class LaunchCellEventsPipeline(tk.Tk):
     def _need_scrollbar(self, canvas):
         return canvas.winfo_height() < canvas.bbox("all")[3]
 
+
+
+
+
     def choose_file(self):
         # Set the initial directory to the nas
-        default_folder = os.path.join('/mnt','nas', '02_Analyzed_data', 'Image_analysis', '2025')
+        default_folder = os.path.join(self.default_saving_folder)
         filepath = filedialog.askopenfilename(initialdir=default_folder, filetypes=[('Excel Files', '*.xlsx')])
         if filepath:
             self.filepath_label['text'] = filepath
             self.resultpath_label['text'] = os.path.dirname(filepath)
 
-    home_dir = os.environ.get('HOME', "~")
-    
+
+
     # model_subpath = [
     #     'Workspace', '01-Software', 'model', 'Hela_PANC_DLD_segmentation_model'
     # ]
     # model_path = os.path.join(home_dir, *model_subpath)
-    
-    # Get config gui file
-    config_gui_file = "config_gui.ini"
-    current_folder = os.path.dirname(os.path.abspath(__file__))
-    if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-        config_gui_file = "user_interfaces/config_gui.ini"
-    # Get configuration for processing trajectories
-    config_gui = configparser.ConfigParser()
-    config_gui.read(os.path.join(current_folder, config_gui_file))
-    model_path = config_gui.get('Paths','path_to_phenotrack_model')  
 
-    parameters = [
-        ("sequence__channels", "list[str]", "['CFP', 'YFP', 'POL']"),
-        ("sequence__default_plot_channel", "string", "YFP"),
-        ("sequence__first_frame", "int", 0),
-        ("sequence__last_frame", "int", 400),
-        ("sequence__show_statistics", "bool", False),
-        ("sequence__show", "bool", False),
-        ("sequence__loading_module", "string", "czitools"),  # aicsimageio
-        ("registration__reference_channel", "string", "YFP"),
-        ("registration__target_channel", "string", "CFP"),
-        ("registration__register_channels", "bool", True),
-        ("registration__show_registered_channels", "bool", False),
-        ("channels__channels_for_background", "list[str]", "['CFP', 'YFP']"),
-        ("channels__background_suffix", "string", "\u2296bckgnd"),
-        ("channels__ratio_channels", "list[tuple]", "[('CFP', 'YFP'), ('CFP⊖bckgnd', 'YFP⊖bckgnd')]"),
-        ("channels__ratio_symbol", "string", "\u00F7"),
-        ("channels__show_computed_channels", "bool", False),
-        ("segmentation__channels", "list[tuple]", "[('cells','YFP')]"),
-        ("segmentation__networks", "list[path]", f"[\"{model_path}\"]"),
-        ("segmentation__network_thresholds", "list[float]", "[0.9]"),
-        ("segmentation__min_compartment_area", "list[int]", "[100]"),
-        ("segmentation__max_compartment_hole_area", "list[int]", "[10]"),
-        ("segmentation__temporal_gap_filling", "int", 1),
-        ("segmentation__min_jaccard_for_fused_cell_splitting", "float", 0.3),
-        ("segmentation__max_area_discrepancy_for_fused_cell_splitting", "float", 0.5),
-        ("segmentation__show_prediction", "bool", False),
-        ("segmentation__show", "bool", False),
-        ("features__entropy_channel", "string", "POL optimized"),
-        ("features__entropy_feature", "string", "POL entropy"),
-        ("features__n_bins_for_entropy_computation", "int", 20),
-        ("features__cell_map_margin", "float", -50.0),
-        ("features__entropy_cell_map_margin", "float", 10.0),
-        ("tracking__track_cells", "bool", True),
-        ("tracking__min_jaccard_for_tracking", "float", 0.02),
-        ("tracking__min_jaccard_for_cell_division", "float", 0.2),
-        ("tracking__root_time_point_interval", "tuple", "(0, 0)"),
-        ("tracking__min_track_length", "int", 10),
-        ("tracking__min_cell_area_along_track", "int", 200),
-        ("tracking__max_frames_under_min_area", "int", 3),
-        ("tracking__show", "bool", False),
-        ("analysis__division_threshold_for_entropy", "float_or_none", None),
-        ("analysis__death_threshold_for_entropy", "float_or_none", 0.25),
-        ("analysis__event_detection_method", "string", "global max"),
-        ("analysis__show_division_and_death_responses", "bool", False),
-        ("final_display__show_all_results_at_end", "bool", False),
-        # ("pipeline__structure_result_folder", "bool", False), # False is jrxlab default
-        # ("pipeline__result_folder", "string", "")
-    ]
+
+
+
 
     def _add_configuration_parameters(self, parent):
         prev_section = ""
@@ -555,7 +572,7 @@ class LaunchCellEventsPipeline(tk.Tk):
                 value = widget.get()
             self.config_plot.set(section, key, value)
 
-        with open(os.path.join(result_folder, "config_plot.ini"), 'w') as f:
+        with open(os.path.join(result_folder, "config_LCM_plot.ini"), 'w') as f:
             self.config_plot.write(f)
 
         return "Config saved successfully!"
@@ -574,19 +591,19 @@ class LaunchCellEventsPipeline(tk.Tk):
         config_file = os.path.join(result_path, "config.ini")
         log_path = os.path.join(result_path, 'log')
         scripts_path = os.path.join(result_path, 'scripts')
-        
-        config_gui_file = "config_gui.ini"
-        current_folder = os.getcwd()
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_gui_file = "user_interfaces/config_gui.ini"
-        # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
-        # print(config_file)
-        config_gui.read(config_gui_file)
-        # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        fateseq_path = config_gui.get('Paths','path_to_fateseq_code')  
 
-        # venv_subpath = ['Workspace', '01-Software', 'fateseq', 'venv', 'bin', 'activate']
+        config_glow_file = "config_glow.ini"
+        current_folder = os.getcwd()
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
+        # Get configuration for processing trajectories
+        config_glow = configparser.ConfigParser()
+        # print(config_file)
+        config_glow.read(config_glow_file)
+        # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
+        fateseq_path = config_glow.get('Paths','path_to_fateseq_code')
+
+        # fateseq_venv_subpath = ['Workspace', '01-Software', 'fateseq', 'fateseq_venv', 'bin', 'activate']
 
         # pipeline_subpath = [
         #     'Workspace', '01-Software', 'fateseq',
@@ -594,19 +611,19 @@ class LaunchCellEventsPipeline(tk.Tk):
         # ]
         # home_dir = os.environ['HOME']
         # pipeline_path = os.path.join(home_dir, *pipeline_subpath)
-        # venv_path = os.path.join(home_dir, *venv_subpath)
-        
-        venv_subpath = [ fateseq_path , 'venv', 'bin', 'activate']
+        # fateseq_venv_path = os.path.join(home_dir, *fateseq_venv_subpath)
+
+        fateseq_venv_subpath = [ fateseq_path , 'fateseq_venv', 'bin', 'activate']
 
         pipeline_subpath = [ fateseq_path ,
-            'phenotrack', 'run_pipeline.py'
+            'ScPARK','cell-events-pipeline', 'run_pipeline.py'
         ]
         pipeline_path = os.path.join( *pipeline_subpath)
-        venv_path = os.path.join( *venv_subpath)
-        
-        
+        fateseq_venv_path = os.path.join( *fateseq_venv_subpath)
+
+
         # Base command
-        command = (f"python3.10 {pipeline_path} "
+        command = (f"python {pipeline_path} "
                    f"--config {config_file} --sequence {sequence} --trust {trust}")
 
         end_frame = self.vars['sequence__last_frame'].get()
@@ -625,7 +642,7 @@ class LaunchCellEventsPipeline(tk.Tk):
 #SBATCH --partition=main
 
 export CUDA_VISIBLE_DEVICES=""
-source {venv_path}
+source {fateseq_venv_path}
 {command}
 """
 
@@ -681,7 +698,7 @@ source {venv_path}
         # After all jobs are submitted, create a dependency string for SLURM
         dependency = ":".join(job_ids)
         dependency_str = f"--dependency=afterok:{dependency}"
-        
+
         # script_subpath1 = [
         #     'Workspace', '01-Software', 'fateseq', 'post_processing'
         # ]
@@ -691,23 +708,22 @@ source {venv_path}
         #     'Workspace', '01-Software', 'fateseq', 'prediction'
         # ]
         # script_path_prediction = os.path.join(home_dir, *script_subpath2)
-        # venv_subpath = ['Workspace', '01-Software', 'fateseq', 'venv', 'bin', 'activate']
-        # venv_path = os.path.join(home_dir, *venv_subpath)
-        
-        config_gui_file = "config_gui.ini"
+        # fateseq_venv_subpath = ['Workspace', '01-Software', 'fateseq', 'fateseq_venv', 'bin', 'activate']
+        # fateseq_venv_path = os.path.join(home_dir, *fateseq_venv_subpath)
+
+        config_glow_file = "config_glow.ini"
         current_folder = os.getcwd()
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_gui_file = "user_interfaces/config_gui.ini"
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
         # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
+        config_glow = configparser.ConfigParser()
         # print(config_file)
-        config_gui.read( config_gui_file)
+        config_glow.read( config_glow_file)
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        fateseq_path = config_gui.get('Paths','path_to_fateseq_code')  
-        venv_path = os.path.join(fateseq_path, 'venv', 'bin', 'activate')
-        script_path_prediction = os.path.join(fateseq_path,'prediction')
-        script_path_base = os.path.join(fateseq_path,'post_processing')
-        
+        fateseq_path = config_glow.get('Paths','path_to_fateseq_code')
+        fateseq_venv_path = os.path.join(fateseq_path, 'fateseq_venv', 'bin', 'activate')
+        script_path_base = os.path.join(fateseq_path,"ScPARK",'post_raw_data_processing')
+
 
         # Get prefix for pickle file
         result = df.iloc[0]['result_folder']
@@ -719,20 +735,20 @@ source {venv_path}
         prefix2 = result[:treat_index] + result[endframe_index:] + '.html'
         pickle_file = os.path.join(result_path, prefix1)
         html_file = os.path.join(result_path, prefix2)
-        config_plot_file = os.path.join(result_path, "config_plot.ini")
+        config_plot_file = os.path.join(result_path, "config_LCM_plot.ini")
         python_path = f"export PYTHONPATH={fateseq_path}:$PYTHONPATH"
         # ranking feature as 4 different choices
         # fix little things in config_interactive and launch_pipeline. possibly need to go to IPMC.
 
         # Update the subsequent steps to use the new Excel file
-        read_jsons_cmd = (f"source {venv_path} && "
+        read_jsons_cmd = (f"source {fateseq_venv_path} && "
                           f"python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file}")
         # These are the generate plot commands and depend on the JSON, so are called below
-        interactive_plot_cmd = (f"source {venv_path} && {python_path} && "
-                                f"python3.10 {script_path_base}/report_generation/interactive_plot.py {pickle_file} {config_plot_file}")
-        pdf_plot_cmd = (f"source {venv_path} && {python_path} && "
-                        f"python3.10 {script_path_base}/report_generation/pdf_plot.py  {pickle_file} {config_plot_file}")
-       
+        interactive_plot_cmd = (f"source {fateseq_venv_path} && {python_path} && "
+                                f"python3.10 {script_path_base}/report_generation/interactive_LCM_plot.py {pickle_file} {config_plot_file}")
+        pdf_plot_cmd = (f"source {fateseq_venv_path} && {python_path} && "
+                        f"python3.10 {script_path_base}/report_generation/LCM_pdf_plot.py  {pickle_file} {config_plot_file}")
+
 
         # Define the readJsons.py execution script
         read_jsons_script = f"""#!/bin/bash
@@ -763,13 +779,13 @@ source {venv_path}
 
         # Submit the plotting jobs that depend on readJsons. Only do so if that job successfully submitted
         if int(read_jsons_jid) > 0:
-        
+
 
             # Define the interactivePlot.py execution script
             interactive_plot_script = f"""#!/bin/bash
 #SBATCH --job-name=interactivePlot
-#SBATCH --output={log_path}/interactivePlot-%j.out
-#SBATCH --error={log_path}/interactivePlot-%j.err
+#SBATCH --output={log_path}/interactiveLCMPlot-%j.out
+#SBATCH --error={log_path}/interactiveLCMPlot-%j.err
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
@@ -778,7 +794,7 @@ export PYTHONPATH={fateseq_path}
 {interactive_plot_cmd}
 """
             # Write the interactive_plot slurm script to a file
-            interactive_script_path = os.path.join(scripts_path, 'interactive_plot_slurm_script.sh')
+            interactive_script_path = os.path.join(scripts_path, 'interactive_lcm_plot_slurm_script.sh')
             with open(interactive_script_path, 'w') as f:
                 f.write(interactive_plot_script)
 
@@ -794,9 +810,9 @@ export PYTHONPATH={fateseq_path}
 
             # Define the pdf_plot.py execution script
             pdf_plot_script = f"""#!/bin/bash
-#SBATCH --job-name=pdfPlot
-#SBATCH --output={log_path}/pdfPlot-%j.out
-#SBATCH --error={log_path}/pdfPlot-%j.err
+#SBATCH --job-name=LCMpdfPlot
+#SBATCH --output={log_path}/LCMpdfPlot-%j.out
+#SBATCH --error={log_path}/LCMpdfPlot-%j.err
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
@@ -804,7 +820,7 @@ export PYTHONPATH={fateseq_path}
 {pdf_plot_cmd}
 """
             # Write the pdfPlot slurm script to a file
-            pdf_script_path = os.path.join(scripts_path, 'pdf_plot_slurm_script.sh')
+            pdf_script_path = os.path.join(scripts_path, 'LCM_pdf_plot_slurm_script.sh')
             with open(pdf_script_path, 'w') as f:
                 f.write(pdf_plot_script)
 
@@ -819,39 +835,6 @@ export PYTHONPATH={fateseq_path}
                 pdf_jid = -1
 
             if int(pdf_jid) > 0 and int(interactive_jid) > 0:
-                mail_script = f"""#!/bin/bash
-#SBATCH --job-name=emailPlots
-#SBATCH --output={log_path}/emailPlots-%j.out
-#SBATCH --error={log_path}/emailPlots-%j.err
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
-#SBATCH --partition=main
-
-mail -s 'Pipeline completed!' -A {html_file} -A {pickle_file}.pdf jeremie.roux@univ-cotedazur.fr  <<< 'See attached experimental reports'
-exit_code=$?
-# Check if the mail command was successful
-if [ $exit_code -ne 0 ]; then
-    mail -s 'Pipeline completed!' -A {pickle_file}.pdf jeremie.roux@univ-cotedazur.fr  <<< 'See attached pdf, html too big to attach'
-    exit_code=$?
-    if [ $exit_code -ne 0 ]; then
-         mail -s 'Pipeline completed!' jeremie.roux@univ-cotedazur.fr  <<< 'Experimental reports too big to attach. The files are in {result_path}'
-    fi
-fi
-
-"""
-
-                # Create a dependency string for emailing, depends on plots
-                dependency_str2 = f"--dependency=afterok:{pdf_jid}:{interactive_jid}"
-                # Write the email slurm script to a file
-                email_script_path = os.path.join(scripts_path, 'email_slurm_script.sh')
-                with open(email_script_path, 'w') as f:
-                    f.write(mail_script)
-
-                # Submit the email SLURM script and capture the output
-                result = subprocess.run(f"sbatch {dependency_str2} {email_script_path}",
-                                        shell=True, capture_output=True,
-                                        text=True)
                 if result.returncode == 0:  # If sbatch was successful
                     success_count += 1
 

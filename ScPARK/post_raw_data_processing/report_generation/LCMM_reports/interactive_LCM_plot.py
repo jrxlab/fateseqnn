@@ -15,9 +15,9 @@ from scipy.stats import gaussian_kde
 import plotly.express as px
 import argparse
 import os
-from post_processing.report_generation.generate_html import generate_html_report
+from ScPARK.post_raw_data_processing.report_generation.LCMM_reports.generate_LCM_html import generate_html_report
 
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
 
 
 def plot_distribution(fig, df_traj, phenotype_or_fate, row, col, nb_cols):

@@ -1,5 +1,5 @@
 from datetime import datetime
-from post_processing.analysis import analyze_trajectories
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import analyze_trajectories
 import pandas as pd
 
 

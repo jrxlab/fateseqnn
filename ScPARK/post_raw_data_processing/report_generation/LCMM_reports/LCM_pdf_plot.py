@@ -24,10 +24,10 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from pypdf import PdfWriter
 import matplotlib
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
 import argparse
 from datetime import datetime
-import post_processing.analysis.analyze_trajectories as analyzeTrajectories
+import ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories as analyzeTrajectories
 # =============================================================================
 # FUNCTIONS
 # =============================================================================

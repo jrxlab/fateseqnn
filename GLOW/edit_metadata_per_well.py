@@ -64,15 +64,15 @@ def disable_elements():
 def open_folder():
     clear_all()
     # Directory for default file selection
-    config_gui_file = "config_gui.ini"
+    config_glow_file = "config_glow.ini"
     current_folder = os.path.dirname(os.path.abspath(__file__))
-    if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-        config_gui_file = "user_interfaces/config_gui.ini"
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
     # Get configuration for processing trajectories
-    config_gui = configparser.ConfigParser()
-    config_gui.read(os.path.join(current_folder, config_gui_file))
+    config_glow = configparser.ConfigParser()
+    config_glow.read(os.path.join(current_folder, config_glow_file))
     # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-    default_folder = config_gui.get('Paths','default_raw_data_folder')  
+    default_folder = config_glow.get('Paths','default_raw_data_folder')  
     
     # folder_path = filedialog.askdirectory(initialdir = '/media/jrxlab/Expansion/01_Raw_Data')
     folder_path = filedialog.askdirectory(initialdir = default_folder)
@@ -476,22 +476,22 @@ def save_to_excel():
         # base_dir = os.path.join('/media', 'jrxlab', 'LCM_HD_1', '02_Image_Analyses_data')
         # base_dir = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_Analysis','2025')
         # Directory for default file selection
-        config_gui_file = "config_gui.ini"
+        config_glow_file = "config_glow.ini"
         current_folder = os.path.dirname(os.path.abspath(__file__))
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_gui_file = "user_interfaces/config_gui.ini"
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
         # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
-        config_gui.read(os.path.join(current_folder, config_gui_file))
+        config_glow = configparser.ConfigParser()
+        config_glow.read(os.path.join(current_folder, config_glow_file))
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
      
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        base_dir = config_gui.get('Paths','default_saving_folder')  
+        base_dir = config_glow.get('Paths','default_saving_folder')  
 
 
         #folder_name = f"{formatted_date}_{assay_str}_{cell_line_str}_{clone_str}_{drug_str}_{time_str}"
         folder_name = clean_string(save_entry.get())
-        save_directory = os.path.join(base_dir, folder_name)
+        save_directory = os.path.join(base_dir,  folder_name)
 
         # If directory does not exist, create it
         if not os.path.exists(save_directory):

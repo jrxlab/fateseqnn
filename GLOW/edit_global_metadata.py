@@ -90,17 +90,17 @@ class DataApp:
         
        
         # Get config gui file
-        config_gui_file = "config_gui.ini"
+        config_glow_file = "config_glow.ini"
         current_folder = os.getcwd()
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_file = "user_interfaces/config_gui.ini"
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
         # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
+        config_glow = configparser.ConfigParser()
         # print(config_file)
-        config_gui.read(config_file)
+        config_glow.read(config_glow_file)
        
         
-        scientists_list = list(dict(config_gui.items('ScientistNames')).values())
+        scientists_list = list(dict(config_glow.items('ScientistNames')).values())
      
         
         # Create and place labels and entry widgets
@@ -180,17 +180,17 @@ class DataApp:
 
         # Ask user to select folder and save the data
         # Get config gui file
-        config_gui_file = "config_gui.ini"
+        config_glow_file = "config_glow.ini"
         current_folder = os.path.dirname(os.path.abspath(__file__))
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_gui_file = "user_interfaces/config_gui.ini"
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "GLOW/config_glow.ini"
         # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
-        config_gui.read(os.path.join(current_folder, config_gui_file))
+        config_glow = configparser.ConfigParser()
+        config_glow.read(os.path.join(current_folder, config_glow_file))
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
      
      
-        raw_data_folder = config_gui.get('Paths','default_raw_data_folder')
+        raw_data_folder = config_glow.get('Paths','default_raw_data_folder')
        
         folder = filedialog.askdirectory(title="Select Folder to Save metadata.txt",
                                          initialdir = raw_data_folder)
