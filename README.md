@@ -1,16 +1,23 @@
 # FateSeqNN
 
-FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand).
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand).
 
 
+<<<<<<< HEAD
 It consists of 3  major components ([doc](doc/) only contains images for documentation):
 * [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol and in the corresponding article (in writing). It should be donwloaded from (include link to zenodo)
 * [GLOW](GLOW/README.md): GUI for Live-cell Observation Workflow containing all the scripts to use our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch Cell-event pipeline in parallel on a SLURM cluster. Additional tools allow users to manually correct the death time and rerun interactive report generation with custom options.
 * [ScPARK](ScPARK/README.md): Single-cell Phenotyping and Automated Report Kit containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
+=======
+It consists of 3  major components ([doc](doc/) only contains images for documentation) and is associated to a *protocol* (in writing):
+* [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol and in the corresponding article (in writing).
+* [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** containing all the scripts coresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch Cell-event pipeline in parallel on a SLURM cluster. Additional tools allow users to manually correct the death time and rerun interactive report generation with custom options. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.** 
+* [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
+>>>>>>> 3c4f4b4323efa7fd0dc10c3f212cbb4e4d4f1a59
 
 * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
-to perform cell segmentation, tracking, and feature extraction. It has to be installed from a different Gitlab repository (see [Installation Instructions](#installation-instructions)).
+to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** (see [Installation Instructions](#installation-instructions)).
 * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
 * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
 data aggregation, and report generation. In trajectory analysis, various
@@ -111,7 +118,7 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
 
 
 
-## Running FateSeq
+## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
 
 The cell-events-pipeline pipeline runs on a [SLURM cluster](https://slurm.schedmd.com/overview.html).
@@ -122,7 +129,7 @@ via `sbatch <script>`.
 When you want to rerun the pipeline, having already run it once, create the new folder with the `metadata.xlsx` inside
 BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
-## Installing FateSeq as a spyder project
+## Installing FateSeqNN as a Spyder project
 * Open Projects
 * New project
 * Click existing directory
@@ -136,7 +143,7 @@ BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
 FateSeq project should appear to the left
 
-## Run a FateSeq .py scripts
+## Run a FateSeqNN .py scripts on Spyder
 * Open the .py
 * Modify the pathways in the main section if necessary
 * Run (Ctrl + F5)
@@ -146,6 +153,26 @@ If arguments need to be parse, before running:
 * Open Configuration Per File (Ctrl + F6)
 * Tick "Run with custom configuration"
 * In **General Setting**, modify Command Line Option with the arguments
+
+## Use a GLOW GUI from a terminal
+ * Go to FateSeqNN repository.
+ * Open a terminal
+ * Run:
+```sh
+   source fateseq_venv/bin/activate
+   python GLOW/NameOfGUI.py 
+   ```
+
+
+## Run a FateSeqNN ScPARK .py script on terminal
+ * Go to FateSeqNN repository.
+ * Open a terminal
+ * Run:
+```sh
+   source fateseq_venv/bin/activate
+   python path/to/.py --options if necessary
+   ```
+
 
 ## Testing
 Unit tests are set up for various tasks in [tests](ScPARK/tests) and continuous
