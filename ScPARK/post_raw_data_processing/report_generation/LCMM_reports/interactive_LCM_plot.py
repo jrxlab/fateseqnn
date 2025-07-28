@@ -393,8 +393,9 @@ def plot_both_slopes(fig, df_traj,
     color=df_combined['color_phenotype_slope_type'].drop_duplicates().to_list()
     fig2 = px.violin(df_combined,
                     x=df_combined['custom_label'], y=df_combined['slope'], 
-                    
-                    color_discrete_sequence=color,
+                    color= 'color_phenotype_slope_type',
+                    color_discrete_sequence=colors,
+                    # color_discrete_sequence=color,sg
                     title='Slope Values by Phenotype and Slope Type', 
                     hover_data = ['hover_text'])
 

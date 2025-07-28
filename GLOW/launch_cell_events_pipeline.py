@@ -87,11 +87,11 @@ class LaunchCellEventsPipeline(tk.Tk):
 
         self.notebook.add(self.tab1, text="MetaData")
         self.notebook.add(self.tab2, text="Pipeline Configuration")
-        self.notebook.add(self.tab3, text="Analysis and Plot")
+        # self.notebook.add(self.tab3, text="Analysis and Plot")
 
         self._setup_tab1()
         self._setup_tab2()
-        self._setup_tab3()
+        #self._setup_tab3()
 
         self.launch_btn = ttk.Button(self, text="Launch Cell Events Pipeline", command=self.launch_pipeline)
         # Using grid for layout
@@ -560,20 +560,20 @@ class LaunchCellEventsPipeline(tk.Tk):
             config_pipeline.write(f)
 
         # Update config_plot with new values
-        # Currently not validating
-        for parameter, widget in self.plot_vars.items():
-            section, key = parameter.split("__")
-            # Check the widget type and get the value accordingly
-            if isinstance(widget, tk.StringVar):
-                value = widget.get()
-            elif isinstance(widget, ttk.Combobox):
-                value = widget.get()
-            else:
-                value = widget.get()
-            self.config_plot.set(section, key, value)
+        # # Currently not validating
+        # for parameter, widget in self.plot_vars.items():
+        #     section, key = parameter.split("__")
+        #     # Check the widget type and get the value accordingly
+        #     if isinstance(widget, tk.StringVar):
+        #         value = widget.get()
+        #     elif isinstance(widget, ttk.Combobox):
+        #         value = widget.get()
+        #     else:
+        #         value = widget.get()
+        #     self.config_plot.set(section, key, value)
 
-        with open(os.path.join(result_folder, "config_LCM_plot.ini"), 'w') as f:
-            self.config_plot.write(f)
+        # with open(os.path.join(result_folder, "config_LCM_plot.ini"), 'w') as f:
+        #     self.config_plot.write(f)
 
         return "Config saved successfully!"
 

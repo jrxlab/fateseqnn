@@ -512,7 +512,7 @@ def distribution_plot_fate(ax, df_fate,
     
   
     # Barplot
-    palette = dict(df[['fate','fate_color']].drop_duplicates('fate').to_numpy(dtype='str'))
+    palette = dict(df_fate[['fate','fate_color']].drop_duplicates('fate').to_numpy(dtype='str'))
    
     ax = sns.barplot(x='Fate proportion in %', y='fate', data=sorted_fate_counts, orient='h', hue='fate',
                 ax=ax,
@@ -561,7 +561,7 @@ def distribution_plot_phenotype(ax, df_phenotype,
 
     
     # Barplot
-    palette = dict(df[['phenotype','phenotype_color']].drop_duplicates('phenotype').to_numpy(dtype='str'))
+    palette = dict(df_phenotype[['phenotype','phenotype_color']].drop_duplicates('phenotype').to_numpy(dtype='str'))
    
     ax = sns.barplot(x='Phenotype proportion in %', y='phenotype', data=phenotype_counts, orient='h',
                 ax=ax, hue='phenotype',
@@ -1095,7 +1095,7 @@ def merge_and_save_pdf(name_merged_pdf="LCM_report.pdf",
     for pdf, pathway in zip(pdfs, pdf_pathways):
         merger.append(pathway + pdf)
 
-    merger.write(merged_pdf_pathway + name_merged_pdf)
+    merger.write(merged_pdf_pathway.replace('.pkl','') + name_merged_pdf)
     merger.close()
 
     # # Optionally, remove the temporary plot PDF
@@ -1259,7 +1259,7 @@ def create_first_page(df, time_step, time_limit_minutes_phenotyping,
     year = current_date_time.strftime("%Y")
     c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
     # Save the PDF
-    c.showPage()
+    # c.showPage()
     c.save()
     return c
 
@@ -1269,6 +1269,44 @@ def parse_arguments():
     parser.add_argument('path_to_pickle', help='Path to the pickle file')
     parser.add_argument('config_path', help='Configuration file')
     return parser.parse_args()
+
+
+def generate_pdf_plot(pathway_pickle_file, config_path=None, group_by='Well', progress_callback= None):
+    plt.rcParams['font.sans-serif'] = "Arial"
+    # ALWAYS use sans-serif fonts
+    plt.rcParams['font.family'] = "sans-serif"
+    # Read pickle file
+    df_all_exp = pd.read_pickle(pathway_pickle_file)
+    # if progress_callback:
+    #     progress_callback(10, 'Analyzing Trajectories')
+    df, fig_arguments = process_traj_all_wells(df_all_exp, config_path)
+
+    # Comparison across wells
+    dict_plot_across_wells = generate_fig_data_visualization_across_wells(df, 
+                                                                          **fig_arguments)
+
+    # all features per well
+    # if progress_callback:
+    #     progress_callback(75, 'Generating Plots Across ' + group_by)
+    dict_plot_all_wells = generate_fig_data_visualization_all_wells(df, **fig_arguments)
+
+    # Create the first page of the PDF report
+    c = create_first_page(df, fig_arguments['time_step'],
+                          fig_arguments['time_phenotyping_in_min'],
+                          fig_arguments['cutoff_time'])
+
+    # Save all figs open in a pdf
+    save_all_open_figs_in_pdf(name_pdf_fig="fig_output.pdf",
+                              pdf_pathway='')
+    # if progress_callback:
+    #     progress_callback(95, 'Generating pdf')
+    # Create the report by merging fisrt page with fig pdf
+    merge_and_save_pdf(name_merged_pdf=".pdf",
+                       merged_pdf_pathway=pathway_pickle_file,
+                       pdfs=['first_page_test.pdf', 'fig_output.pdf'],
+                       pdf_pathways=['', ''])
+    # if progress_callback:
+    #     progress_callback(100, 'Done!')
 
 # =============================================================================
 # MAIN
