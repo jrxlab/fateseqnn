@@ -23,8 +23,8 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import plotly.express as px
 import webbrowser
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
-import post_processing.analysis.analyze_trajectories as analyze_trajectories
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
+import ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories as analyze_trajectories
 from skimage import exposure
 import argparse
 from reportlab.lib.pagesizes import A4
@@ -2770,7 +2770,7 @@ def generate_pdf_from_microdissection_plot(
    
     
     # Add an empty page before adding the text
-    c.showPage()
+    # c.showPage()
     c.setFont('Helvetica-Bold', 12)
     c.drawCentredString(300, 750, f"Summary cell distribution")
     # Set font to Arial Bold
@@ -2801,6 +2801,7 @@ def generate_pdf_from_microdissection_plot(
         
     
     df_extract = df[colnames]
+    df_extract.loc[:,'# of cells'] = df_extract.loc[:,'# of cells'].astype('object')
     df_extract.loc[:,'# of cells']  = [str(cells)+f'/{nb_cell_total}' for cells in df_extract['# of cells']]
     
     df_extract.loc[:,'Treatment']  = [f"{drug1} {drug1_dose} {unit1}" for drug1, drug1_dose, unit1 in zip(df['Treatment'],df['Dose'],df['Unit'])]

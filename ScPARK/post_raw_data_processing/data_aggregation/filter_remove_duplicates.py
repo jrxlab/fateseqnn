@@ -6,7 +6,7 @@ import sys
 
 import configparser
 from pathlib import Path
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
 
 #from sklearn.model_selection import train_test_split
 

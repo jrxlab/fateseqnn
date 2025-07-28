@@ -20,7 +20,7 @@ from pathlib import Path
 from datetime import datetime
 
 
-import microdissection_plot 
+import interactive_LCM2uDIS_outputs as microdissection_plot 
 
 # =============================================================================
 # FUNCTIONS
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     df_Zen_positions_coordinates.set_index('Point_name', inplace=True)
     
     # Get frames dimensions
-    config_file = "post_processing/report_generation/config_microdissection.ini"
+    config_file = "ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_uDIS_plot.ini"
     # Get configuration for processing trajectories
     config_features = configparser.ConfigParser()
     # print(config_file)

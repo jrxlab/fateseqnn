@@ -5,7 +5,7 @@ import sys
 from tqdm import tqdm
 from json_any.task.storage import LoadFromJSON
 import glob
-from post_processing.data_aggregation.filter_remove_duplicates import standardize_dates
+from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import standardize_dates
 #import analyzeTrajectories
 
 
