@@ -10,7 +10,7 @@ It consists of 3  major components ([doc](doc/) only contains images for documen
 
 * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
-to perform cell segmentation, tracking, and feature extraction. It has to be installed from a different Gitlab repository (see [Installation Instructions](#installation-instructions)).
+to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** (see [Installation Instructions](#installation-instructions)).
 * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
 * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
 data aggregation, and report generation. In trajectory analysis, various
