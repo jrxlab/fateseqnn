@@ -111,7 +111,7 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
 
 
 
-## Running FateSeq
+## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
 
 The cell-events-pipeline pipeline runs on a [SLURM cluster](https://slurm.schedmd.com/overview.html).
@@ -122,7 +122,7 @@ via `sbatch <script>`.
 When you want to rerun the pipeline, having already run it once, create the new folder with the `metadata.xlsx` inside
 BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
-## Installing FateSeq as a spyder project
+## Installing FateSeqNN as a Spyder project
 * Open Projects
 * New project
 * Click existing directory
@@ -136,7 +136,7 @@ BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
 FateSeq project should appear to the left
 
-## Run a FateSeq .py scripts
+## Run a FateSeqNN .py scripts on Spyder
 * Open the .py
 * Modify the pathways in the main section if necessary
 * Run (Ctrl + F5)
@@ -146,6 +146,26 @@ If arguments need to be parse, before running:
 * Open Configuration Per File (Ctrl + F6)
 * Tick "Run with custom configuration"
 * In **General Setting**, modify Command Line Option with the arguments
+
+## Use a GLOW GUI from a terminal
+ * Go to FateSeqNN reporsitory.
+ * Open a terminal
+ * Run:
+```sh
+   source fateseq_venv/bin/activate
+   python GLOW/NameOfGUI.py 
+   ```
+
+
+## Run a FateSeqNN ScPARK .py script on terminal
+ * Go to FateSeqNN reporsitory.
+ * Open a terminal
+ * Run:
+```sh
+   source fateseq_venv/bin/activate
+   python path/to/.py --options if necessary
+   ```
+
 
 ## Testing
 Unit tests are set up for various tasks in [tests](ScPARK/tests) and continuous
