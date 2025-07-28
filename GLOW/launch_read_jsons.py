@@ -179,38 +179,11 @@ class LaunchReadJsons(tk.Tk):
         # Submit the read_jsons SLURM script and capture the output
         result = subprocess.run(f"sbatch {read_jsons_script_path}", shell=True, capture_output=True,
                                 text=True)
+       
         if result.returncode == 0:  # If sbatch was successful
-            # Extract job ID from the sbatch output
-            read_jsons_jid = result.stdout.strip().split()[-1]
-            # Submit the plotting job that depend on read_jsons
-            # Define the interactive_LCM_plot.py execution script
-            interactive_LCM_plot_script = f"""#!/bin/bash
-#SBATCH --job-name=interactiveLCMPlot
-#SBATCH --output={log_path}/interactiveLCMPlot-%j.out
-#SBATCH --error={log_path}/interactiveLCMPlot-%j.err
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
-#SBATCH --partition=main
-{interactive_LCM_plot_cmd}
-"""
-            # Write the interactive_LCM_plot slurm script to a file
-            interactive_script_path = os.path.join(dir_name, 'interactive_LCM_plot_slurm_script.sh')
-            with open(interactive_script_path, 'w') as f:
-                f.write(interactive_LCM_plot_script)
-
-            # Submit the interactive_LCM_plot SLURM script and capture the output
-            result = subprocess.run(f"sbatch --dependency=afterok:{read_jsons_jid} {interactive_script_path}",
-                                    shell=True, capture_output=True,
-                                    text=True)
-            if result.returncode == 0:  # If sbatch was successful
-                # Display success message using a messagebox
-                tk.messagebox.showinfo("Success", f"Successfully submitted read_jsons and interactive_LCM_plot jobs")
-                self.close_window()
-            else:
-                # Display error message using a messagebox
-                tk.messagebox.showerror("Error", "Error when submitting interactive_LCM_plot job.")
-                self.close_window()
+            # Display success message using a messagebox
+            tk.messagebox.showinfo("Success", f"Successfully submitted read_jsons and interactive_LCM_plot jobs")
+            self.close_window()       
         else:
             tk.messagebox.showerror("Error", "Error when submitting read_jsons job.")
         self.close_window()

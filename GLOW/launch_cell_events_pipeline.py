@@ -732,10 +732,7 @@ source {fateseq_venv_path}
         # Extract from "EndFrame" to the end
         endframe_index = result.find('EndFrame')
         prefix1 = result[:treat_index] + result[endframe_index:] + '.pkl'
-        prefix2 = result[:treat_index] + result[endframe_index:] + '.html'
         pickle_file = os.path.join(result_path, prefix1)
-        html_file = os.path.join(result_path, prefix2)
-        config_plot_file = os.path.join(result_path, "config_LCM_plot.ini")
         python_path = f"export PYTHONPATH={fateseq_path}:$PYTHONPATH"
         # ranking feature as 4 different choices
         # fix little things in config_interactive and launch_pipeline. possibly need to go to IPMC.
@@ -743,11 +740,7 @@ source {fateseq_venv_path}
         # Update the subsequent steps to use the new Excel file
         read_jsons_cmd = (f"source {fateseq_venv_path} && "
                           f"python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file}")
-        # These are the generate plot commands and depend on the JSON, so are called below
-        interactive_plot_cmd = (f"source {fateseq_venv_path} && {python_path} && "
-                                f"python3.10 {script_path_base}/report_generation/interactive_LCM_plot.py {pickle_file} {config_plot_file}")
-        pdf_plot_cmd = (f"source {fateseq_venv_path} && {python_path} && "
-                        f"python3.10 {script_path_base}/report_generation/LCM_pdf_plot.py  {pickle_file} {config_plot_file}")
+       
 
 
         # Define the readJsons.py execution script
@@ -777,67 +770,7 @@ source {fateseq_venv_path}
         else:
             read_jsons_jid = -1
 
-        # Submit the plotting jobs that depend on readJsons. Only do so if that job successfully submitted
-        if int(read_jsons_jid) > 0:
-
-
-            # Define the interactivePlot.py execution script
-            interactive_plot_script = f"""#!/bin/bash
-#SBATCH --job-name=interactivePlot
-#SBATCH --output={log_path}/interactiveLCMPlot-%j.out
-#SBATCH --error={log_path}/interactiveLCMPlot-%j.err
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
-#SBATCH --partition=main
-export PYTHONPATH={fateseq_path}
-{interactive_plot_cmd}
-"""
-            # Write the interactive_plot slurm script to a file
-            interactive_script_path = os.path.join(scripts_path, 'interactive_lcm_plot_slurm_script.sh')
-            with open(interactive_script_path, 'w') as f:
-                f.write(interactive_plot_script)
-
-            # Submit the interactive_plot SLURM script and capture the output
-            result = subprocess.run(f"sbatch --dependency=afterok:{read_jsons_jid} {interactive_script_path}",
-                                    shell=True, capture_output=True,
-                                    text=True)
-            if result.returncode == 0:  # If sbatch was successful
-                success_count += 1
-                interactive_jid = result.stdout.strip().split()[-1]
-            else:
-                interactive_jid = -1
-
-            # Define the pdf_plot.py execution script
-            pdf_plot_script = f"""#!/bin/bash
-#SBATCH --job-name=LCMpdfPlot
-#SBATCH --output={log_path}/LCMpdfPlot-%j.out
-#SBATCH --error={log_path}/LCMpdfPlot-%j.err
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=1G
-#SBATCH --partition=main
-{pdf_plot_cmd}
-"""
-            # Write the pdfPlot slurm script to a file
-            pdf_script_path = os.path.join(scripts_path, 'LCM_pdf_plot_slurm_script.sh')
-            with open(pdf_script_path, 'w') as f:
-                f.write(pdf_plot_script)
-
-            # Submit the pdfPlot SLURM script and capture the output
-            result = subprocess.run(f"sbatch --dependency=afterok:{read_jsons_jid} {pdf_script_path}",
-                                    shell=True, capture_output=True,
-                                    text=True)
-            if result.returncode == 0:  # If sbatch was successful
-                success_count += 1
-                pdf_jid = result.stdout.strip().split()[-1]
-            else:
-                pdf_jid = -1
-
-            if int(pdf_jid) > 0 and int(interactive_jid) > 0:
-                if result.returncode == 0:  # If sbatch was successful
-                    success_count += 1
-
+        
         return success_count
 
 

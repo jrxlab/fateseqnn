@@ -59,17 +59,17 @@ class EditableTable:
         
         # base_dir = os.path.join('/mnt','nas', '02_Analyzed_data', 'Image_analysis','2025')
         # Directory for default file selection
-        config_gui_file = "config_gui.ini"
+        config_glow_file = "config_glow.ini"
         current_folder = os.path.dirname(os.path.abspath(__file__))
-        if not os.path.isfile(os.path.join(current_folder, config_gui_file)):
-            config_gui_file = "user_interfaces/config_gui.ini"
+        if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+            config_glow_file = "user_interfaces/config_glow.ini"
         # Get configuration for processing trajectories
-        config_gui = configparser.ConfigParser()
-        config_gui.read(os.path.join(current_folder, config_gui_file))
+        config_glow = configparser.ConfigParser()
+        config_glow.read(os.path.join(current_folder, config_glow_file))
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
      
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        base_dir = config_gui.get('Paths','default_saving_folder')   
+        base_dir = config_glow.get('Paths','default_saving_folder')   
 
 
         file_path = filedialog.askopenfilename(initialdir=base_dir, filetypes=[("Pickle files", "*.pkl")])
@@ -161,16 +161,26 @@ class EditableTable:
         self.edit_item = item
         self.edit_column = column
 
-    def check_focus(self, event, item, column):
-        """
-        Check if the entry widget has lost focus and save the edit if so.
+    # def check_focus(self, event, item, column):
+    #     """
+    #     Check if the entry widget has lost focus and save the edit if so.
 
-        :param event: The event object.
-        :param item: The selected item in the table.
-        :param column: The column of the selected cell.
-        """
-        if not self.entry_edit.focus_get() == self.entry_edit:
+    #     :param event: The event object.
+    #     :param item: The selected item in the table.
+    #     :param column: The column of the selected cell.
+    #     """
+        # if not self.entry_edit.focus_get() == self.entry_edit:
+        #     self.save_edit(item, column)
+        
+    def check_focus(self, event, item, column):
+        try:
+            if self.entry_edit.focus_get() != self.entry_edit:
+                self.save_edit(item, column)
+        except KeyError:
+            # Likely caused by transient widgets (like messageboxes) being destroyed
             self.save_edit(item, column)
+
+        
 
     def save_edit(self, item, column):
         """
