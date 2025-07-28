@@ -44,12 +44,14 @@ python ~path/to/fateseqnn/fateseq_venv/phenotype_prediction/test-and_predict/mod
 
 ### Installation Instructions
 
-1. **Ensure Python 3.10 is installed:**
+1. **Ensure Python 3.10 and Google Chrome are installed:**
    Make sure you have Python 3.10 installed on your system. You can check your Python version by running:
    ```sh
    python --version
    ```
    If Python 3.10 is not installed, download and install it from the official [Python website](https://www.python.org/downloads/release/python-3100/).
+
+   We are using plotly to generate our interactive reports that relies on Kaleido and Google Chrome. Make use Google Chrome is up-to-date.
 
 2. **Clone the repository:**
    ```sh
