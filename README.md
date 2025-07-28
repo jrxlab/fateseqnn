@@ -148,7 +148,7 @@ If arguments need to be parse, before running:
 * In **General Setting**, modify Command Line Option with the arguments
 
 ## Use a GLOW GUI from a terminal
- * Go to FateSeqNN reporsitory.
+ * Go to FateSeqNN repository.
  * Open a terminal
  * Run:
 ```sh
@@ -158,7 +158,7 @@ If arguments need to be parse, before running:
 
 
 ## Run a FateSeqNN ScPARK .py script on terminal
- * Go to FateSeqNN reporsitory.
+ * Go to FateSeqNN repository.
  * Open a terminal
  * Run:
 ```sh
