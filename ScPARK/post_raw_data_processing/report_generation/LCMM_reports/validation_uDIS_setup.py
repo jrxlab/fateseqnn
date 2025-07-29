@@ -20,7 +20,7 @@ from pathlib import Path
 from datetime import datetime
 
 
-import interactive_LCM2uDIS_outputs as microdissection_plot 
+import LCM2uDIS_plot as microdissection_plot 
 
 # =============================================================================
 # FUNCTIONS
@@ -39,9 +39,8 @@ def parse_arguments_validation_microdissection_setup():
     Users can provide a custom configuration file if desired.
 
     Arguments:
-    - path_to_xlsx (str): Mandatory argument specifying the path to the Excel file containing path data.
-    - --config_path (str): Optional argument specifying the path to the configuration file; defaults to 'config_plot.ini'
-      in the script's directory.
+    - path_to_czexp (str): Mandatory argument specifying the path to the Excel file containing path data.
+
 
     Returns:
     - Namespace: A Namespace object containing the arguments and their values as parsed from the command line.
@@ -73,12 +72,12 @@ if __name__ == "__main__":
     
     # Get Zen positions
     dict_Zen_positions_coordinates =  microdissection_plot.open_czexp_and_get_reference_points(path_to_czexp)
-    
+
     df_Zen_positions_coordinates = pd.DataFrame(dict_Zen_positions_coordinates)
     df_Zen_positions_coordinates.set_index('Point_name', inplace=True)
     
     # Get frames dimensions
-    config_file = "ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_uDIS_plot.ini"
+    config_file = "ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini"
     # Get configuration for processing trajectories
     config_features = configparser.ConfigParser()
     # print(config_file)
@@ -137,7 +136,7 @@ if __name__ == "__main__":
     custom_format = now.strftime("%Y%m%d_%H%M%S")
  
     
-    output_path_unique_id = os.path.join(folder, f'test_PALM_output_{custom_format}.txt')
+    output_path_unique_id = os.path.join(folder, 'test_PALM_output.txt')
     
     print(f'{output_path_unique_id} test_PALM_output.txt has been created')
     microdissection_plot.create_palm_txt_file(

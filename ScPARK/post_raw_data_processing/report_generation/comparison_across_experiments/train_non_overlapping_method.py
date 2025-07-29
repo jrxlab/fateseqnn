@@ -13,7 +13,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 import copy
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
 import seaborn as sns
 import random
 import warnings

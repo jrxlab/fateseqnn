@@ -372,7 +372,7 @@ class ConfigGUI(tk.Tk):
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
         default_folder = config_glow.get('Paths','default_saving_folder')  
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        new_excel_file = filedialog.askopenfilename(initialdir=default_folder, filetypes=[('Excel', '*.xlsx')])
+        new_excel_file = filedialog.askopenfilename(initialdir=default_folder, filetypes=[('Metadata...EndFrame', '*.xlsx')])
         if not  new_excel_file:
             return  # User canceled the file selection
 

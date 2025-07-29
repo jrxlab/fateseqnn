@@ -107,9 +107,10 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    #pytest tests --gpu
    python GLOW/launch_cell_events_pipeline.py
    ```
-   Please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline for more information on testing that portion of the pipeline.
-
-
+   
+   The tests evaluates our image analysis pipeline (please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline 
+   for more information on testing that portion of the pipeline), our script to process fluorescent CFP/YFP time 
+   trajectories [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and our script to validate microdissection set-up [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py).
 
 ## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.

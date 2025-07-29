@@ -106,16 +106,20 @@ def open_czexp_and_get_reference_points(path_to_czexp):
     x_list = [float(line.split('<X>')[1].split('</X>')[0]) for line in  x_lines]
     y_list = [float(line.split('<Y>')[1].split('</Y>')[0]) for line in  y_lines]
     
+  
+    
     # X and Y list are longer with 0 and NAN values
     x_list = x_list[:len(Point_name_list)]
     y_list = y_list[:len(Point_name_list)]
+    
+  
     
     # Create dict
     dict_point = {'Point_name':Point_name_list,
                   'x': x_list,
                    'y': y_list}
     
-    return {'x':StageReferencePoint_coordinates[0],'y':StageReferencePoint_coordinates[1]}
+    return dict_point
 
 
 def save_fig_as_html_and_open_it(fig, pathway_html_file):
@@ -1218,7 +1222,48 @@ def rank_and_select_according_to_one_feature(
 
     return df_ranked, list_sensitive, list_tolerant
 
+def get_frame_and_carrier_dimensions(config_features):
+    ring_center =  dict(config_features.items('RingCenter'))
+    for key, coor in ring_center.items():
+          # Simple check to convert strings that represent integers
+          ring_center[key] = float(coor)
 
+    frame_slide_or_ring = config_features.get('ExperimentSetUpLCMM','frame_slide_or_ring')
+    x_reference_stage_point = config_features.getfloat('FrameSlideLCMM', 'x_reference_stage_point')
+    y_reference_stage_point = config_features.getfloat('FrameSlideLCMM', 'y_reference_stage_point')
+    frame_slide_position_in_container =  config_features.get('FrameSlideLCMM','frame_slide_position_in_container')
+
+    
+    
+    dim = {
+        "height_big_frame": float(75.97e3),
+        "len_big_frame": float(26e3),
+        "height_membrane": float(45e3),
+        "len_membrane": float(17e3),
+        "dist_frame_membrane_x": float(4.5e3),
+
+        "dist_frame_membrane_y_from_bottom": float(7.47e3),
+        "dist_frame_membrane_y_from_up": float(23.5e3),
+        "height_container": float(86e3),
+        "len_container": float(128e3),
+        "dist_container_left_frame_x": float(18e3),
+        "dist_container_between_2_frame_slides_x": float(7e3),
+        "dist_container_frame_slide_y": float(5e3),
+        "len_field": float(512),
+        "ring_center_x": ring_center['x'],
+        "ring_center_y": ring_center['y'],
+        "diameter_inner_ring":22e3,
+        "diameter_external_ring":27e3,
+        "diameter_ring_holder":float(60e3),
+        "x_delta_in_palm":0,
+        "y_delta_in_palm":0,
+        "frame_slide_or_ring": frame_slide_or_ring,
+        "x_reference_stage_point": x_reference_stage_point,
+        "y_reference_stage_point": y_reference_stage_point,
+        "frame_slide_position_in_container":frame_slide_position_in_container}
+    return dim
+
+    
 def read_files_compute_coordinates_and_rank_cells(
         path_to_metadata, config_file, troubleshooting_mode):
     """
@@ -1260,32 +1305,7 @@ def read_files_compute_coordinates_and_rank_cells(
 
     
     
-    dim = {
-        "height_big_frame": float(75.97e3),
-        "len_big_frame": float(26e3),
-        "height_membrane": float(45e3),
-        "len_membrane": float(17e3),
-        "dist_frame_membrane_x": float(4.5e3),
-
-        "dist_frame_membrane_y_from_bottom": float(7.47e3),
-        "dist_frame_membrane_y_from_up": float(23.5e3),
-        "height_container": float(86e3),
-        "len_container": float(128e3),
-        "dist_container_left_frame_x": float(18e3),
-        "dist_container_between_2_frame_slides_x": float(7e3),
-        "dist_container_frame_slide_y": float(5e3),
-        "len_field": float(512),
-        "ring_center_x": ring_center['x'],
-        "ring_center_y": ring_center['y'],
-        "diameter_inner_ring":22e3,
-        "diameter_external_ring":27e3,
-        "diameter_ring_holder":float(60e3),
-        "x_delta_in_palm":0,
-        "y_delta_in_palm":0,
-        "frame_slide_or_ring": frame_slide_or_ring,
-        "x_reference_stage_point": x_reference_stage_point,
-        "y_reference_stage_point": y_reference_stage_point,
-        "frame_slide_position_in_container":frame_slide_position_in_container}
+    dim = get_frame_and_carrier_dimensions(config_features)
 
     # # Select metadata
     # xl_metadata_path = [l for l in list_files_json_path if 'metadata_EndFrame' in str(l) and 'xlsx' in str(l)][0]
@@ -2449,7 +2469,7 @@ Returns:
     
     
     
-    df_csv['Unique ID'] = df_csv['Date'].astype(str) + '_'+df_csv['Time of Treatment'].astype(str) +\
+    df_csv['Unique ID'] = df_csv['Date'].astype(str) + '_'+df_csv['Time of Treatment'].astype(str).replace(':','') +\
         '_'+df_csv['Position'].astype(str)+'_'+df_csv['Original Cell ID'].astype(str)
     # df_csv_to_export = df_csv[df_csv['Predicted Phenotype'] != 'U' and df_csv['Predicted Phenotype'] != 'D']
    
@@ -2770,7 +2790,7 @@ def generate_pdf_from_microdissection_plot(
    
     
     # Add an empty page before adding the text
-    # c.showPage()
+    c.showPage()
     c.setFont('Helvetica-Bold', 12)
     c.drawCentredString(300, 750, f"Summary cell distribution")
     # Set font to Arial Bold
@@ -2801,7 +2821,6 @@ def generate_pdf_from_microdissection_plot(
         
     
     df_extract = df[colnames]
-    df_extract.loc[:,'# of cells'] = df_extract.loc[:,'# of cells'].astype('object')
     df_extract.loc[:,'# of cells']  = [str(cells)+f'/{nb_cell_total}' for cells in df_extract['# of cells']]
     
     df_extract.loc[:,'Treatment']  = [f"{drug1} {drug1_dose} {unit1}" for drug1, drug1_dose, unit1 in zip(df['Treatment'],df['Dose'],df['Unit'])]
@@ -2838,8 +2857,10 @@ def generate_pdf_from_microdissection_plot(
 
     # Loop through each Plotly figure and add it to the PDF
     for name_fig, fig in dict_fig_pdf.items():
+        a4_width_px = 2480
+        a4_height_px = 3508
         # Convert Plotly figure to PNG image
-        img_data = fig.to_image(format="jpeg")
+        img_data = fig.to_image(format="jpeg",width=a4_width_px, height=a4_height_px, scale=1)
 
         # Save PNG image to a temporary file
         with tempfile.NamedTemporaryFile(delete=False, suffix='.jpeg') as tmp_file:
