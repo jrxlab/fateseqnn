@@ -10,10 +10,10 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.preprocessing import StandardScaler
-from prediction.train.train_and_evaluate_model import BinaryClassificationNN
-from prediction.train.train_and_evaluate_model import compute_metrics
-from post_processing.analysis.analyze_trajectories import process_traj_all_wells
-from post_processing.data_aggregation.filter_remove_duplicates import write_cutoff_to_config_plot
+from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import BinaryClassificationNN
+from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import compute_metrics
+from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
+from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import write_cutoff_to_config_plot
 import os
 import argparse
 import configparser
