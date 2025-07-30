@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Wed Jul 30 15:24:09 2025
+
+@author: mpere
+"""
+
+
+import tkinter as tk
+from tkinter import filedialog, simpledialog, messagebox
+import pandas as pd
+import os
+import subprocess
+import numpy as np
+from datetime import datetime
+import configparser
+# Import the function
+from ScPARK.post_raw_data_processing.report_generation.comparison_across_experiments.compare_LCM_conditions_plot import generate_comparative_html_report
+
+def get_analyzed_LCMM_folder():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    analyzed_LCMM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
+    return analyzed_LCMM_folder
+
+def find_folders_starting_with(starting_folder_name, search_root='.'):
+    matching_folders = []
+    for folder in os.listdir(search_root):
+            if folder.startswith(starting_folder_name):
+                full_path = os.path.join(search_root, folder)
+                matching_folders.append(full_path)
+    return matching_folders
+
+def find_unique_microdissection_file(folder_path):
+    matches = [
+        os.path.join(folder_path, f)
+        for f in os.listdir(folder_path)
+        if f.endswith('microdissection_cell_selection.xlsx')
+    ]
+
+    if len(matches) == 0:
+        print("No matching .xlsx file found.")
+        return []
+        
+    elif len(matches) > 1:
+        print("Multiple matching .xlsx files found, first one returned.")
+        return pd.read_excel(matches[0], header = 0)
+    else:
+        return pd.read_excel(matches[0], header = 0)
+
+def read_lcmm_excel_and_generate_sending_sheet(excel_path):
+    # Read LCMM experiments excel
+    print('Path to excel: ',excel_path)
+    lcmm_exp_list_date_pdf = pd.read_excel(excel_path)
+    
+    analyzed_LCMM_folder = get_analyzed_LCMM_folder()
+    
+    final_df = pd.DataFrame()
+    # for each date, 
+    for date in lcmm_exp_list_date_pdf.Date:
+        year = date[:4]
+        year_folder = os.path.join(analyzed_LCMM_folder,year)
+        starting_folder_name = date.replace('-','')+'_LCMM'
+        list_of_corresponding_folders = find_folders_starting_with(starting_folder_name,search_root=year_folder)
+        if list_of_corresponding_folders:
+            for exp_folder in list_of_corresponding_folders:
+                print('Analyzed LCMM folder: ',os.path.join( year_folder ,exp_folder))
+                # read microdissection_selection.xlsx
+                udis_selection_df = find_unique_microdissection_file(os.path.join( year_folder ,exp_folder))
+                if  type(udis_selection_df)!=list:
+                    # print(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip())
+                    cells_selected_df = udis_selection_df[(udis_selection_df['Selected (True/False)']==1) |(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip()!='')]
+                    print(cells_selected_df)
+                    # concat
+                    final_df = pd.concat((final_df, cells_selected_df), axis = 0)
+        else:
+            print('No corresponding folder')               
+    return final_df
+
+    
+
+def create_excel_and_run():
+    repo_path = filedialog.askdirectory(title="Select Repository Folder")
+ 
+
+    def ask_features(default_text):
+        def on_ok():
+            nonlocal user_input
+            user_input = entry.get()
+            dialog.destroy()
+    
+        user_input = None
+        dialog = tk.Toplevel()
+        dialog.title("Phenotyping features")
+        dialog.geometry("500x100")
+    
+        tk.Label(dialog, text="Enter features (comma-separated):").pack(pady=5)
+        entry = tk.Entry(dialog, width=80)
+        entry.insert(0, default_text)
+        entry.pack(padx=10)
+        entry.focus()
+    
+        tk.Button(dialog, text="OK", command=on_ok).pack(pady=5)
+        dialog.transient(root)
+        dialog.grab_set()
+        root.wait_window(dialog)
+        
+        # Convert to list of strings
+        if user_input:
+            return [f.strip().strip("'\"") for f in user_input.split(",") if f.strip()]
+        else:
+            return []
+        # return user_input
+    
+    if not repo_path:
+        return
+
+    try:
+        # Create Excel with empty template
+     
+        parent_folder_name = os.path.basename(repo_path)
+        now = datetime.now()
+        current_date = now.strftime("%Y%m%d")
+        current_time = now.strftime("%H%M")
+        
+        # print("Date:", current_date)
+        # print("Time:", current_time)
+
+        excel_path = os.path.join(repo_path, f"{parent_folder_name}_{current_date}_{current_time}_LCMM_experiments.xlsx")
+        df = pd.DataFrame([['Examples_to_delete (year-mm-dd)'],['2025-06-30'],['2024-05-10']],columns=["Date"])
+        df.to_excel(excel_path, index=False)
+
+        # Open Excel to let user fill data
+        
+        # subprocess.Popen(f'start "" "{excel_path}"', shell=True)
+        subprocess.run(['xdg-open',f"{excel_path}"])
+        messagebox.showinfo("Edit Excel", f"Please fill the Excel file:\n{excel_path}\n\nSave it!\n\nClick OK when you're done and Excel is closed.")
+
+        # Read back to ensure it's not empty
+        df_check = pd.read_excel(excel_path)
+        if df_check.empty:
+            messagebox.showwarning("No Data", "Excel file is empty. Please fill at least one row.")
+            return
+
+        # Read excel
+        cell_info_df = read_lcmm_excel_and_generate_sending_sheet(excel_path)
+        # save excel
+        parent_folder_path = os.path.dirname(excel_path)
+        parent_folder_name = os.path.basename(parent_folder_path)
+        cell_info_df.to_excel(os.path.join(parent_folder_path,parent_folder_name+f"{current_date}_{current_time}_cell_info.xlsx"), index = False)
+        
+
+        messagebox.showinfo("Success", "Order sheet generated successfully.")
+        
+        # Close the GUI window
+        root.destroy()
+
+    except Exception as e:
+        messagebox.showerror("Error", f"An error occurred:\n{str(e)}")
+
+
+# GUI Setup
+root = tk.Tk()
+root.title("get_selected_cell_info")
+root.geometry("420x200")
+
+label = tk.Label(root, text="Get selected cells for uDIS data", font=("Arial", 14, "bold"))
+label.pack(pady=10)
+
+desc = tk.Label(root, text="1. Select a repository to save your .xlsx\n2. Edit the Excel file with LCMM dates\n3. Selected cells data will be saved in .._cell_info.xlsx", font=("Arial", 10))
+desc.pack(pady=5)
+
+button = tk.Button(root, text="Start Process", command=create_excel_and_run, font=("Arial", 12), bg="#6EC1E4")
+button.pack(pady=15)
+
+root.mainloop()
+
+# if __name__ == "__main__":
+   #  read_lcmm_excel_and_generate_sending_sheet(excel_path=\
+   # '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/03_RNAseq_data/PANC_1_KC8/20250730_1620_LCMM_experiments.xlsx')

@@ -3,7 +3,7 @@
 """
 Created on Wed Jul 30 11:53:36 2025
 
-@author: jrxlab
+@author: mpere
 """
 
 import tkinter as tk
