@@ -4,7 +4,7 @@ FateSeqNN is an advanced suite of software tools designed to automate cell fate 
 
 
 It consists of 3  major components ([doc](doc/) only contains images for documentation):
-* [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol and in the corresponding article (in writing).
+* [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol and in the corresponding article (in writing). **It has to be donwloaded from a Zenodo repository** (see [Installation Instructions](#installation-instructions)).
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** containing all the scripts coresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch Cell-event pipeline in parallel on a SLURM cluster. Additional tools allow users to manually correct the death time and rerun interactive report generation with custom options. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.** 
 * [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
 
@@ -29,7 +29,7 @@ from the json, tiff, and raw czi data.
 of features extracted from the microscopy images, including FRET ratios,
 flourescence, and morphological characterisits. Earlier scripts predict cell
 fate based on the model parameters on FRET ratio calculated during post
-processing. Predictions are used as input to produce the microdissection report. This folrder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
+processing. Predictions are used as input to produce the microdissection report. This folder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
  *[RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
 cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
 to calculate differential gene expression; results are plotted as heatmaps,
@@ -111,9 +111,12 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    python GLOW/launch_cell_events_pipeline.py
    ```
    
-   The tests evaluates our image analysis pipeline (please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline 
+   The tests evaluate our image analysis pipeline (please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline 
    for more information on testing that portion of the pipeline), our script to process fluorescent CFP/YFP time 
    trajectories [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and our script to validate microdissection set-up [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py).
+
+10. **Validate microdissection set-up:**
+
 
 ## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
