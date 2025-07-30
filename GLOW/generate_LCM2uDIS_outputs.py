@@ -420,7 +420,7 @@ class ConfigGUI(tk.Tk):
             
             # print(new_excel_file,config_path,self._update_progress)
             self._close_window()
-            # lcmm_post_phenotrack.launch_lcmm_post_cell_event_pipeline(new_excel_file, config_path,
+            # lcmm_post_cell_events_pipeline.launch_lcmm_post_cell_event_pipeline(new_excel_file, config_path,
             #                                                  progress_callback = None)
             # self._run_long_task(new_excel_file,
             #                     config_path,

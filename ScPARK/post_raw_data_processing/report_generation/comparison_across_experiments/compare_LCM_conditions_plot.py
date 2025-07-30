@@ -26,15 +26,61 @@ import plotly.express as px
 # =============================================================================
 # FUNCTIONS
 # =============================================================================
+def get_analyzed_LCM_folder():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
+    return analyzed_LCM_folder
+    
 def longest_string(lst):
+    '''
+    Return the element of the list lst with the longest length.
+
+    Parameters
+    ----------
+    lst : TYPE
+        DESCRIPTION.
+
+    Returns
+    -------
+    TYPE
+        DESCRIPTION.
+
+    '''
     if not lst:
         return None  # Return None if the list is empty
     return max(lst, key=len)
 def get_corrected_pkl_path(result_path):
+    '''
+    Get the .pkl with the biggest number of '_corrected" in it inside result_path."
 
-    endframe_index = result_path.find('EndFrame')
+    Parameters
+    ----------
+    result_path : TYPE
+        DESCRIPTION.
 
+    Raises
+    ------
+    ValueError
+        DESCRIPTION.
 
+    Returns
+    -------
+    pkl_path : TYPE
+        DESCRIPTION.
+
+    '''
+
+ 
     list_corrected_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') ]
     
     if len(list_corrected_pkl)>0 :
@@ -49,20 +95,35 @@ def get_corrected_pkl_path(result_path):
         raise ValueError(f'No pkl in {result_path}')
 
 def save_fig_as_html_and_open_it(fig, pathway_html_file):
+    '''
+    Save html plotly figure and open it in web browser.
+
+    Parameters
+    ----------
+    fig : TYPE
+        DESCRIPTION.
+    pathway_html_file : TYPE
+        DESCRIPTION.
+
+    Returns
+    -------
+    None.
+
+    '''
     fig.write_html(pathway_html_file)
     webbrowser.open(pathway_html_file)
 
-def get_parent_folder_pkl(date, nas_folder = '/mnt/nas/02_Analyzed_data/Image_analysis/'):
+def get_parent_folder_pkl(date, analyzed_LCM_folder):
     if '2024' in date :
-        parent_folder = os.path.join(nas_folder,'2024')
+        parent_folder = os.path.join(analyzed_LCM_folder,'2024')
     elif '2023' in date:
-        parent_folder = os.path.join(nas_folder,'2023')
+        parent_folder = os.path.join(analyzed_LCM_folder,'2023')
     else:
-        raise ValueError ('Exp. not in NAS')
+        raise ValueError ('Exp. not in Database')
         
     all_folders = os.listdir(parent_folder)
-    date_nas_standard = date.replace('-','')
-    date_folder = [os.path.join(parent_folder,fold) for fold in all_folders if date_nas_standard in fold]
+    date_pkl_standard = date.replace('-','')
+    date_folder = [os.path.join(parent_folder,fold) for fold in all_folders if date_pkl_standard in fold]
     if len(date_folder) ==1 :
         return date_folder[0]
     elif len(date_folder) >1:
@@ -75,30 +136,15 @@ def get_parent_folder_pkl(date, nas_folder = '/mnt/nas/02_Analyzed_data/Image_an
     else:
         raise ValueError(f'No corresponding folder available for {date}')
     
-def get_pkl_from_date(date, nas_folder = '/mnt/nas/02_Analyzed_data/Image_analysis/'):
-    parent_folder = get_parent_folder_pkl(date, nas_folder)
+def get_pkl_from_date(date, analyzed_LCM_folder):
+    parent_folder = get_parent_folder_pkl(date, analyzed_LCM_folder)
     pkl_path = get_corrected_pkl_path(parent_folder)
     return pd.read_pickle(pkl_path)
     
-    # all_folders = os.listdir(parent_folder)
-    # date_nas_standard = date.replace('-','')
-    # date_folder = [os.path.join(parent_folder,fold) for fold in all_folders if date_nas_standard in fold]
-    # if len(date_folder) ==1 :
-    #     pkl_path = get_corrected_pkl_path(date_folder[0])
-    #     return pd.read_pickle(pkl_path)
-    # elif len(date_folder) >1:
-    #     date_folder_LCM = [f for f in date_folder if 'LCM_' in f]
-    #     if len(date_folder_LCM)>1:
-    #         print(f'Multiple folders corresponding to {date}, first one selected ({date_folder_LCM[0]})')
-    #         pkl_path = get_corrected_pkl_path(date_folder_LCM[0])
-    #     else:
-    #         pkl_path = get_corrected_pkl_path(date_folder_LCM[0])
-    #     return pd.read_pickle(pkl_path)
-    # else:
-    #     raise ValueError(f'No pkl or corresponding folder available for {date}')
+
     
     
-def get_pkls(path_to_xl):
+def get_pkls(path_to_xl,analyzed_LCM_folder):
     df_paths = pd.read_excel(path_to_xl,header = 0)
     dict_pkl = {}
     nb_total_wells = 0
@@ -113,11 +159,11 @@ def get_pkls(path_to_xl):
         else:
             name_exp = row['Rename']
             
-        if  not type(row['Pickle'])==str:
-            df =  get_pkl_from_date(date)
+        if  not type(row['Specific Pickle'])==str:
+            df =  get_pkl_from_date(date,analyzed_LCM_folder)
         else:
-            parent_folder = get_parent_folder_pkl(date)
-            pkl_path = os.path.join(parent_folder,row['Pickle'])
+            parent_folder = get_parent_folder_pkl(date,analyzed_LCM_folder)
+            pkl_path = os.path.join(parent_folder,row['Specific Pickle'])
             df =  pd.read_pickle(pkl_path)
             
         if not type(row['Wells'])== str:
@@ -134,11 +180,14 @@ def generate_first_page(dict_pkl):
     return {}
 
 
-def generate_html_report(path_to_xl, cutoff_time_list,
+def generate_comparative_html_report(path_to_xl, cutoff_time_list,
                          config_path,
-                         features_to_compare):
+                         features_to_compare,
+                         additional_saving_name =''):
+    # get lcm folder
+    analyzed_LCM_folder = get_analyzed_LCM_folder()
     # Open xl to pkl files pathways + Wells
-    dict_pkl, nb_wells = get_pkls(path_to_xl)
+    dict_pkl, nb_wells = get_pkls(path_to_xl,analyzed_LCM_folder)
     
     # Generate first page of the report
     dict_fig = generate_first_page(dict_pkl)
@@ -203,9 +252,9 @@ def generate_html_report(path_to_xl, cutoff_time_list,
     path = Path(path_to_xl)
     output_path = path.parent
     path_to_html_report = os.path.join(
-        output_path, 'non_overlapping_method_training_report.html')
+        output_path, 'phenotype_prediction_time_and_feature_comparative_report'+additional_saving_name+'.html')
     
-    generate_html_from_fig_stack(dict_fig, path_to_html_report, 'Training non_overlapping method')
+    generate_html_from_fig_stack(dict_fig, path_to_html_report, 'Identifying best phenotyping time and feature report')
 
 
 
@@ -322,7 +371,7 @@ def generate_comparative_barplot_html(df_outliers_total):
     
     for i,feature in enumerate(features):
         df_per_feat  = df_outliers_total[df_outliers_total['feature'] == feature]
-        df_per_feat['Index']=df_per_feat.index
+        df_per_feat.loc[:,'Index']=df_per_feat.index
         fig_per_feat = px.bar(df_per_feat, x='Date + Well + cutoff_time', y="Outliers", 
                               color="phenotype", title=feature)
         
@@ -538,7 +587,7 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
                 # Create labels & color map
                 custom_label = [p+ f" - {well} ({nb_of_outlier_sen}/{sen_total})" if p=='Sensitive' else p+ f" - {well} ({nb_of_outlier_tol}/{tol_total})" \
                                     for p in df_pkl_analyzed_per_well['phenotype']]
-                df_pkl_analyzed_per_well['custom_label'] = custom_label 
+                df_pkl_analyzed_per_well.loc[:,'custom_label'] = custom_label 
             
                 colors =  df_pkl_analyzed_per_well['phenotype_color'].drop_duplicates().tolist()
                 
@@ -691,11 +740,12 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
 if __name__ == "__main__":
     
     print('Train non overlapping method')
-    config_path = "/mnt/nas/02_Analyzed_data/Image_analysis/datasets/train_non_overlapping_method/config_plot.ini"
-    path_to_xl = '/mnt/nas/02_Analyzed_data/Image_analysis/datasets/train_non_overlapping_method/experiments_to_compare.xlsx'
+    config_path = "ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini"
+    path_to_xl = 'Database/identify_LCMM_conditions/compare_LCM_experiments_PANC_KC7.xlsx'
     
-    generate_html_report(path_to_xl = path_to_xl,
-                         cutoff_time_list=[90], #[60,90,120]
+    generate_comparative_html_report(path_to_xl = path_to_xl,
+                         cutoff_time_list=[90,60], #[60,90,120]
                          config_path = config_path ,
-                         features_to_compare = ['slope_max','slope_mean_four_last_frames']) #'k','slope_max','slope_mean_four_last_frames'
+                         features_to_compare = ['slope_max','slope_mean_four_last_frames','k'],
+                         additional_saving_name  = '') #'k','slope_max','slope_mean_four_last_frames'
     

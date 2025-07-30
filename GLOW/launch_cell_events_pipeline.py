@@ -21,7 +21,7 @@ class LaunchCellEventsPipeline(tk.Tk):
         # Get configuration for processing trajectories
         config_glow = configparser.ConfigParser()
         config_glow.read(os.path.join(current_folder, config_glow_file))
-        model_path = config_glow.get('Paths','path_to_phenotrack_model')
+        model_path = config_glow.get('Paths','path_to_cell_events_pipeline_model')
         self.model_path = model_path
         default_saving_folder = config_glow.get('Paths','default_saving_folder')
 
@@ -607,7 +607,7 @@ class LaunchCellEventsPipeline(tk.Tk):
 
         # pipeline_subpath = [
         #     'Workspace', '01-Software', 'fateseq',
-        #     'phenotrack', 'run_pipeline.py'
+        #     'cell_events_pipeline', 'run_pipeline.py'
         # ]
         # home_dir = os.environ['HOME']
         # pipeline_path = os.path.join(home_dir, *pipeline_subpath)

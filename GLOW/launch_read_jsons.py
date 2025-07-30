@@ -57,12 +57,12 @@ class LaunchReadJsons(tk.Tk):
 
     def read_available_features(self):
         parent_dir = os.path.dirname(self.filepath)
-        config_phenotrack = configparser.ConfigParser()
+        config_cell_events_pipeline = configparser.ConfigParser()
         # print(config_file)
-        config_phenotrack.read(os.path.join(parent_dir,'config.ini'))
-        list_signals = config_phenotrack.get('Sequence','channels')
-        ratio_channels = config_phenotrack.get('Channels','ratio_channels')
-        background_suffix =  config_phenotrack.get('Channels','background_suffix')
+        config_cell_events_pipeline.read(os.path.join(parent_dir,'config.ini'))
+        list_signals = config_cell_events_pipeline.get('Sequence','channels')
+        ratio_channels = config_cell_events_pipeline.get('Channels','ratio_channels')
+        background_suffix =  config_cell_events_pipeline.get('Channels','background_suffix')
         feature_values = list_signals
         for i,ratio in enumerate(ratio_channels):
             fluo1 = ratio[0]
