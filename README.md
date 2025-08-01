@@ -74,15 +74,6 @@ python ~path/to/fateseqnn/fateseq_venv/phenotype_prediction/test-and_predict/mod
    python -m venv fateseqnn_venv
    source fateseqnn_venv/bin/activate
    ```
-   Windows:
-
-   Find the path to your Python executable, often at `C:\Users\%username%\AppData\Local\Programs\Python\Python36\python.exe`
-
-   Install `virtualenv` if it isn't already, then run
-   ```sh
-   pip install virtualenv
-   virtualenv --python C:\Path\To\Python\python.exe venv
-   ```
 
 5. **Upgrade pip:**
    ```sh

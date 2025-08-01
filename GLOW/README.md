@@ -67,8 +67,14 @@ corrections, be sure to delete intermediary files and rename the final version s
 
 ## Usage - generate LCM interactive report
 
-## Usage - generate LCM2uDIS files
+## Usage - generate LCM2uDIS outputs
 
 ## Usage - generate LCMM report
 
-## Usage - readJson2pkl
+## Usage - launch read jsons
+
+## Usage - identify best phenotyping time and feature
+
+## Usage - prepare cell info before sequencing
+
+
