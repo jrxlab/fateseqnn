@@ -1,6 +1,6 @@
-# Post processing
+# Post Raw Data processing
 
-Post processing consists of four major components:
+Post Raw Data processing contains all script to generate our reports after running cell-events pipeline of each position. This module consists of four major components:
 
 * **Data aggregation:** 
      * [read_jsons.py](data_aggregation/read_jsons.py) script for reading all the JSONs in an experiment and
@@ -10,19 +10,24 @@ the features of interest from the JSONs into an npz for the neural net
 training/testing;
      * [filter_remove_duplicates.py](data_aggregation/filter_remove_duplicates.py) script for filtering each experiment based on date, dealing
 with cells that divide (*2 sisters cells will have the same FRET trajectories before division which can lead to over training for the NN*), and splitting into two matrices of train/test (training is later further divided into training and validation).
+
+
 * **Traj. Analysis:** the module [analyze_trajectories.py](analysis/analyze_trajectories.py) is
 used by multiple pieces of the software suite to process the FRET trajectories,
 smoothing and then calculating the k of the C8 model and the maximum slope.
-* **Report generation:** is divising into two folders:
-    * **LCMM reports:** focuses onf genrating reports exclusively for LCM and LCMM. LCM report generation operates on the pkl file of FRET ratios 
-and produces an [interactive report](report_generation/interactive_plot.py) in [HTML](report_generation/generate_html.py) via Plotly and a static [PDF report](report_generation/pdf_plot.py). 
-The script [microdissection_plot](report_generation/microdissection_plot.py) generates a report for microdissection from the prediction and
-from the json, tiff, and raw czi data. It also generates a cell_selection.xlsx in the analyzed data folder for the biologist with each cell selected for microdissection. 
-For now, compute field coordinates post-flip in Palm and create a .txt for Palm (palm_output.txt), an html report with the experiments data, fret trajectories, cell predicted phenotypes and last frame flipped along with the .xlsl with the cells predicted.
-The script [microdissection_report](report_generation/microdissection_report.py) generates a final pdf report with the cells selected for RNAseq after microdissection.
 
-As all LCM and LCMM report generation scripts called [analyze_trajectories.py](traj_analysis/analyze_trajectories.py) to process FRET signal, they also require a configuration file with all parameters for both signal processing and report generation. Two templates of this configuration file are available in [config_files_template](config_files_template/) folder, one corresponding to a Long-term LCM set-up ([config_LCM_plot.ini](config_files_template/config_LCM_plot.ini)) and one for a LCMM ([config_uDIS_plot.ini](config_files_template/config_uDIS_plot.ini)). Both contain the same parameters but with different values according to the type of experiment (LCM or LCMM). A description of these parameters is given below ([Config_plot](#config_plot)).
-    * **comparison_across_experiments:** 
+
+* **Report generation:** is divising into two folders:
+    * **LCMM reports:** focuses onf generating reports exclusively for LCM and LCMM. LCM report generation operates on the pkl file of FRET ratios 
+and produces an [interactive report](report_generation/interactive_LCM_plot.py) in [HTML](report_generation/generate_LCM_html.py) via Plotly and a static [PDF report](report_generation/LCM_pdf_plot.py). 
+The script [interactive_LCM2uDIS_outputs](report_generation/interactive_LCM2uDIS_outputs.py) generates a report for microdissection by first calling[model_predict](phenotype_prediction/test_and_predict/model_predict.py) to predict cell phenotypes and save them in a pkl and then [LCM2uDIS_plot.py](report_generation/LCM2uDIS_plot.py) that will generate the LCM2uDIS interactive html report using jsons, tiff annoated masks, and raw czi data for each position.This html report contains the experiment metadata (cell line, experimentalist, date, drug dose, etc), fret trajectories (raw and processed), cell predicted phenotypes and last frame polarized channel with its annotated segmentation mask, flipped after LCM. Each field/position coordinates post-flip is saved in palm_output.txt and can be uploaded in Palm (Zeiss microdissection software) to retrieve each position after flip, just before microdissection. This script also generates  cell_selection.xlsx in the analyzed data folder for the biologist with each cell selected for microdissection. Once microdissection is over, the experimentalist must fill cell_selection.xlsx "Selected" and "96_Well Plate" columns. The script [pdf_LCMM_final_report](report_generation/pdf_LCMM_final_report.py) generates a final pdf report with the cells selected for RNAseq after microdissection using cell_selection.xlsx.
+
+As all LCM and LCMM report generation scripts call [analyze_trajectories.py](traj_analysis/analyze_trajectories.py) to process FRET signal, they also require a configuration file with all parameters for both signal processing and report generation. Two templates of this configuration file are available in [config_files_template](config_files_template/) folder, one corresponding to a Long-term LCM set-up ([config_LCM_plot.ini](config_files_template/config_LCM_plot.ini)) and one for a LCMM ([config_uDIS_plot.ini](config_files_template/config_uDIS_plot.ini)). Both contain the same parameters but with different values according to the type of experiment (LCM or LCMM). A description of these parameters is given below ([Config_plot](#config_plot)).
+
+    * **comparison_across_experiments:** is used to generate reports that compare several LCM experiments together, wheter to identify optimal phenotyping time windoc or feature ([compare_LCM_conditions_plot.py](comparison_across_experiments/compare_LCM_conditions_plot.py)) or during phenotyping neural network training ([nn_result_plot.py](comparison_across_experiments/nn_result_plot.py)).
+
+
+
 * **Data Mining:**
 
 
@@ -197,16 +202,16 @@ This section is only useful in a microdissection setting. It configures paramete
 ### [analyze_trajectories.py](analysis/analyze_trajectories.py)
 Open the .pkl containing the raw FRET signal for each cell, process the FRET signal according to the parameters of config_plot.ini and compute different features such as C8 model parameters and the FRET slopes.
 Be careful in config_plot.ini as a lot of parameters have an important effect on signal quality.
-![Signal_processing_efects](user_interfaces/doc/images/jrxlab_signal_processing_comparison.png)
+![Signal_processing_efects](doc/images/jrxlab_signal_processing_comparison.png)
 
 
 ## data_aggregation
 ### [read_json.py](data_aggregation/read_json.py)
-Open .json created by phenotrack and only keeps the FRET trajectories and the centroid coordinates of the last frame of each cell. Save these info into a .pkl in the parent folder.
+Open .json created by cell-events-pipeline and only keeps the FRET trajectories and the centroid coordinates of the last frame of each cell. Save these info into a .pkl in the parent folder.
 
 ### [json_features_to_npz.py](data_aggregation/json_features_to_npz.py)
 Use to create the NN dataset training by flattening the 23 time features into a 2D matrix (f1[t0],f1[t1],f1[t2],...f2[t0],f2[t1], etc).
-![Flatten_matrix](user_interfaces/doc/images/report_generation_data_flatten.png)
+![Flatten_matrix](doc/images/report_generation_data_flatten.png)
 
 ### [filter_remove_duplicates.py](data_aggregation/json_features_to_npz.py)
 Use to create a big training dataset for prediction training by concatenating different datasets matching a certain criteria (date, drug_dose, etc)
@@ -222,7 +227,7 @@ Take a metadata...EndFrame.xlsx & a config_plot.ini to generate an html report i
 ### [microdissection_report.py](microdissection_report.py)
 Takes the completed date_time_of_treatment_cell_selection....xlsx after the microdissection to create a pdf final_report to count the selected cells for rnaseq and their place on the 96-well plate.
 
-### [lcmm_post_phenotrack.py](lcmm_post_phenotrack.py)
+### [lcmm_post_cell-events-pipeline.py](lcmm_post_cell-events-pipeline.py)
 Run read_json to create a pkl, run test_model to get the prediction, run microdissection_plot to get the html report
 
 ### [nn_results_plot.py](nn_results_plot.py)
