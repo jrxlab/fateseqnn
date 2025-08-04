@@ -8,10 +8,10 @@ to perform cell segmentation, tracking, and feature extraction. **It has to be i
 (see [Installation Instructions](./README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details.
  * [imageJ_helpers](imageJ_helpers/README.md) contains a java script to open at the same time both .czi raw images and annotated segmentation mask for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline.
  * [Post Raw Data processing](post_raw_data_processing/README.md) includes:
-                * trajectory analysis
-                * data aggregation 
-                * report generation 
-                * data mining scripts.
+     * trajectory analysis
+     * data aggregation 
+     * report generation 
+     * data mining scripts.
  In trajectory analysis, various filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
 of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al., MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for
 identify outliers indicative of drug-sensitive and drug-tolerant cells.
