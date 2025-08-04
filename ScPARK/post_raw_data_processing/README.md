@@ -8,7 +8,7 @@ the features of interest from the JSONs into an npz for the neural net
 training/testing; script for filtering each experiment based on date, dealing
 with cells that divide, and splitting into two matrices of train/test (training
 is later further divided into training and validation).
-* Analysis: the module [analyze_trajectories.py](analysis/analyze_trajectories.py) is
+* Traj. Analysis: the module [analyze_trajectories.py](analysis/analyze_trajectories.py) is
 used by multiple pieces of the software suite to process the FRET trajectories,
 smoothing and then calculating the k of the C8 model and the maximum slope.
 * Report generation: Report generation operates on the pkl file of FRET ratios 
@@ -17,7 +17,9 @@ The script [microdissection_plot](report_generation/microdissection_plot.py) gen
 from the json, tiff, and raw czi data. It also generates a cell_selection.xlsx in the analyzed data folder for the biologist with each cell selected for microdissection. 
 For now, compute field coordinates post-flip in Palm and create a .txt for Palm (palm_output.txt), an html report with the experiments data, fret trajectories, cell predicted phenotypes and last frame flipped along with the .xlsl with the cells predicted.
 The script [microdissection_report](report_generation/microdissection_report.py) generates a final pdf report with the cells selected for RNAseq after microdissection.
-* Matlab utilities: scripts to tranform several output from fateseqNN into files that matlab is able to read.
+* Data Mining
+
+
 ## Config_plot
 ### Configuration File: config_plot.ini
 Config_plot is a key file for report_generation, containing all the input parameters for analyzeTrajectories (long & short LCM), prediction of the response phenotype of each cell and post-selection microdissection.

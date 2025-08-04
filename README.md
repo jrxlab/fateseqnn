@@ -19,12 +19,7 @@ to perform cell segmentation, tracking, and feature extraction. **It has to be i
      * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
      * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
 data aggregation, and report generation. 
-     * [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) gathers all scripts to predict future cell phenotype (drug response) using time series features extracted from raaw images by cell-events-pipeline whether with a neural network or with the previous method presented in Meyer *et al.*, Cell Systems (2020). The
-[neural net](ScPARK/phenotype_prediction/easidrug_nn_model_train.py) model operates on a bevy
-of features extracted from the microscopy images, including FRET ratios,
-fluorescence, and morphological characteristics. Earlier scripts predict cell
-fate based on the model parameters on FRET ratio calculated during post
-processing. Predictions are used as input to produce the microdissection report. This folder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
+     * [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) gathers all scripts to predict future cell phenotype (drug response) using time series features extracted from raw images by cell-events-pipeline whether with a neural network or with the previous method presented in Meyer *et al.*, Cell Systems (2020). Predictions are used as input to produce the microdissection report. The method to retrain the NN is presented in the corresonding [README](ScPARK/phenotype_prediction/README.md).
      * [RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
 cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html) to calculate differential gene expression; results are plotted as heatmaps, volcano plots, and boxplots.
      * [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
