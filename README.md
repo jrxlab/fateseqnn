@@ -1,7 +1,9 @@
 # FateSeqNN
 
-FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes.
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for Fate-Seq, a Live-Cell Microscopy (LCM) pipeline designed to identify, isolate and sequence sensitive and tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes.
 
+
+[!fateseq_pipeline](doc/images/readme_fateseqnn.png)
 
 It consists of 3  major components ([doc](doc/) only contains images for documentation and report templates):
 * [Database](Database/) containing a small parts of the raw and analyzed data used to illustrate our protocol (in writing). **It has to be donwloaded from a Zenodo repository** (not implemented yet, see [Installation Instructions](#installation-instructions)).
