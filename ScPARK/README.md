@@ -28,8 +28,8 @@ of features extracted from the microscopy images, including FRET ratios,
 flourescence, and morphological characteristics. Earlier scripts predict cell
 fate based on the model parameters on FRET ratio calculated during post
 processing. Predictions are used as input to produce the microdissection report. This folder is divided into:
-                * [training NN part](ScPARK/phenotype_prediction/train_NN/) 
-                * [testing and predicting](phenotype_prediction/test_and_predict/) cell fate.
+     * [training NN part](ScPARK/phenotype_prediction/train_NN/) to retrain our Neural Network.
+     * [testing and predicting](phenotype_prediction/test_and_predict/) to use the Neural Network and our previous method to predict cell fate before microdissection.
  * [RNAseq analysis](rna_seq_analysis/differential_expression.R) occurs after
 cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
 to calculate differential gene expression; results are plotted as heatmaps,
