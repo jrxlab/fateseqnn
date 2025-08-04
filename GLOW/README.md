@@ -2,22 +2,20 @@
 
 ## Description
 This repository contains graphical user interface scripts for entering metadata and running the pipeline for both long-term Live-Cell Microscopy (LCM) experiments and Live-cell Microscopy and Microdissection (LCMM) set-ups. 
-- The [edit_global_metadata.py](edit_global_metadata.py) script is installed on the computer connected to the microscope and allows the scientist to
+- The [edit_global_metadata.py](edit_global_metadata.py) is used during all experiments. This script is installed on the computer connected to the microscope and allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition)
-- The [edit_metadata_per_well.py](edit_metadata_per_well.py) script is installed on the cluster and obtains all the necessary metadata information from the user, including reading the text file created by Edit_global_Metadata if it's there, then saves it to an Excel file
-- The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script is installed on the cluster and reads the Excel file created by edit_metadata_per_well.py to launch SLURM jobs on the cluster, running the Cell Events Pipeline for each sequence. Users can also optionally edit
-the configuration file in a separate tab.
-- The [correct_death_time.py](correct_death_time.py) script reads in the pkl file and
-enables users to edit the death time and save to a new corrected pkl file.  
-- The [generate_LCM_interactive_plot.py](generate_LCM_interactive_report.py) script allows
+- The [edit_metadata_per_well.py](edit_metadata_per_well.py) is used during all experiments. This script is installed on the cluster and obtains all the necessary metadata information from the user, including reading the text file created by Edit_global_Metadata if it's there, then saves it to an Excel file
+- The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) is used during all experiments. This script is installed on the cluster and reads the Excel file created by edit_metadata_per_well.py to launch SLURM jobs on the cluster, running the Cell Events Pipeline for each sequence. Users can also optionally edit the configuration file in a separate tab.
+- The [correct_death_time.py](correct_death_time.py) is used during all experiments. This script reads in the pkl file with cells FRET trajectories and death/division time and enables users to edit the death time and save to a new corrected pkl file.  
+- The [generate_LCM_interactive_plot.py](generate_LCM_interactive_report.py) is only used during Long-term LCM. This script allows
 users to select options both for the signal processing of the FRET ratios and colors in the plots to generate an interactive HTML report summarizing an LCM experiments containing experiment set-up informations, cell trajectories, metrics quantifying cell apoptosis (number of sensitive and tolerant cells, time of death distribution, Caspase 8 activity).
-- The [generate_LCM2uDIS_output.py](generate_LCM2uDIS_output.py) script allows users to predict .
-- The [generate_LCMM_report.py](generate_LCMM_report.py).
-- The [prepare_cell_info_before_sequencing.py](prepare_cell_info_before_sequencing.py).
+- The [generate_LCM2uDIS_output.py](generate_LCM2uDIS_output.py) is only used during LCMM mode. This script use cell-events-pipeline outputs to predict single-cell future drug response (predicted phenotype), generate a html report with those predictions and corresponding cell positions. It also prepare an xlsx file to fill post microdissection with selected and microdissected cells and a .txt to upload in PALM software (Zeiss microdissection software), containing for each position recorded during LCM their matching coordinates post-flip (between LCM and microdissection, the frame slide or membrane ring where cells are plated is flipped to allow microdissection).
+- The [generate_LCMM_report.py](generate_LCMM_report.py) is only used during LCMM mode. This script simply generates a final pdf report after LCMM with all cells predicted between LCM and microdissection, if they are been microdissected or not.
+- The [prepare_cell_info_before_sequencing.py](prepare_cell_info_before_sequencing.py) is only used during LCMM mode. When the 96-well plate with all microdissected cells is full, this script generates a xlsx file with each cell unique ID, their corresponding well and other informations such as their FRET trajectory and predicted phenotype.
 - The [identify_best_phenotyping_time_and_feature.py](identify_best_phenotyping_time_and_feature.py).
 - The [launch_read_jsons.py](launch_read_jsons.py).
 
-In the following document, you will find how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes) and how they are connected to ScPARK scripts.
+In the following document, you will find how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are connected to ScPARK scripts and how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes).
 
 ## Usage of GUI
 ### Usage - edit metadata
