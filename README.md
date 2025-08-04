@@ -10,12 +10,12 @@ It consists of 3  major components ([doc](doc/) only contains images for documen
   **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
 * [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
 
- *[Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
+ * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
 (see [Installation Instructions](#installation-instructions)).
- *[imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
- *[Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
+ * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
+ * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
 data aggregation, and report generation. In trajectory analysis, various
 filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
 of choice, usually the FRET ratio. Smoothed trajectories are then modeled and
@@ -28,17 +28,17 @@ Report generation operates on the pkl file of FRET ratios and produces an
 interactive report in HTML via Plotly and a static PDF report. Additional
 software generates a report for microdissection from the prediction (below) and
 from the json, tiff, and raw czi data.  
- *[Phenotype Prediction](ScPARK/phenotype_prediction/README.md) consists of two separate modules. The
+ * [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) consists of two separate modules. The
 [neural net](ScPARK/phenotype_prediction/easidrug_nn_model_train.py) software operates on a bevy
 of features extracted from the microscopy images, including FRET ratios,
 flourescence, and morphological characterisits. Earlier scripts predict cell
 fate based on the model parameters on FRET ratio calculated during post
 processing. Predictions are used as input to produce the microdissection report. This folder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
- *[RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
+ * [RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
 cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
 to calculate differential gene expression; results are plotted as heatmaps,
 volcano plots, and boxplots.
- *[tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
+ * [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
 
