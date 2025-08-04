@@ -1,6 +1,6 @@
 # FateSeqNN
 
-FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand).
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation in Live-Cell Microscopy (LCM) experiments to identify, isolate and sequence sensitive and tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes.
 
 
 It consists of 3  major components ([doc](doc/) only contains images for documentation and report templates):
