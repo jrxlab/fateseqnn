@@ -12,4 +12,11 @@
 
 ## After sequencing
 
-# Report on database
+# Total Cell Counter
+
+
+# Understanding configurations files
+
+## config.ini
+
+## config_LCM.ini and config_uDIS.ini

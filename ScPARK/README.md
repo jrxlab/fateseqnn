@@ -13,7 +13,6 @@ to perform cell segmentation, tracking, and feature extraction. **It has to be i
      * report generation 
      * data mining scripts.
 
-
 In trajectory analysis, various filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
 of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al.*, MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for
 identifying outliers indicative of drug-sensitive and drug-tolerant cells.

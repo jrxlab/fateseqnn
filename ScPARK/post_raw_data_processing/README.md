@@ -2,22 +2,28 @@
 
 Post processing consists of four major components:
 
-* Data aggregation: script for reading all the JSONs in an experiment and
-extracting the FRET ratio and saving as a pickle (pkl); script for gathering
+* **Data aggregation:** 
+     * [read_jsons.py](data_aggregation/read_jsons.py) script for reading all the JSONs in an experiment and
+extracting the FRET ratio and saving as a pickle (pkl); 
+     * [json_features_to_npz.py](data_aggregation/json_features_to_npz.py) script for gathering
 the features of interest from the JSONs into an npz for the neural net 
-training/testing; script for filtering each experiment based on date, dealing
-with cells that divide, and splitting into two matrices of train/test (training
-is later further divided into training and validation).
-* Traj. Analysis: the module [analyze_trajectories.py](analysis/analyze_trajectories.py) is
+training/testing;
+     * [filter_remove_duplicates.py](data_aggregation/filter_remove_duplicates.py) script for filtering each experiment based on date, dealing
+with cells that divide (*2 sisters cells will have the same FRET trajectories before division which can lead to over training for the NN*), and splitting into two matrices of train/test (training is later further divided into training and validation).
+* **Traj. Analysis:** the module [analyze_trajectories.py](analysis/analyze_trajectories.py) is
 used by multiple pieces of the software suite to process the FRET trajectories,
 smoothing and then calculating the k of the C8 model and the maximum slope.
-* Report generation: Report generation operates on the pkl file of FRET ratios 
+* **Report generation:** is divising into two folders:
+    * **LCMM reports:** focuses onf genrating reports exclusively for LCM and LCMM. LCM report generation operates on the pkl file of FRET ratios 
 and produces an [interactive report](report_generation/interactive_plot.py) in [HTML](report_generation/generate_html.py) via Plotly and a static [PDF report](report_generation/pdf_plot.py). 
 The script [microdissection_plot](report_generation/microdissection_plot.py) generates a report for microdissection from the prediction and
 from the json, tiff, and raw czi data. It also generates a cell_selection.xlsx in the analyzed data folder for the biologist with each cell selected for microdissection. 
 For now, compute field coordinates post-flip in Palm and create a .txt for Palm (palm_output.txt), an html report with the experiments data, fret trajectories, cell predicted phenotypes and last frame flipped along with the .xlsl with the cells predicted.
 The script [microdissection_report](report_generation/microdissection_report.py) generates a final pdf report with the cells selected for RNAseq after microdissection.
-* Data Mining
+
+As all LCM and LCMM report generation scripts called [analyze_trajectories.py](traj_analysis/analyze_trajectories.py) to process FRET signal, they also require a configuration file with all parameters for both signal processing and report generation. Two templates of this configuration file are available in [config_files_template](config_files_template/) folder, one corresponding to a Long-term LCM set-up ([config_LCM_plot.ini](config_files_template/config_LCM_plot.ini)) and one for a LCMM ([config_uDIS_plot.ini](config_files_template/config_uDIS_plot.ini)). Both contain the same parameters but with different values according to the type of experiment (LCM or LCMM). A description of these parameters is given below ([Config_plot](#config_plot)).
+    * **comparison_across_experiments:** 
+* **Data Mining:**
 
 
 ## Config_plot
