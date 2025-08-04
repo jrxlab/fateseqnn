@@ -10,7 +10,7 @@ It consists of 3  major components ([doc](doc/) only contains images for documen
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** containing all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
  Additional tools allow users to manually correct cell death time, generate html interactive reports with custom options for long-term live-cell microscopy (LCM) and live-cell microscopy followed by microdissection (LCMM), but also find the best experimental set-up for your cell line by comparing multiple LCM. Overall, the global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes and potential therepeutic targets.
   **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI and their use during experiments.**
-* [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** contains all the Python scripts to generate the reports presented in the corresponding protocol including reports for LCM and LCMM and comparative html. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing, ImageJ scripts (in Java-based Python 2 dialect) to speed-up image analysis and scripts to automatically count cells in the database. See [ScPARK README](ScPARK/README.md) for more details but in short, ScPARK is organized in 6 components:
+* [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** contains all the Python scripts to generate the reports presented in the corresponding protocol including reports for LCM and LCMM and comparative html. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing, ImageJ scripts (in Java-based Python 2 dialect) to speed-up image analysis and scripts to automatically count cells in the database. See [ScPARK README](ScPARK/README.md) for more details.  ScPARK is organized in 6 components:
 
      * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
@@ -18,28 +18,15 @@ to perform cell segmentation, tracking, and feature extraction. **It has to be i
 (see [Installation Instructions](#installation-instructions)).
      * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
      * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
-data aggregation, and report generation. In trajectory analysis, various
-filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
-of choice, usually the FRET ratio. Smoothed trajectories are then modeled and
-model parameter k and the maximum slope are calculated; these are used for
-identify outliers indicative of drug-sensitive and drug-tolerant cells.
-Data aggregation involves reading the JSON files per film and aggregating into
-one pkl file of FRET ratios per experiment, or aggregating into one npz file
-per experiment with morphological features that are used for the neural network. It also contains helpers to use our datasets with Matlab. 
-Report generation operates on the pkl file of FRET ratios and produces an
-interactive report in HTML via Plotly and a static PDF report. Additional
-software generates a report for microdissection from the prediction (below) and
-from the json, tiff, and raw czi data.  
-     * [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) consists of two separate modules. The
-[neural net](ScPARK/phenotype_prediction/easidrug_nn_model_train.py) software operates on a bevy
+data aggregation, and report generation. 
+     * [Phenotype Prediction](ScPARK/phenotype_prediction/README.md) gathers all scripts to predict future cell phenotype (drug response) using time series features extracted from raaw images by cell-events-pipeline whether with a neural network or with the previous method presented in Meyer *et al.*, Cell Systems (2020). The
+[neural net](ScPARK/phenotype_prediction/easidrug_nn_model_train.py) model operates on a bevy
 of features extracted from the microscopy images, including FRET ratios,
-flourescence, and morphological characterisits. Earlier scripts predict cell
+fluorescence, and morphological characteristics. Earlier scripts predict cell
 fate based on the model parameters on FRET ratio calculated during post
 processing. Predictions are used as input to produce the microdissection report. This folder is divided into a [training NN part](ScPARK/phenotype_prediction/train_NN/) and [testing and predicting](ScPARK/phenotype_prediction/test_and_predict/) cell fate.
      * [RNAseq analysis](ScPARK/rna_seq_analysis/differential_expression.R) occurs after
-cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)
-to calculate differential gene expression; results are plotted as heatmaps,
-volcano plots, and boxplots.
+cells are microdissected and sequenced. The input is a cells counts matrix from the platform and we use [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html) to calculate differential gene expression; results are plotted as heatmaps, volcano plots, and boxplots.
      * [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
