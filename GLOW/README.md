@@ -1,21 +1,26 @@
 # GLOW: Graphical User Interface for Live-cell Observation Workflow
 
 ## Description
-This repository contains graphical user interface scripts for entering metadata and running the pipeline.
+This repository contains graphical user interface scripts for entering metadata and running the pipeline for both long-term Live-Cell Microscopy (LCM) experiments and Live-cell Microscopy and Microdissection (LCMM) set-ups. 
 - The [edit_global_metadata.py](edit_global_metadata.py) script is installed on the computer connected to the microscope and allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition)
 - The [edit_metadata_per_well.py](edit_metadata_per_well.py) script is installed on the cluster and obtains all the necessary metadata information from the user, including reading the text file created by Edit_global_Metadata if it's there, then saves it to an Excel file
-- The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script is installed on the cluster and reads the Excel file created by edit_metadata_per_well.py to
-launch SLURM jobs on the cluster, running the Cell Events Pipeline for each sequence. Users can also optionally edit
+- The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script is installed on the cluster and reads the Excel file created by edit_metadata_per_well.py to launch SLURM jobs on the cluster, running the Cell Events Pipeline for each sequence. Users can also optionally edit
 the configuration file in a separate tab.
-- The [generate_LCM_interactive_plot.py](generate_LCM_interactive_report.py) script allows
-users to select options both for the analysis of the FRET ratios and for the
-colors in the plots and will regenerate the interactive HTML plot.
 - The [correct_death_time.py](correct_death_time.py) script reads in the pkl file and
 enables users to edit the death time and save to a new corrected pkl file.  
+- The [generate_LCM_interactive_plot.py](generate_LCM_interactive_report.py) script allows
+users to select options both for the signal processing of the FRET ratios and colors in the plots to generate an interactive HTML report summarizing an LCM experiments containing experiment set-up informations, cell trajectories, metrics quantifying cell apoptosis (number of sensitive and tolerant cells, time of death distribution, Caspase 8 activity).
+- The [generate_LCM2uDIS_output.py](generate_LCM2uDIS_output.py) script allows users to predict .
+- The [generate_LCMM_report.py](generate_LCMM_report.py).
+- The [prepare_cell_info_before_sequencing.py](prepare_cell_info_before_sequencing.py).
+- The [identify_best_phenotyping_time_and_feature.py](identify_best_phenotyping_time_and_feature.py).
+- The [launch_read_jsons.py](launch_read_jsons.py).
 
+In the following document, you will find how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes) and how they are connected to ScPARK scripts.
 
-## Usage - edit metadata
+## Usage of GUI
+### Usage - edit metadata
 The  edit global metadata script is installed on the computer connected to the microscope and allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition). A file "metadata.txt" is
 saved; this should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. After acquisition, the metadata.txt file should be copied over along with the czi files (split by scene).
@@ -45,7 +50,12 @@ create a new folder under the directory $Database/02_Analysed_data/Image_analysi
 metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
 ![Save message with folder](doc/images/save_message.png)
 
-## Usage - launch cell events pipeline
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+
+### Usage - launch cell events pipeline
 The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script runs off the previously created metadata.xlsx file. You can also manually create it, or edit a
 previously created one if, for example, you don't want to run on all the czi files.
 
@@ -53,8 +63,12 @@ Because `launch_cell_events_pipeline` creates another Excel file that's later us
 you want to before you run. For example, if you want to run everything with the Division filter and then with the Death filter, you should first
 rename the top folder and then launch the pipeline, rather than launching the pipeline and then renaming the folder.
 
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
 
-## Usage - correct death time
+
+### Usage - correct death time
 This simple user interface loads the data frame stored in a pickle (pkl) file and allows the user to modify the death time of the cell.
 
 A death time of `inf` indicates no death; a death time of `nan` indicates an invalid cell that we no longer want to use. Otherwise the death time
@@ -64,17 +78,40 @@ is given as the frame number where death occured. If this number is negative, th
 You may save frequently and reload; the software always saves to whatever file was opened + "_corrected.pkl". Once you are done with all the
 corrections, be sure to delete intermediary files and rename the final version so that there's only one "_corrected" in the name.
 
-
-## Usage - generate LCM interactive report
-
-## Usage - generate LCM2uDIS outputs
-
-## Usage - generate LCMM report
-
-## Usage - launch read jsons
-
-## Usage - identify best phenotyping time and feature
-
-## Usage - prepare cell info before sequencing
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
 
 
+### Usage - generate LCM interactive report
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+### Usage - generate LCM2uDIS outputs
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+### Usage - generate LCMM report
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+### Usage - launch read jsons
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+### Usage - identify best phenotyping time and feature
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+### Usage - prepare cell info before sequencing
+**Inputs:**
+**Outputs:**
+**Connexion with ScPARK scripts:**
+
+
+## LCM and LCMM Modes
