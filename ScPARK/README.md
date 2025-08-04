@@ -6,7 +6,7 @@ ScPARK is organized in 6 components:
 cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
 (see [Installation Instructions](./README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details.
- * [imageJ_helpers](imageJ_helpers/README.md) contains a java script to open at the same time both .czi raw images and annotated segmentation mask for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline.
+ * [imageJ_helpers](imageJ_helpers/README.md) contains a java script to open at the same time both .czi raw images and corresponding .tiff annotated segmentation masks for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline.
  * [Post Raw Data processing](post_raw_data_processing/README.md) includes:
      * trajectory analysis
      * data aggregation 
