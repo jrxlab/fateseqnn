@@ -15,7 +15,7 @@ to perform cell segmentation, tracking, and feature extraction. **It has to be i
 
 
 In trajectory analysis, various filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
-of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al., MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for
+of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al.*, MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for
 identify outliers indicative of drug-sensitive and drug-tolerant cells.
 Data aggregation involves reading the JSON files per film and aggregating into
 one pkl file of FRET ratios per experiment, or aggregating into one npz file
