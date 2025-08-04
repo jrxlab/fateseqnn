@@ -10,12 +10,12 @@ It consists of 3  major components ([doc](doc/) only contains images for documen
   **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
 * [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** containing all the python scripts to generate the reports presented in the corresponding protocol including reports for Long-Term LCM (LT-LCM) and Short-Term LCM with microdissection (uDIS), called in the following LCMM, and comparative reports across experiments to improve cell fate prediction and select best exprimental conditions for LCMM. We also added all the scripts in R to analyze the final single-cell RNAseq data obtained after sequencing and ImageJ scripts to speed-up image analysis. ScPARK is organized in 6 components:
 
- * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
+     * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
 (see [Installation Instructions](#installation-instructions)).
- * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
- * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
+     * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
+     * [Post Raw Data processing](ScPARK/post_raw_data_processing/README.md) includes trajectory analysis,
 data aggregation, and report generation. In trajectory analysis, various
 filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
 of choice, usually the FRET ratio. Smoothed trajectories are then modeled and
