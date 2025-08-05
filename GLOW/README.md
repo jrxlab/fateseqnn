@@ -20,6 +20,7 @@ In the following document, you will find how to configurate all these GUI, how t
 
 ## Configuration
 
+## LCM and LCMM Modes
 
 ## Usage of GUI
 ### Usage - edit metadata
@@ -116,4 +117,3 @@ corrections, be sure to delete intermediary files and rename the final version s
 **Connexion with ScPARK scripts:**
 
 
-## LCM and LCMM Modes
