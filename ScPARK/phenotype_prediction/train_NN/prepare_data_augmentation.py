@@ -17,8 +17,8 @@ import configparser
 import argparse
 from pathlib import Path
 import subprocess
-
-def get_analyzed_LCM_folder():
+import numpy as np
+def get_analyzed_LCM_folder_and_last_frame_phenotyping():
     home_dir = os.environ.get('HOME', "~")
     # Get config gui file
     config_glow_file = "config_glow.ini"
@@ -31,7 +31,8 @@ def get_analyzed_LCM_folder():
     config_glow.read(os.path.join(current_folder, config_glow_file))
     config_glow.read(config_glow_file)
     analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
-    return analyzed_LCM_folder
+    last_frame_phenotyping = config_glow.getint('PhenotypePrediction','final_time_frame')
+    return analyzed_LCM_folder, last_frame_phenotyping
 
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
@@ -208,17 +209,7 @@ def submit_jobs_from_xlsx(excel_file, result_path, end_frame):
         dependency = ":".join(job_ids)
         dependency_str = f"--dependency=afterok:{dependency}"
 
-        # script_subpath1 = [
-        #     'Workspace', '01-Software', 'fateseq', 'post_processing'
-        # ]
-        # home_dir = os.environ['HOME']
-        # script_path_base = os.path.join(home_dir, *script_subpath1)
-        # script_subpath2 = [
-        #     'Workspace', '01-Software', 'fateseq', 'prediction'
-        # ]
-        # script_path_prediction = os.path.join(home_dir, *script_subpath2)
-        # fateseq_venv_subpath = ['Workspace', '01-Software', 'fateseq', 'fateseq_venv', 'bin', 'activate']
-        # fateseq_venv_path = os.path.join(home_dir, *fateseq_venv_subpath)
+
 
         config_glow_file = "config_glow.ini"
         current_folder = os.getcwd()
@@ -272,6 +263,66 @@ def submit_jobs_from_xlsx(excel_file, result_path, end_frame):
         # Submit the read_jsons SLURM script and capture the output
         result = subprocess.run(f"sbatch {dependency_str} {read_jsons_script_path}", shell=True, capture_output=True,
                                 text=True)
+        
+        if result.returncode == 0:  # If sbatch was successful
+            success_count += 1
+            # Extract job ID from the sbatch output
+            job_id = result.stdout.strip().split()[-1]
+            job_ids.append(job_id)
+
+        # Write out the new column and previous data
+     
+    
+        # After all jobs are submitted, create a dependency string for SLURM
+        dependency = ":".join(job_ids)
+        dependency_str = f"--dependency=afterok:{dependency}"
+
+        
+        
+        # generate dataset.npz and dataset_fret.pkl
+        jsons_to_npz_script_path = os.path.join(scripts_path, 'json_features_to_npz_slurm_script.sh')
+        fateseq_venv_subpath = [ fateseq_path , 'fateseq_venv', 'bin', 'activate']
+
+        pipeline_subpath = [ fateseq_path ,
+            'ScPARK','post_raw_data_processing','data_aggregation','json_features_to_npz.py',
+        ]
+        pipeline_path = os.path.join( *pipeline_subpath)
+        fateseq_venv_path = os.path.join( *fateseq_venv_subpath)
+
+
+        # Base command
+        command = (f"python {pipeline_path} "
+                   f"{result_path}")
+
+       
+
+        
+
+        # Create SLURM script content
+        slurm_script = f"""#!/bin/bash
+#SBATCH --job-name=json_to_npz
+#SBATCH --output={log_path}/json_to_npz-%j.out
+#SBATCH --error={log_path}/json_to_npz-%j.err
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=25G
+#SBATCH --partition=main
+
+export CUDA_VISIBLE_DEVICES=""
+source {fateseq_venv_path}
+{command}
+"""
+
+        # Write content to the temporary SLURM script
+        
+        with open(jsons_to_npz_script_path, 'w') as f:
+            f.write(slurm_script)
+            
+        # Submit the read_jsons SLURM script and capture the output
+        result = subprocess.run(f"sbatch {dependency_str} {jsons_to_npz_script_path}", shell=True, capture_output=True,
+                                text=True)
+
+ 
         return result
         
 def parse_arguments():
@@ -301,10 +352,13 @@ def parse_arguments():
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
                         default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF_test.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
-                        default = ['PANC1','HeLa','SW837','DLD1','HPAFII'])
-    # the first 50 min already are in the training set
-    parser.add_argument('--augmentation_dict', help='Dict containing first and lastframe to use to extract part of ct trajectories',
-                        default = {'50_100min': [17,34] , '100_150min':[34,51],'150_200min': [51,68],'200_250min':[68,85],'250_300min': [85,102],'300_350min':[102,119]})
+                        default = ['PANC','HeLa','SW837','DLD','HPAFII'])
+    
+    parser.add_argument('--phenotyping_frame', help='Phenotyping frame if you do not want to use default one in config_glow.ini',
+                        default = None)
+    
+    
+    
 
     return parser.parse_args()      
 if __name__ == "__main__":
@@ -324,8 +378,18 @@ if __name__ == "__main__":
     # get path to config.ini template
     config_file_path_src = 'ScPARK/cell-events-pipeline/config/config.ini'
     
-    analyzed_LCM_folder = get_analyzed_LCM_folder()
+    analyzed_LCM_folder, last_frame_phenotyping =  get_analyzed_LCM_folder_and_last_frame_phenotyping()
     
+    if args.phenotyping_frame :
+        last_frame_phenotyping = int(args.phenotyping_frame)
+    # 120 = nb frames betzeen 0 and 6hr
+    list_sample_frames = np.arange(0,120,last_frame_phenotyping)
+    
+    augmentation_dict = {}
+    for i,j in zip(list_sample_frames[1:-1],list_sample_frames[2:]):
+        augmentation_dict[f'{i*3}_{j*3}min']= [i,j]
+    
+
     # for each date 
     for i_r, row in datasets_df.iterrows():
         # for each date, 
@@ -342,8 +406,8 @@ if __name__ == "__main__":
             if list_of_corresponding_folders:
                 for exp_folder in list_of_corresponding_folders:
                     print('exp folder:', exp_folder)
-                    print(any(cell_line in exp_folder for cell_line in args.cell_lines))
-                    if any(cell_line in exp_folder for cell_line in args.cell_lines):
+                    print("Part of intesresting cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
+                    if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                         print('LCM folder: ',os.path.join( year_folder ,exp_folder))
                         # open metadata
                         metadata_df = pd.read_excel(os.path.join( year_folder ,exp_folder,'metadata.xlsx'))
@@ -351,7 +415,7 @@ if __name__ == "__main__":
                         wells_str = row['Control Wells']  # e.g., 'B1' or 'B1,B2'
                         CT_wells  = [w.strip() for w in wells_str.split(',') if w.strip()] 
                         metadata_df = metadata_df[metadata_df['Well'].isin(CT_wells)]                       
-                        for k,v in args.augmentation_dict.items():
+                        for k,v in augmentation_dict.items():
                             name_folder = exp_folder+'_'+k
                             # create folder
                             print('Folder ',os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder),' created')

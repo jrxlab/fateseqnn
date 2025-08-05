@@ -42,7 +42,7 @@ Training the neural net requires a number of steps:
 
 1. Create the dataset you wish to train on. 
 2. Using crossfold validation, choose the hyperparameters that are best for this dataset.
-3. Train the model with the chosen parameters and store in `/mnt/nas/02_Analyzed_data/Image_analysis/datasets`
+3. Train the model with the chosen parameters and store in `/Database/training_phenotype_prediction_NN`
 
 Testing (in [model_test](test/model_test.py)) uses a saved model and writes the neural net confidence rankings to 
 a pkl file that is read by [microdissection_plot](../post_processing/report_generation/interactive_plot.py).
@@ -53,7 +53,24 @@ There are a number of pretrained models in `/mnt/nas/02_Analyzed_data/Image_anal
 See the README in that folder for details.
 
 ### Training a new model
-To train a new model, first be sure that the pipeline has been run on all the dates you want to include.
+To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
+
+ 1. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini). final_time_frame is the biggest
+ phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
+ to compare them, we recommend to choose 30 frames (1h30) because generating the training inputs takes a lot of time and you can always
+ cut the trajectories during dataset concatenation in step  5.
+ 2. Create filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx, an excel file with all LCM dates you want to include in your training set.
+ 3. Use [create_npz_training_inputs.py](train_NN/create_npz_training_inputs.py) to 
+generate dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl in each LCM folder you wish to include in your training set.
+ 4. Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
+ 5. Use [../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates] to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time.
+ 6. Choose the hyperparameters via [train_and_evaluate_model](train/train_and_evaluate_model.py)
+ 7. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024.
+ 8. After training each five fold model, test using the [model_test.py](test/model_test.py) code. 
+ Be sure you have specified the model you want to use in the input `.ini` file.
+ This will write out pkl files saved with the model name. To visualize the results, run
+ [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py). You can also get a text display
+ of average accuracy and precision using [calc_score.py](../utilities/calc_score.py).
 
 If you wish to add controls augmented at 1h, 2h, etc, run the pipeline that way as well. First copy over the `metadata.xlsx` 
 to an appropriately named folder in `/mnt/nas/02_Analyzed_data/Image_analysis/augmented`, e.g. `20240719_1h`.

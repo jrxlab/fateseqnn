@@ -18,7 +18,7 @@ import argparse
 from pathlib import Path
 import subprocess
 
-def get_analyzed_LCM_folder():
+def get_analyzed_LCM_folder_and_final_time_frame():
     home_dir = os.environ.get('HOME', "~")
     # Get config gui file
     config_glow_file = "config_glow.ini"
@@ -31,7 +31,10 @@ def get_analyzed_LCM_folder():
     config_glow.read(os.path.join(current_folder, config_glow_file))
     config_glow.read(config_glow_file)
     analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
-    return analyzed_LCM_folder
+    final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
+  
+ 
+    return analyzed_LCM_folder,final_time_frame
 
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
@@ -134,7 +137,7 @@ def submit_jobs_from_excel(path_to_excel, result_path, cell_lines):
         df_result = pd.DataFrame(columns = ['LCM','Success'], index = datasets_df.index)
 
         
-        analyzed_LCM_folder = get_analyzed_LCM_folder()
+        analyzed_LCM_folder, final_time_frame = get_analyzed_LCM_folder_and_final_time_frame()
         
         # for each date 
         # generate excel with list of folders
@@ -152,27 +155,32 @@ def submit_jobs_from_excel(path_to_excel, result_path, cell_lines):
                 
                 if list_of_corresponding_folders:
                     for exp_folder in list_of_corresponding_folders:
-                        print('exp folder:', exp_folder)
-                        print(any(cell_line in exp_folder for cell_line in args.cell_lines))
-                        if any(cell_line in exp_folder for cell_line in args.cell_lines):
+                        print('Exp name:', exp_folder)
+                        print("Part of intesresting cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
+                        if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                             lcm_folder_path = os.path.join( year_folder ,exp_folder)
                             print('LCM folder: ',lcm_folder_path)
-                             
-                            # create the script, writing it to a file at script_path and saving the result folder
-                            script_path = generate_slurm_script(result_path, lcm_folder_path)
-                
-                            # Submit the SLURM script and capture the output
-                            result = subprocess.run(f"sbatch {script_path}", shell=True, capture_output=True, text=True)
-                            if result.returncode == 0:  # If sbatch was successful
-                                success_count += 1
-                                # Extract job ID from the sbatch output
-                                job_id = result.stdout.strip().split()[-1]
-                                job_ids.append(job_id)
-                                df_result.loc[i_r,'LCM'] = exp_folder
-                                df_result.loc[i_r,'Success'] = True
+                            npz = os.path.join(lcm_folder_path,f'dataset_{final_time_frame}.npz')
+                            pkl = os.path.join(lcm_folder_path,f'dataset_fret_{final_time_frame}.pkl')
+                            if os.path.isfile(npz) and os.path.isfile (pkl):
+                                print(f'dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl already exist for {exp_folder}')
+                                result = None
                             else:
-                                 df_result.loc[i_r,'LCM'] = exp_folder
-                                 df_result.loc[i_r,'Success'] = False
+                                # create the script, writing it to a file at script_path and saving the result folder
+                                script_path = generate_slurm_script(result_path, lcm_folder_path)
+                    
+                                # Submit the SLURM script and capture the output
+                                result = subprocess.run(f"sbatch {script_path}", shell=True, capture_output=True, text=True)
+                                if result.returncode == 0:  # If sbatch was successful
+                                    success_count += 1
+                                    # Extract job ID from the sbatch output
+                                    job_id = result.stdout.strip().split()[-1]
+                                    job_ids.append(job_id)
+                                    df_result.loc[i_r,'LCM'] = exp_folder
+                                    df_result.loc[i_r,'Success'] = True
+                                else:
+                                     df_result.loc[i_r,'LCM'] = exp_folder
+                                     df_result.loc[i_r,'Success'] = False
 
         df_result.to_excel(os.path.join(result_path, 'success_create_npz_training.xlsx'))
         return result,df_result
@@ -202,9 +210,9 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         description='Create data augmnetation folder')
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
-                        default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF_test.xlsx')
+                        default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
-                        default = ['PANC1','HeLa','SW837','DLD1','HPAFII'])
+                        default = ['PANC','HeLa','SW837','DLD','HPAFII'])
     
 
     return parser.parse_args()      
