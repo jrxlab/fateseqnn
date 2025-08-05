@@ -1,21 +1,20 @@
 # ScPARK: Single-cell Phenotyping and Automated Report Kit
 
-ScPARK is organized in 6 components:
+ScPARK is a software designed to automate live-cell microscopy image analysis and generate several types of post-experiment report to help experimentalists choose the best experimental set-up for their chosen cell line, identify cell single-cell drug response (phenotype) and more importantly build a consistent single-cell multi-omic database. ScPARK is organized in 6 components:
 
  * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
-(see [Installation Instructions](./README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details.
- * [imageJ_helpers](imageJ_helpers/README.md) contains a java script to open at the same time both .czi raw images and corresponding .tiff annotated segmentation masks for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline.
+(see [Installation Instructions](fateseqnn/README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details on the image analysis pipeline. **All the others scripts use cell-events-pipeline outputs as input so it is very important to understand the pipeline and ensure it works properly.**
+ * [imageJ_helpers](https://gitlab.inria.fr/jrxlab/fateseqnn/-/blob/main/ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm) contains a java script to open at the same time both Zeiss .czi raw images (composed of several fluorescent channels and bright/polarized images stacked together) and corresponding .tiff annotated segmentation masks for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline (see [correct-death-time GUI](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/GLOW#usage---correct-death-time)).
  * [Post Raw Data processing](post_raw_data_processing/README.md) includes:
      * trajectory analysis
      * data aggregation 
      * report generation 
      * data mining scripts.
-
+     
 In trajectory analysis, various filtering or smoothing techniques can be applied to a fluorescent time trajectory feature
-of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al.*, MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for
-identifying outliers indicative of drug-sensitive and drug-tolerant cells.
+of choice, usually the FRET (CFP/YFP) ratio. Smoothed trajectories are then modeled with a phenomenological model of Caspase 8 activation (Roux *et al.*, MSB (2015)) and model parameter k and the maximum slope are calculated; these are used for identifying outliers indicative of drug-sensitive and drug-tolerant cells.
 Data aggregation involves reading the JSON files per film (per .czi) and aggregating into
 one pkl file of FRET ratios per experiment, or aggregating into one npz file
 per experiment with morphological features that are used for the neural network. 

@@ -1,6 +1,6 @@
 # FateSeqNN
 
-FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for Fate-Seq, a Live-Cell Microscopy (LCM) pipeline designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes. This README contains all installation instructions and a short description of the code architecture. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-Seq NN and in which context. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for Fate-Seq, a Live-Cell Microscopy (LCM) pipeline designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes. **This README only contains  installation instructions and a short description of the code architecture**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-Seq NN and in which context. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
 
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)

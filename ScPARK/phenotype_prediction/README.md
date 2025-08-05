@@ -1,4 +1,4 @@
-# Prediction
+# Phenotype Prediction
 
 There are two modalities possible for prediction. The baseline methodology is 
 published in Cell Systems 2020. The newer version is a neural net trained
@@ -80,7 +80,7 @@ The features are flattened into a matrix. All the features at frame 0 are flatte
 Edginess are actually matrices), followed by the flattened features for frame 1, frame 2, etc. There are 23 
 flattened features per frame; so for instance, if the first column is CFP at frame 0, the 24th column is CFP at frame 1, and the 47th column is CFP at frame 2.
 
-![Features as matrix](../user_interfaces/doc/images/features.png)
+![Features as matrix](doc/images/features.png)
 
 **Labels** 
 
