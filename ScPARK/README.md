@@ -5,8 +5,8 @@ ScPARK is a software designed to automate live-cell microscopy image analysis an
  * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
-(see [Installation Instructions](fateseqnn/README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details on the iamge analysis pipeline. **All the others scripts use cell-events-pipeline outputs as input so it is very important to understand the pipeline and ensure it works properly.**
- * [imageJ_helpers](imageJ_helpers/README.md) contains a java script to open at the same time both Zeiss .czi raw images (composed of sevral channels stacked together) and corresponding .tiff annotated segmentation masks for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline.
+(see [Installation Instructions](fateseqnn/README.md)). See [Cell-events-pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/README.md?ref_type=heads) for more details on the image analysis pipeline. **All the others scripts use cell-events-pipeline outputs as input so it is very important to understand the pipeline and ensure it works properly.**
+ * [imageJ_helpers](fateseqnn/ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm) contains a java script to open at the same time both Zeiss .czi raw images (composed of several fluorescent channels and bright/polarized images stacked together) and corresponding .tiff annotated segmentation masks for a selected position with ImageJ.  It is usefull to correct death times after cell-events-pipeline (see [correct-death-time GUI](fateseqnn/GLOW/correct_death_time.py)).
  * [Post Raw Data processing](post_raw_data_processing/README.md) includes:
      * trajectory analysis
      * data aggregation 
