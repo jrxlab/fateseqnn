@@ -405,7 +405,7 @@ if __name__ == "__main__":
             
             if list_of_corresponding_folders:
                 for exp_folder in list_of_corresponding_folders:
-                    print('exp folder:', exp_folder)
+                    print('Exp name:', exp_folder)
                     print("Part of intesresting cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
                     if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                         print('LCM folder: ',os.path.join( year_folder ,exp_folder))

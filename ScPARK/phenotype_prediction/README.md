@@ -63,7 +63,7 @@ To train a new model, first be sure that cell-events pipeline has been run on al
  3. Use [create_npz_training_inputs.py](train_NN/create_npz_training_inputs.py) to 
 generate dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl in each LCM folder you wish to include in your training set.
  4. Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
- 5. Use [../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates] to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time.
+ 5. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time.
  6. Choose the hyperparameters via [train_and_evaluate_model](train/train_and_evaluate_model.py)
  7. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024.
  8. After training each five fold model, test using the [model_test.py](test/model_test.py) code. 
