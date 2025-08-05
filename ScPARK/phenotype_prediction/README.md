@@ -1,4 +1,4 @@
-# Prediction
+# Phenotype Prediction
 
 There are two modalities possible for prediction. The baseline methodology is 
 published in Cell Systems 2020. The newer version is a neural net trained
