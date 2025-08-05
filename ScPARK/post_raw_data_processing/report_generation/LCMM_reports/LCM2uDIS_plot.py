@@ -2532,8 +2532,13 @@ Returns:
     day = current_date_time.strftime("%d")
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
-    dataframe_html = f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
-    dataframe_html += f""" IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
+    signature_dict = get_report_signature()
+    dataframe_html += """</table><br>""" 
+    dataframe_html +=  signature_dict['report_signature_first_line']
+    dataframe_html += signature_dict['report_signature_second_line']
+    dataframe_html += f""", report generated the {day} {month} {year}"""
+    # dataframe_html = f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
+    # dataframe_html += f""" IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
    
 
     # save_fig_as_html_and_open_it(fig=fig_first_page,

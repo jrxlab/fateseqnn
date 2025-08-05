@@ -302,9 +302,9 @@ def parse_arguments():
                         default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF_test.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
                         default = ['PANC1','HeLa','SW837','DLD1','HPAFII'])
-    
+    # the first 50 min already are in the training set
     parser.add_argument('--augmentation_dict', help='Dict containing first and lastframe to use to extract part of ct trajectories',
-                        default = {'50min':[0,17],'100min': [17,34] , '150min':[34,51],'200min': [51,68],'250min':[68,85],'300min': [85,102],'350min':[102,119]})
+                        default = {'50_100min': [17,34] , '100_150min':[34,51],'150_200min': [51,68],'200_250min':[68,85],'250_300min': [85,102],'300_350min':[102,119]})
 
     return parser.parse_args()      
 if __name__ == "__main__":

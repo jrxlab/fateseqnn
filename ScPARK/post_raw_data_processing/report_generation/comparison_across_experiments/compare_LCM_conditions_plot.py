@@ -42,20 +42,7 @@ def get_analyzed_LCM_folder():
     return analyzed_LCM_folder
     
 def longest_string(lst):
-    '''
-    Return the element of the list lst with the longest length.
-
-    Parameters
-    ----------
-    lst : TYPE
-        DESCRIPTION.
-
-    Returns
-    -------
-    TYPE
-        DESCRIPTION.
-
-    '''
+    
     if not lst:
         return None  # Return None if the list is empty
     return max(lst, key=len)
@@ -81,12 +68,12 @@ def get_corrected_pkl_path(result_path):
     '''
 
  
-    list_corrected_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') ]
+    list_corrected_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('corrected.pkl') ]
     
     if len(list_corrected_pkl)>0 :
        pkl_path =  longest_string(list_corrected_pkl)
     else:
-       list_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') ]
+       list_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith('20') ]
        pkl_path =  longest_string(list_pkl)
 
     if os.path.exists(pkl_path):

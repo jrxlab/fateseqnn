@@ -1,7 +1,25 @@
 from datetime import datetime
 from ScPARK.post_raw_data_processing.traj_analysis import analyze_trajectories
 import pandas as pd
+import os
+import configparser
 
+def get_report_signature():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+
+    signature_dict = dict(config_glow.items('ReportSignature'))
+  
+    return signature_dict
 
 def generate_html_report(html_strings, wells_df, time_phenotyping_in_min, 
                          time_step, cutoff_time, print_track_lost,
@@ -279,8 +297,15 @@ def generate_html_report(html_strings, wells_df, time_phenotyping_in_min,
     day = current_date_time.strftime("%d")
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
-    dataframe_html += f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
-    dataframe_html += f"""IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
+    
+    signature_dict = get_report_signature()
+    dataframe_html += """</table><br>""" 
+    dataframe_html +=  signature_dict['report_signature_first_line']
+    dataframe_html += signature_dict['report_signature_second_line']
+    dataframe_html += f""", report generated the {day} {month} {year}"""
+    
+    # dataframe_html += f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
+    # dataframe_html += f"""IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
     dataframe_html += bottom_dataframe_html
 
     # Note: {0} and {1} are placeholders for tab buttons and content respectively

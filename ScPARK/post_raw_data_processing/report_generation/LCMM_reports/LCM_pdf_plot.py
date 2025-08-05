@@ -26,6 +26,7 @@ from pypdf import PdfWriter
 import matplotlib
 from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
 import argparse
+import configparser
 from datetime import datetime
 import ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories as analyzeTrajectories
 # =============================================================================
@@ -33,6 +34,22 @@ import ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories as ana
 # =============================================================================
 
 
+def get_report_signature():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+
+    signature_dict = dict(config_glow.items('ReportSignature'))
+  
+    return signature_dict
 
 
 def plot_tt_according_to_phenotype( df, time_vector, tt_columns_names_list,
@@ -1257,7 +1274,10 @@ def create_first_page(df, time_step, time_limit_minutes_phenotyping,
     day = current_date_time.strftime("%d")
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
-    c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
+    
+    
+    signature_dict = get_report_signature()
+    c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] + signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
     # Save the PDF
     # c.showPage()
     c.save()

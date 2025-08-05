@@ -5,6 +5,7 @@ import sys
 from tqdm import tqdm
 from json_any.task.storage import LoadFromJSON
 import glob
+import configparser
 from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import standardize_dates
 #import analyzeTrajectories
 
@@ -44,6 +45,11 @@ def flatten_features(features):
         flattened_features.extend(flatten_feature(feature))
     return np.array(flattened_features)
 
+def longest_string(lst):
+    
+    if not lst:
+        return None  # Return None if the list is empty
+    return max(lst, key=len)
 
 def get_corrected_pkl_path(result_path):
     treat_index = result_path.find('_treat')
@@ -52,10 +58,19 @@ def get_corrected_pkl_path(result_path):
     if treat_index == -1 or endframe_index == -1:
         raise ValueError("Invalid result_path format. '_treat' or '_EndFrame' not found.")
 
-    corrected_pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '_corrected.pkl'
+    # corrected_pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '_corrected.pkl'
 
-    if os.path.exists(corrected_pkl_path):
-        return corrected_pkl_path
+    # if os.path.exists(corrected_pkl_path):
+    #     return corrected_pkl_path
+    parent = os.path.dirname(result_path)
+    # print(parent)
+    
+    list_corrected_pkl = [os.path.join(parent,f) for f in os.listdir(parent) if f.endswith('corrected.pkl') ]
+    # print(list_corrected_pkl)
+    
+    if len(list_corrected_pkl)>0 :
+       pkl_path =  longest_string(list_corrected_pkl)
+       return pkl_path
     else:
         pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '.pkl'
         if os.path.exists(pkl_path):
@@ -223,7 +238,21 @@ def _load_experiment(metadata_path, final_time_frame=20, indice_phenotyping=120)
     # these will all have the same number of rows, corresponding to the valid cells of this experiment
     return experiment_data, experiment_metadata, classification_labels, uids
 
-
+def get_final_time_frame_for_phenotype_prediction():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
+  
+    return final_time_frame
 # Main script execution
 if __name__ == "__main__":
     folder_path = sys.argv[1]
@@ -238,8 +267,11 @@ if __name__ == "__main__":
     except (FileNotFoundError, FileExistsError, ValueError) as e:
         print(f"Error: {e}")
         sys.exit(1)
+        
+        
+    final_time_frame = get_final_time_frame_for_phenotype_prediction()
 
-    features, metadata, labels, uids = _load_experiment(metadata_path, final_time_frame=40)
-    np.savez_compressed(os.path.join(folder_path, 'dataset.npz'),
+    features, metadata, labels, uids = _load_experiment(metadata_path, final_time_frame=final_time_frame)
+    np.savez_compressed(os.path.join(folder_path, f'dataset_{final_time_frame}.npz'),
                         features=np.vstack(features), labels=np.array(labels), uids=np.array(uids))
-    metadata.to_pickle(os.path.join(folder_path, 'dataset_fret.pkl'))
+    metadata.to_pickle(os.path.join(folder_path, f'dataset_fret_{final_time_frame}.pkl'))

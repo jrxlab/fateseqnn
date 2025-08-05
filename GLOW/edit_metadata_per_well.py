@@ -532,10 +532,20 @@ assay_entry = tk.Entry(frame, width=10, state=tk.DISABLED)
 assay_entry.grid(row=2, column=1, padx=5, pady=5, sticky='ew')
 
 # Scientist combobox
+ # Get config gui file
+config_glow_file = "config_glow.ini"
+current_folder = os.getcwd()
+if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+    config_glow_file = "GLOW/config_glow.ini"
+# Get configuration for processing trajectories
+config_glow = configparser.ConfigParser()
+# print(config_file)
+config_glow.read(config_glow_file)
+
+ 
+scientists_list = list(dict(config_glow.items('ScientistNames')).values())
 tk.Label(frame, text="Scientist").grid(row=3, column=0, sticky='w', padx=5, pady=5)
-scientist_combobox = ttk.Combobox(frame, values=["Benjamin Bian",
-                                                 "Marina Moureau",
-                                                 "Jeremie Roux"], state=tk.DISABLED, width=10)
+scientist_combobox = ttk.Combobox(frame, values=scientists_list, state=tk.DISABLED, width=10)
 scientist_combobox.grid(row=3, column=1, padx=5, pady=5, sticky='ew')
 
 tk.Label(frame, text="Hypothesis").grid(row=4, column=0, sticky='w', padx=5, pady=5, rowspan=2)

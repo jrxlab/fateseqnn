@@ -146,6 +146,23 @@ def model_test(test_data_path, df_fret_path, train_data_path, model_path,
     
     return df_result
 
+
+def get_final_time_frame_for_phenotype_prediction():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
+  
+    return final_time_frame
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Test model on new data.')
     parser.add_argument('path', type=str, help='Path to test data npz and pkl')
@@ -165,8 +182,8 @@ if __name__ == "__main__":
     train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
     model_path = os.path.join(root_directory, f'model_{model_name}.pth')
 
-    test_data = os.path.join(test_data_path, "dataset.npz")
-    test_pkl = os.path.join(test_data_path, "dataset_fret.pkl")
+    test_data = os.path.join(test_data_path, "dataset_{final_time_frame}.npz")
+    test_pkl = os.path.join(test_data_path, "dataset_fret_{final_time_frame}.pkl")
     df_result = model_test(test_data_path=test_data,
                            df_fret_path=test_pkl,
                            train_data_path = train_data_path,

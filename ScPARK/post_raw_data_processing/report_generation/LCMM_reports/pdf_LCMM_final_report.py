@@ -22,7 +22,22 @@ import os
 # =============================================================================
 # FUNCTIONS
 # =============================================================================
+def get_report_signature():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
 
+    signature_dict = dict(config_glow.items('ReportSignature'))
+  
+    return signature_dict
 def parse_arguments_microdissection_report():
     """
     Parses command line arguments for a script that creates interactive plots from czi, json and tiff and saves to an HTML file.
@@ -224,7 +239,8 @@ def create_pdf_from_xlsx(xlsx_path, pdf_file,additionnal_text):
                         c.drawString(table_padding + col * col_width+10+col_width/2, A4[1] -25 - table_padding - ((row + 1) * row_height) - row_height, str(df.iloc[row+i*30, col]))
                 
         c.setFont("Helvetica", 8)
-        c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
+        signature_dict = get_report_signature()
+        c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] + signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
         c.showPage()  # Finalize the second page
     # Save the PDF document
     c.save()
