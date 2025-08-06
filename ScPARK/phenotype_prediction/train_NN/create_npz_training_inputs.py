@@ -156,12 +156,13 @@ def submit_jobs_from_excel(path_to_excel, result_path, cell_lines):
                 if list_of_corresponding_folders:
                     for exp_folder in list_of_corresponding_folders:
                         print('Exp name:', exp_folder)
-                        print("Part of intesresting cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
+                        print("Part of selected cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
                         if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                             lcm_folder_path = os.path.join( year_folder ,exp_folder)
                             print('LCM folder: ',lcm_folder_path)
                             npz = os.path.join(lcm_folder_path,f'dataset_{final_time_frame}.npz')
                             pkl = os.path.join(lcm_folder_path,f'dataset_fret_{final_time_frame}.pkl')
+                            # If the file already exists, no need to recompute
                             if os.path.isfile(npz) and os.path.isfile (pkl):
                                 print(f'dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl already exist for {exp_folder}')
                                 result = None
@@ -210,9 +211,9 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         description='Create data augmnetation folder')
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
-                        default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
-                        default = ['PANC','HeLa','SW837','DLD','HPAFII'])
+                        default = ['PANC','Hela','SW837','DLD','HPAFII']) #['PANC','Hela','SW837','DLD','HPAFII']
     
 
     return parser.parse_args()      
@@ -228,7 +229,7 @@ if __name__ == "__main__":
     # create folder to save augmented dataset
     parent_dir = os.path.dirname(excel_path)   
     
-    result_path = os.path.join(parent_dir,'pp_NN_original_dataset')
+    result_path = os.path.join(parent_dir,'PP_NN_original_dataset')
     
     submit_jobs_from_excel(path_to_excel = excel_path, result_path = result_path, cell_lines = args.cell_lines )
 

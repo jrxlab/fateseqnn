@@ -350,7 +350,7 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         description='Create data augmnetation folder')
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
-                        default = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF_test.xlsx')
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
                         default = ['PANC','HeLa','SW837','DLD','HPAFII'])
     
@@ -373,7 +373,7 @@ if __name__ == "__main__":
     
     # create folder to save augmented dataset
     parent_dir = os.path.dirname(excel_path)   
-    os.makedirs(os.path.join(parent_dir,'pp_NN_augmented_dataset'), exist_ok=True)
+    os.makedirs(os.path.join(parent_dir,'PP_NN_augmented_dataset'), exist_ok=True)
     
     # get path to config.ini template
     config_file_path_src = 'ScPARK/cell-events-pipeline/config/config.ini'
@@ -406,7 +406,7 @@ if __name__ == "__main__":
             if list_of_corresponding_folders:
                 for exp_folder in list_of_corresponding_folders:
                     print('Exp name:', exp_folder)
-                    print("Part of intesresting cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
+                    print("Part of selected cell lines :",any(cell_line in exp_folder for cell_line in args.cell_lines))
                     if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                         print('LCM folder: ',os.path.join( year_folder ,exp_folder))
                         # open metadata

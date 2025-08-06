@@ -51,9 +51,13 @@ def longest_string(lst):
         return None  # Return None if the list is empty
     return max(lst, key=len)
 
-def get_corrected_pkl_path(result_path):
-    treat_index = result_path.find('_treat')
-    endframe_index = result_path.find('EndFrame')
+def get_corrected_pkl_path(metadata_path):
+    result_path = os.path.dirname(metadata_path)
+    metadata_df = pd.read_excel(metadata_path)
+    print('result_apth = ',result_path)
+    name_result_folder = metadata_df.iloc[0]['result_folder']
+    treat_index = name_result_folder .find('_treat')
+    endframe_index = name_result_folder .find('EndFrame')
     print(treat_index,result_path)
     if treat_index == -1 or endframe_index == -1:
         raise ValueError("Invalid result_path format. '_treat' or '_EndFrame' not found.")
@@ -62,20 +66,25 @@ def get_corrected_pkl_path(result_path):
 
     # if os.path.exists(corrected_pkl_path):
     #     return corrected_pkl_path
-    parent = os.path.dirname(result_path)
-    # print(parent)
-    
-    list_corrected_pkl = [os.path.join(parent,f) for f in os.listdir(parent) if f.endswith('corrected.pkl') ]
-    # print(list_corrected_pkl)
+ 
+    # print([os.path.join(result_path,f) for f in os.listdir(result_path)])
+    list_corrected_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and 'corrected' in f]
+    print('list corrected pkl: ',list_corrected_pkl)
     
     if len(list_corrected_pkl)>0 :
        pkl_path =  longest_string(list_corrected_pkl)
        return pkl_path
     else:
-        pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '.pkl'
-        if os.path.exists(pkl_path):
+        list_pkl =  [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith ('20')]
+        if len(list_pkl)>0:
+            pkl_path =  longest_string(list_pkl)
             return pkl_path
-    return None
+        else:
+            pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '.pkl'
+            if os.path.exists(pkl_path):
+                return pkl_path
+            else:
+                return None
 
 
 
@@ -88,9 +97,27 @@ def find_metadata_file(folder_path):
         raise FileNotFoundError("No metadata file matching 'metadata_EndFrameXXX.xlsx' found.")
     elif len(metadata_files) > 1:
         
-        raise FileExistsError("Multiple metadata files matching 'metadata_EndFrameXXX.xlsx' found.",metadata_files)
-
-    return metadata_files[0]
+        # raise FileExistsError("Multiple metadata files matching 'metadata_EndFrameXXX.xlsx' found.",metadata_files)
+        import warnings
+        import re
+        print("Multiple metadata files matching 'metadata_EndFrameXXX.xlsx' found.",metadata_files)
+        
+        # get cell-events-pipelines position folder
+        print('list : ',[f for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f])
+        list_end_frame = [int(re.search(r'EndFrame.*?(\d{1,3})$', f).group(1)) for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f]
+        print('list end frame',list_end_frame)
+        end_frame = np.max(list_end_frame)
+        if end_frame:
+            
+            corresponding_metadata =   [m for m in metadata_files if str(end_frame) in m]
+            print(f'{corresponding_metadata[0]} returned.')
+            return  corresponding_metadata[0]
+        else:
+            print(f'{sorted(metadata_files)[-1]} returned.')
+            return sorted(metadata_files)[-1]
+    else:
+        print(f'{metadata_files[0]} returned.')
+        return metadata_files[0]
 
 
 def _load_experiment(metadata_path, final_time_frame=20, indice_phenotyping=120):
@@ -115,8 +142,8 @@ def _load_experiment(metadata_path, final_time_frame=20, indice_phenotyping=120)
     """
     metadata_df = pd.read_excel(metadata_path)
     # Get corrected pickle file with corrected death time
-    pkl_file_path = get_corrected_pkl_path(metadata_df.iloc[0]['result_folder'])
-   
+    # pkl_file_path = get_corrected_pkl_path(metadata_df.iloc[0]['result_folder'])
+    pkl_file_path = get_corrected_pkl_path(metadata_path)
     if pkl_file_path is None:
         print("ERROR: Unable to find pkl")
         sys.exit(1)
