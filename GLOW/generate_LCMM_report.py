@@ -1,3 +1,13 @@
+"""
+This module defines a GUI for generating a final report once LCM and microdissection are over and microdissected cells are in a 96_well plate frozen. 
+It uses Tkinter for the user interface, and read microdissection_cell_selection.xlsx and the LCM2uDIS pdf report to generate a final pdf.
+
+
+The GUI supports loading and saving configurations to a .ini file and allows for the selection of data files through a
+file dialog. Upon user request, it launches the data plotting process in a separate thread and displays progress
+updates.
+"""
+
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox

@@ -4,6 +4,16 @@
 Created on Wed Jul 30 11:53:36 2025
 
 @author: mpere
+
+
+This module defines a GUI for generating and html report comparing for multiple LCMs different phenotyping time and C8 activity features that the user can select. 
+It uses Tkinter for the user interface. 
+First the user must fill an excel file with LCM dates, save it and then it will generate the report in the same folder.
+Before computing the features, this code will use config_uDIS_plot.ini to process FRET signal.
+
+
+
+
 """
 
 import tkinter as tk

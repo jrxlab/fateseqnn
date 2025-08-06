@@ -4,6 +4,10 @@
 Created on Wed Jul 30 15:24:09 2025
 
 @author: mpere
+
+This module defines a GUI to prepare a summary excel file containing all microdissected cells ID, trajectories and metadata.
+It first asks the user to fill and save an excel file with LCMM dates and then automatically reads the corresponding microdissection_cell_selecttion.xlsx to 
+retrieve microdissected cell information. The final excel file (date_time_cell_info.xlsx) is saved in the same folder than the input excel.
 """
 
 

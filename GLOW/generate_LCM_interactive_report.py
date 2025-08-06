@@ -23,7 +23,7 @@ from ScPARK.post_raw_data_processing.report_generation.LCMM_reports.LCM_pdf_plot
 
 class ConfigGUI:
     """
-    A GUI class for configuring settings and launching interactive plots.
+    A GUI class for configuring settings and launching  LCM interactive plots.
 
     This class creates a graphical user interface that allows users to modify settings specified in a configuration file
     and initiate the generation of interactive plots based on those settings. The GUI is built using Tkinter and

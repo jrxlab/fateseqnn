@@ -1,3 +1,10 @@
+"""
+This module defines a GUI for configuring and running cell-events-pipeline in parallel for all positions during a recorded LCM. It uses Tkinter for the user interface,
+enabling users to set parameters for image processing (segmentation, tracking and death/division detection) and to  generate a final .pkl with all cell FRET trajectories and their respective death time and global metadata.
+The GUI supports loading and saving configurations to a config.ini file and allows for the selection of data files through a
+file dialog (select metadata.xlsx).
+"""
+
 import tkinter as tk
 from tkinter import ttk, filedialog, font
 import os

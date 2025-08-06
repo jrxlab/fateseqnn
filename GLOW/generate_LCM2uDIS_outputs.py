@@ -1,5 +1,5 @@
 """
-This module defines a GUI for configuring and running microdissection prediction. It uses Tkinter for the user interface,
+This module defines a GUI for configuring and running microdissection prediction after a short term LCM. It uses Tkinter for the user interface,
 enabling users to set parameters for data visualization and to initiate the plotting process which generates an HTML
 report.
 
