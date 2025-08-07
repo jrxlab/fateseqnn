@@ -54,12 +54,12 @@ See the README in that folder for details.
 
 ### Training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
-
- 1. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini). final_time_frame is the biggest
+ 0. Create your training folder, where you want your training datasets to be saved. Copy paste a copy of config_uDIS_plot.ini in it.
+ 1. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini) and path_to_training_PP_folder in **Paths** with the path of the folder you just have created. final_time_frame is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them, we recommend to choose 30 frames (1h30) because generating the training inputs takes a lot of time and you can always
  cut the trajectories during dataset concatenation in step  5.
- 2. Create filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx, an excel file with all LCM dates you want to include in your training set.
+ 2. Create filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx, an excel file with all LCM dates you want to include in your training set and save it in path_to_training_PP_folder.
  3. Use [create_npz_training_inputs.py](train_NN/create_npz_training_inputs.py) to 
 generate dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl in each LCM folder you wish to include in your training set.
  4. Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
