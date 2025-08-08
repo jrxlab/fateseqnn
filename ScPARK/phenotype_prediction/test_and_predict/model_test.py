@@ -181,9 +181,11 @@ if __name__ == "__main__":
     root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Training_NN', 'easidrug_nn_model_datasets')
     train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
     model_path = os.path.join(root_directory, f'model_{model_name}.pth')
-
-    test_data = os.path.join(test_data_path, "dataset_{final_time_frame}.npz")
-    test_pkl = os.path.join(test_data_path, "dataset_fret_{final_time_frame}.pkl")
+    final_time_frame = get_final_time_frame_for_phenotype_prediction()
+    
+ 
+    test_data = os.path.join(test_data_path, f"dataset_{final_time_frame}.npz")
+    test_pkl = os.path.join(test_data_path, f"dataset_fret_{final_time_frame}.pkl")
     df_result = model_test(test_data_path=test_data,
                            df_fret_path=test_pkl,
                            train_data_path = train_data_path,

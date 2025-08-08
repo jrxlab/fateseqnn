@@ -83,7 +83,11 @@ def read_lcmm_excel_and_generate_sending_sheet(excel_path):
                 udis_selection_df = find_unique_microdissection_file(os.path.join( year_folder ,exp_folder))
                 if  type(udis_selection_df)!=list:
                     # print(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip())
-                    cells_selected_df = udis_selection_df[(udis_selection_df['Selected (True/False)']==1) |(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip()!='')]
+                    if 'Capsule Number' in udis_selection_df.columns:
+                        name_caps = 'Capsule Number'
+                    else:
+                        name_caps = 'WELL ID of Sequencing 96w-PLATE'
+                    cells_selected_df = udis_selection_df[(udis_selection_df['Selected (True/False)']==1) |(udis_selection_df[name_caps].fillna('').astype(str).str.strip()!='')]
                     print(cells_selected_df)
                     # concat
                     final_df = pd.concat((final_df, cells_selected_df), axis = 0)
@@ -95,7 +99,11 @@ def read_lcmm_excel_and_generate_sending_sheet(excel_path):
 
 def create_excel_and_run():
     repo_path = filedialog.askdirectory(title="Select Repository Folder")
- 
+    if repo_path:  # user didn't cancel
+        os.makedirs(repo_path, exist_ok=True)
+        print(f"Selected or created: {repo_path}")
+    else:
+        print("No folder selected")
 
     def ask_features(default_text):
         def on_ok():

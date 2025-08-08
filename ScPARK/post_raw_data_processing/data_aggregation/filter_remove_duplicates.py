@@ -354,7 +354,8 @@ def _remove_duplicates(feats, lbls, uids, md, last_frame):
     return updated_features, updated_labels, updated_uids, updated_metadata
 
 
-def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name, last_frame, augment_data,last_frame_during_dataset_construction ):
+def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name, last_frame, augment_data,last_frame_during_dataset_construction,
+                             C8_activity_phenotyping_features = ['slope_mean_four_last_frames','slope_max']):
     """
     Loads, filters, and preprocesses data from npz files and metadata, then splits into training and test datasets.
     If a dataset with the specified name already exists, it will attempt to add any new data.
@@ -387,6 +388,12 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
     features, labels, uids, metadata = _load_data(LCM_directory, existing_metadata=existing_metadata,
                                                   augment_data=augment_data,
                                                   last_frame_during_dataset_construction  = last_frame_during_dataset_construction )
+    
+       
+    print('features',features)
+    print('labels',labels)
+    print('uids',uids)
+    print('metadata',metadata)
     if features is None:
         print("No new data to add. Exiting...")
         return
@@ -394,6 +401,11 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
     # Apply the filtering function
     filtered_features, filtered_labels, filtered_uids, filtered_metadata = _filter_by_criteria(metadata, features,
                                                                                labels, uids, filter_criteria, existing_metadata)
+    
+    print('filtered_features',filtered_features)
+    print('filtered_labels',filtered_labels)
+    print('filtered_uids',filtered_uids)
+    print('filtered_metadata',filtered_metadata)
     updated_features, updated_labels, updated_uids, updated_metadata = _remove_duplicates(filtered_features, filtered_labels,
                                                                            filtered_uids, filtered_metadata, last_frame)
 
@@ -410,7 +422,7 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
 
     metadata_short, _ = process_traj_all_wells(updated_metadata, config_path)
 
-    columns_to_extract = ['slope_mean_four_last_frames']
+    columns_to_extract = C8_activity_phenotyping_features
     columns_train = metadata_short[columns_to_extract].values
 
     # Add extracted columns to the features matrix
@@ -468,11 +480,15 @@ if __name__ == "__main__":
                                                                     'both control wells stepped at 1h and artificial '
                                                                     'augmented time samplings',
                                                                     default = False)
+    
+    parser.add_argument('--C8_activity_phenotyping_features',  help='List of C8 activity features to run old phenotyping method with',
+                                                                    default = ['slope_mean_four_last_frames','slope_max'])
 
     args = parser.parse_args()
     path_to_analyzed_LCM_folder,path_to_training_PP_folder, last_frame_dataset  = get_paths_and_last_phenotyping_frame()
     root_directory = path_to_training_PP_folder
     filter_criteria = read_filter_criteria(args.filter_criteria_xlsx_file)
     load_and_preprocess_data(path_to_analyzed_LCM_folder,root_directory, filter_criteria, args.name, last_frame=args.last_frame,
-                             augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset)
+                             augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset,
+                             C8_activity_phenotyping_features = args.C8_activity_phenotyping_features)
 

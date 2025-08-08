@@ -54,7 +54,7 @@ See the README in that folder for details.
 
 ### Training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
- 0. Create your training folder, where you want your training datasets to be saved. Copy paste a copy of config_uDIS_plot.ini in it.
+ 0. Create your training folder, where you want your training datasets to be saved. 
  1. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini) and path_to_training_PP_folder in **Paths** with the path of the folder you just have created. final_time_frame is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them, we recommend to choose 30 frames (1h30) because generating the training inputs takes a lot of time and you can always

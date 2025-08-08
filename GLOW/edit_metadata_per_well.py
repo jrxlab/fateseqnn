@@ -68,13 +68,11 @@ def open_folder():
     current_folder = os.path.dirname(os.path.abspath(__file__))
     if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
         config_glow_file = "GLOW/config_glow.ini"
+        
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     config_glow.read(os.path.join(current_folder, config_glow_file))
-    # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
     default_folder = config_glow.get('Paths','default_raw_data_folder')  
-    
-    # folder_path = filedialog.askdirectory(initialdir = '/media/jrxlab/Expansion/01_Raw_Data')
     folder_path = filedialog.askdirectory(initialdir = default_folder)
     
     

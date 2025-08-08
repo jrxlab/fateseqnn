@@ -289,9 +289,11 @@ if __name__ == "__main__":
     
     
     final_time_frame = get_final_time_frame_for_phenotype_prediction()
+    
+    print()
 
-    test_data = os.path.join(test_data_path, "dataset_{final_time_frame}.npz")
-    test_pkl = os.path.join(test_data_path, "dataset_fret_{final_time_frame}.pkl")
+    test_data = os.path.join(test_data_path, f"dataset_{final_time_frame}.npz")
+    test_pkl = os.path.join(test_data_path, f"dataset_fret_{final_time_frame}.pkl")
    
   
     df_result = model_test(test_data_path=test_data,

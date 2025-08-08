@@ -46,7 +46,22 @@ __version__ = '1.0.1'
 # =============================================================================
 # FUNCTIONS
 # =============================================================================
+def get_report_signature():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
 
+    signature_dict = dict(config_glow.items('ReportSignature'))
+  
+    return signature_dict
 
 def open_czexp_and_get_reference_points(path_to_czexp):
     """
@@ -2356,7 +2371,7 @@ def create_xlsl_from_df_with_drop_down_lists(df_to_export, output_file,sheet_nam
         # print(r)
         ws.append(r)
     
-    # Create a data validation object with a drop-down list
+    # # Create a data validation object with a drop-down list
     # for column_name, drop_down_list in dict_columns_with_drop_down_lists.items():
     #     dv = DataValidation(
     #     type="list",
@@ -2368,7 +2383,7 @@ def create_xlsl_from_df_with_drop_down_lists(df_to_export, output_file,sheet_nam
     #     selected_column = df_to_export.columns.get_loc(column_name) + 1  # Get the correct column number (1-indexed)
     #     for row in range(2, len(df_to_export) + 2):  # Start from row 2 to skip the header
     #         cell = ws.cell(row=row, column=selected_column)
-    #         cell.value = 'False'  # Set default value to 'True'
+    #         cell.value = 'poor, fair, perfect'  # Set default value to 'True'
     #         dv.add(cell)  # Add data validation to each cell
         
     #     # Add the data validation object to the worksheet
@@ -2474,7 +2489,7 @@ Returns:
     # df_csv_to_export = df_csv[df_csv['Predicted Phenotype'] != 'U' and df_csv['Predicted Phenotype'] != 'D']
    
     df_csv['Cell response phenotype (hi, lo)'] = ['hi' if df_csv['Predicted Phenotype'].loc[i] == 'S' else 'lo' for i in df_csv.index]
-    df_csv['Overall experiment quality (good, ok)'] = np.nan
+    df_csv['Overall experiment quality (good, ok)'] = "poor, fair, perfect"
     df_csv['Notes of the Overall Experiment'] = np.nan
     
     # print(list(df_ranked.columns))
@@ -2499,8 +2514,7 @@ Returns:
                                                  date+'_'+time_of_treatment+"_microdissection_cell_selection.xlsx"),
                                              sheet_name = date+'_'+time_of_treatment, \
                                                  dict_columns_with_drop_down_lists =\
-                                                     {"Selected (True/False)":'"True,False"',\
-                                                      "WELL ID of Sequencing 96w-PLATE":capsule_number_list})
+                                                     {'Overall experiment quality (good, ok)':'"poor,fair,perfect"'})
     
     # print(os.path.join(
     #     output_path,
@@ -2533,7 +2547,7 @@ Returns:
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
     signature_dict = get_report_signature()
-    dataframe_html += """</table><br>""" 
+    dataframe_html = """</table><br>""" 
     dataframe_html +=  signature_dict['report_signature_first_line']
     dataframe_html += signature_dict['report_signature_second_line']
     dataframe_html += f""", report generated the {day} {month} {year}"""

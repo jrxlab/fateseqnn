@@ -1,3 +1,9 @@
+"""
+This module defines a GUI to generate a new pkl with a different time feature extracted by cell-events pipeline. For each field, it reads the 
+corresponding jsons, extracts selected feature and death time for all cells and creates a concatenated pkl with all cell traj for this LCM. Available features are defined in config_glow.ini.
+Be careful to rename your previous pkl to avoid overwritting because all pkl generated will have the same name.
+"""
+
 import tkinter as tk
 from tkinter import filedialog, ttk, messagebox
 import pandas as pd
