@@ -32,7 +32,8 @@ def get_analyzed_LCM_folder_and_last_frame_phenotyping():
     config_glow.read(config_glow_file)
     analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
     last_frame_phenotyping = config_glow.getint('PhenotypePrediction','final_time_frame')
-    return analyzed_LCM_folder, last_frame_phenotyping
+    default_raw_data_folder = config_glow.get('Paths','default_raw_data_folder')
+    return analyzed_LCM_folder, last_frame_phenotyping, default_raw_data_folder
 
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
@@ -84,6 +85,9 @@ def copy_config_ini(config_file_path_src, config_file_path_dst, first_frame,
     config['Pipeline']['result_folder'] = os.path.dirname(config_file_path_dst) 
     
     config['Segmentation']['networks'] =  """["ScPARK/cell-events-pipeline/model/Hela_PANC_DLD_segmentation_model"]"""
+    import json
+    config['Channels']['ratio_channels'] = json.dumps([['CFP', 'YFP']]) 
+    config['Registration']['target_channel'] ='CFP'
     
     # Step 3: Save the modified config
     with open(config_file_path_dst, 'w') as configfile:
@@ -180,13 +184,15 @@ def submit_jobs_from_xlsx(excel_file, result_path, end_frame):
 
         success_count = 0
         job_ids = []  # List to hold all the job IDs
-
-        for _, row in df.iterrows():
+        
+        for ir, row in df.iterrows():
             # create the script, writing it to a file at script_path and saving the result folder
-            script_path, result_folder = generate_slurm_script(row, result_path,end_frame)
+            script_path, individual_result_folder = generate_slurm_script(row, result_path,end_frame)
 
+
+            print('script_path, individual_result_folder',script_path, individual_result_folder)
             # Update the DataFrame with the result_folder
-            df.loc[df.index == _, 'result_folder'] = result_folder
+            df.loc[ir, 'result_folder'] = individual_result_folder
 
             # Submit the SLURM script and capture the output
             result = subprocess.run(f"sbatch {script_path}", shell=True, capture_output=True, text=True)
@@ -226,7 +232,7 @@ def submit_jobs_from_xlsx(excel_file, result_path, end_frame):
 
 
         # Get prefix for pickle file
-        result = df.iloc[0]['result_folder']
+        result = df.loc[ir,'result_folder']
         # Extract up to "_treat"
         treat_index = result.find('_treat')
         # Extract from "EndFrame" to the end
@@ -350,12 +356,10 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         description='Create data augmnetation folder')
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
-                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF_relaunch_20250807.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
                         default = ['PANC','HeLa','SW837','DLD','HPAFII'])
-    
-    parser.add_argument('--phenotyping_frame', help='Phenotyping frame if you do not want to use default one in config_glow.ini',
-                        default = None)
+
     
     
     
@@ -378,10 +382,9 @@ if __name__ == "__main__":
     # get path to config.ini template
     config_file_path_src = 'ScPARK/cell-events-pipeline/config/config.ini'
     
-    analyzed_LCM_folder, last_frame_phenotyping =  get_analyzed_LCM_folder_and_last_frame_phenotyping()
+    analyzed_LCM_folder, last_frame_phenotyping, default_raw_data_folder  =  get_analyzed_LCM_folder_and_last_frame_phenotyping()
     
-    if args.phenotyping_frame :
-        last_frame_phenotyping = int(args.phenotyping_frame)
+    
     # 120 = nb frames betzeen 0 and 6hr
     list_sample_frames = np.arange(0,120,last_frame_phenotyping)
     
@@ -410,46 +413,57 @@ if __name__ == "__main__":
                     if any(cell_line.lower() in exp_folder.lower() for cell_line in args.cell_lines):
                         print('LCM folder: ',os.path.join( year_folder ,exp_folder))
                         # open metadata
-                        metadata_df = pd.read_excel(os.path.join( year_folder ,exp_folder,'metadata.xlsx'))
-                        
-                        wells_str = row['Control Wells']  # e.g., 'B1' or 'B1,B2'
-                        CT_wells  = [w.strip() for w in wells_str.split(',') if w.strip()] 
-                        metadata_df = metadata_df[metadata_df['Well'].isin(CT_wells)]                       
-                        for k,v in augmentation_dict.items():
-                            name_folder = exp_folder+'_'+k
-                            # create folder
-                            print('Folder ',os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder),' created')
-                            os.makedirs(os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder), exist_ok=True)
-                          
-                            
-                            # save metadata with only ct wells
-                            metadata_df.to_excel(os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder,'metadata.xlsx'),index = False)
-                            # save config file
-                            copy_config_ini(config_file_path_src,
-                                            config_file_path_dst = os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder,'config.ini'), 
-                                            first_frame = str(v[0]), last_frame = str(v[1]))
+                        try:
+                            metadata_df = pd.read_excel(os.path.join( year_folder ,exp_folder,'metadata.xlsx'))
+                            print('old folder: ',metadata_df['Folder'].iloc[0])
+                            # mODIFY PATH TO FOLDER If IT IS NOT FROM THE DATABASE!
+                            if metadata_df['Folder'].iloc[0].split('/')[0]!=analyzed_LCM_folder.split('/')[0]:
+                                metadata_df['Folder']= os.path.join(default_raw_data_folder,year,exp_folder)
+                            print('new folder: ',metadata_df['Folder'].iloc[0])
+                            wells_str = row['Control Wells']  # e.g., 'B1' or 'B1,B2'
+                            CT_wells  = [w.strip() for w in wells_str.split(',') if w.strip()] 
+                            metadata_df = metadata_df[metadata_df['Well'].isin(CT_wells)]                       
+                            for k,v in augmentation_dict.items():
+                                name_folder = exp_folder+'_'+k
+                                # create folder
+                                print('Folder ',os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder),' created')
+                                os.makedirs(os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder), exist_ok=True)
+                              
+                                print('Reading: ',os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder,'metadata.xlsx'))
+                                # save metadata with only ct wells
+                                metadata_df.to_excel(os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder,'metadata.xlsx'),index = False)
+                                # save config file
+                                config_file_path_src = os.path.join( year_folder ,exp_folder,'config.ini')
+                                copy_config_ini(config_file_path_src,
+                                                config_file_path_dst = os.path.join(parent_dir,'pp_NN_augmented_dataset',name_folder,'config.ini'), 
+                                                first_frame = str(v[0]), last_frame = str(v[1]))
+                        except FileNotFoundError:
+                            print(f'{name_folder} does not include any metadata.xlsx')
                         
             else:
                 print(f'No corresponding folder found for {date}')
         else:
             print(f'No corresponding folder for year {year}')
-            
+
     print('Launch Cell Event pipeline')
-    # launch cell-event-pipeline between 0 and 50 min (_50min), 50 min and 100 min (100min), 100 and 150, 150 and 200, 200 and 250, 250 and 300
+    # launch cell-event-pipeline between 0 and end_frame min (_end_framemin), end_frame min and end_frame min (end_framemin)
     for folder in os.listdir(os.path.join(parent_dir,'pp_NN_augmented_dataset')):
-        # launch cell event pipeline suing metadata and config
-        excel_file = os.path.join(parent_dir,'pp_NN_augmented_dataset',folder,'metadata.xlsx')
-        config_ini = os.path.join(parent_dir,'pp_NN_augmented_dataset',folder,'config.ini')
-        
-        # open  config
-        config_cep = configparser.ConfigParser()
-        # print(config_file)
-        config_cep.read( config_ini)
-        
-        result_path = config_cep.get('Pipeline', 'result_folder')
-        end_frame = config_cep.getint('Sequence','last_frame')
-        
-        submit_jobs_from_xlsx(excel_file, result_path, end_frame)
+       
+        if folder[:8] in [d.replace('-','') for d in list(datasets_df['Date'])]:
+            print('Folder - Cell events pipeline: ', folder)
+            # launch cell event pipeline using metadata and config
+            excel_file = os.path.join(parent_dir,'pp_NN_augmented_dataset',folder,'metadata.xlsx')
+            config_ini = os.path.join(parent_dir,'pp_NN_augmented_dataset',folder,'config.ini')
+            
+            # open  config
+            config_cep = configparser.ConfigParser()
+            # print(config_file)
+            config_cep.read( config_ini)
+            
+            result_path = config_cep.get('Pipeline', 'result_folder')
+            end_frame = config_cep.getint('Sequence','last_frame')
+            
+            submit_jobs_from_xlsx(excel_file, result_path, end_frame)
 
     
 

@@ -63,6 +63,8 @@ def standardize_cell_line_name(cell_line):
         return 'DLD'
     elif cell_line_lower.startswith('sw837'):
         return 'SW837'
+    elif cell_line_lower.startswith('hpaf'):
+        return 'HPAFII'
     else:
         return cell_line  # Return the original
 
@@ -73,11 +75,13 @@ def write_cutoff_to_config_plot(config_path, last_frame):
     script_path = Path(__file__).resolve()
 
     # Navigate two levels up to reach the 'post_processing' directory, find default config_plot.ini
-    post_processing_dir = script_path.parents[1]
-    report_generation_dir = post_processing_dir / 'report_generation'
-    config_plot_path = report_generation_dir / 'config_plot.ini'
+    # fateseqnn_dir = script_path.parents[1]
+    # report_generation_dir = fateseqnn_dir/'ScPARK'/'post_raw_data_processing' / 'report_generation'/'LCMM_reports'/'config_files_template'
+    # config_plot_path = report_generation_dir / 'config_uDIS_plot.ini'
+    
+    config_plot_path = os.path.join('ScPARK','post_raw_data_processing','report_generation','LCMM_reports','config_files_template','config_uDIS_plot.ini')
 
-
+    print('config_plot_path',config_plot_path)
     config = configparser.ConfigParser()
     config.read(config_plot_path)
     time_step = config['TimeInMinutes']['time_step']
@@ -91,7 +95,7 @@ def write_cutoff_to_config_plot(config_path, last_frame):
     with open(config_path, 'w') as configfile:
         config.write(configfile)
 
-def _load_data(root_directory, existing_metadata=None, augment_data=False):
+def _load_data(root_directory,last_frame_during_dataset_construction , existing_metadata=None, augment_data=False):
     """
     Loads all npz files that exist beneath the root directory, extracting features, labels, uids, and metadata
     and concatenating. Additionally, loads the most recent pkl file in each directory to get the phenotype
@@ -112,47 +116,51 @@ def _load_data(root_directory, existing_metadata=None, augment_data=False):
     all_uids = []
     all_metadata = []
     for subdir, dirs, files in os.walk(root_directory):
-        npz_path = None
-        pkl_path = None
-        for file in files:
-            if file == "dataset.npz":
-                npz_path = os.path.join(subdir, file)
-            elif file == 'dataset_fret.pkl':
-                pkl_path = os.path.join(subdir, file)
-        if augment_data:
-            load_data = npz_path and pkl_path
-        else:
-            # ignore everything under augmented directory when augment_data is false
-            load_data = npz_path and pkl_path and "augmented" not in subdir
-
-        if load_data:
-            pkl_df = pd.read_pickle(pkl_path)
-            pkl_df['Date'] = standardize_dates(pkl_df['Date'])
-            #print(pkl_df['Date'].unique(), pkl_df['Well'].unique())
-            pkl_df.rename(columns={"Cell Type": "Cell Line"}, inplace=True)
-
-            # Apply the standardization function to the 'Cell Line' column
-            pkl_df['Cell Line'] = pkl_df['Cell Line'].apply(standardize_cell_line_name)
-
-            pkl_df.insert(loc=1, column='Group', value=pkl_df['Date'].astype(str) + '_' +
-                                                                         pkl_df['Treatment'].astype(str) + '_' +
-                                                                         pkl_df['Dose'].astype(str) + '_' +
-                                                                         pkl_df['Cell Line'].astype(str))
-
-            # Filter out dates that are already in existing_metadata
-            if existing_metadata is not None:
-                new_dates = set(pkl_df['Date']) - set(existing_metadata['Date'])
-                if new_dates:
-                    pkl_df = pkl_df[pkl_df['Date'].isin(new_dates)]
-                else:
-                    continue
-            data = np.load(npz_path)
-            all_features.append(data['features'])
-            all_labels.append(data['labels'])
-            all_uids.append(data['uids'])
-            # NB: if we ever want to go back to ambiguous labels based on the k value at 6 hours, we would
-            # need to run analyze trajs here
-            all_metadata.append(pkl_df)
+        if "_LCM_" in subdir:
+            
+            npz_path = None
+            pkl_path = None
+            for file in files:
+                if file == f"dataset_{last_frame_during_dataset_construction}.npz":
+                    npz_path = os.path.join(subdir, file)
+                    print('NPZ path: ',npz_path )
+                elif file == f'dataset_fret_{last_frame_during_dataset_construction}.pkl':
+                    pkl_path = os.path.join(subdir, file)
+                    print('PKL path: ',pkl_path )
+            if augment_data:
+                load_data = npz_path and pkl_path
+            else:
+                # ignore everything under augmented directory when augment_data is false
+                load_data = npz_path and pkl_path and "augmented" not in subdir
+    
+            if load_data:
+                pkl_df = pd.read_pickle(pkl_path)
+                pkl_df['Date'] = standardize_dates(pkl_df['Date'])
+                #print(pkl_df['Date'].unique(), pkl_df['Well'].unique())
+                pkl_df.rename(columns={"Cell Type": "Cell Line"}, inplace=True)
+    
+                # Apply the standardization function to the 'Cell Line' column
+                pkl_df['Cell Line'] = pkl_df['Cell Line'].apply(standardize_cell_line_name)
+    
+                pkl_df.insert(loc=1, column='Group', value=pkl_df['Date'].astype(str) + '_' +
+                                                                              pkl_df['Treatment'].astype(str) + '_' +
+                                                                              pkl_df['Dose'].astype(str) + '_' +
+                                                                              pkl_df['Cell Line'].astype(str))
+    
+                # Filter out dates that are already in existing_metadata
+                if existing_metadata is not None:
+                    new_dates = set(pkl_df['Date']) - set(existing_metadata['Date'])
+                    if new_dates:
+                        pkl_df = pkl_df[pkl_df['Date'].isin(new_dates)]
+                    else:
+                        continue
+                data = np.load(npz_path)
+                all_features.append(data['features'])
+                all_labels.append(data['labels'])
+                all_uids.append(data['uids'])
+                # NB: if we ever want to go back to ambiguous labels based on the k value at 6 hours, we would
+                # need to run analyze trajs here
+                all_metadata.append(pkl_df)
 
     if not all_metadata:
         print("No new data to load. All dates are already included in the existing dataset.")
@@ -346,7 +354,7 @@ def _remove_duplicates(feats, lbls, uids, md, last_frame):
     return updated_features, updated_labels, updated_uids, updated_metadata
 
 
-def load_and_preprocess_data(root_directory, filter_criteria, name, last_frame, augment_data):
+def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name, last_frame, augment_data,last_frame_during_dataset_construction ):
     """
     Loads, filters, and preprocesses data from npz files and metadata, then splits into training and test datasets.
     If a dataset with the specified name already exists, it will attempt to add any new data.
@@ -367,8 +375,8 @@ def load_and_preprocess_data(root_directory, filter_criteria, name, last_frame, 
     existing_labels = None
     existing_uids = None
 
-    dataset_npz_path = os.path.join(root_directory, 'datasets', f'dataset_train_{name}.npz')
-    dataset_pkl_path = os.path.join(root_directory, 'datasets', f'dataset_train_{name}.pkl')
+    dataset_npz_path = os.path.join(root_directory, 'PP_NN_original_dataset', f'dataset_train_{name}_{last_frame}.npz')
+    dataset_pkl_path = os.path.join(root_directory, 'PP_NN_original_dataset', f'dataset_train_{name}_{last_frame}.pkl')
     if os.path.exists(dataset_npz_path) and os.path.exists(dataset_pkl_path):
         print(f"Existing dataset found with the name '{name}'. Loading data...")
         existing_data = np.load(dataset_npz_path)
@@ -376,8 +384,9 @@ def load_and_preprocess_data(root_directory, filter_criteria, name, last_frame, 
         existing_labels = existing_data['labels']
         existing_uids = existing_data['uids']
         existing_metadata = pd.read_pickle(dataset_pkl_path)
-    features, labels, uids, metadata = _load_data(root_directory, existing_metadata=existing_metadata,
-                                                  augment_data=augment_data)
+    features, labels, uids, metadata = _load_data(LCM_directory, existing_metadata=existing_metadata,
+                                                  augment_data=augment_data,
+                                                  last_frame_during_dataset_construction  = last_frame_during_dataset_construction )
     if features is None:
         print("No new data to add. Exiting...")
         return
@@ -395,13 +404,13 @@ def load_and_preprocess_data(root_directory, filter_criteria, name, last_frame, 
     updated_features = updated_features[:, :last_frame * 23]
     updated_features = updated_features[:, :last_frame * 23]
 
-    config_path = os.path.join(root_directory, 'datasets', 'config_plot_train.ini')
+    config_path = os.path.join(root_directory,  'config_uDIS_train.ini')
     # Write a config_plot.ini for finding k, slope_max, slope_last_four_frames for this dataset
     write_cutoff_to_config_plot(config_path, last_frame)
 
     metadata_short, _ = process_traj_all_wells(updated_metadata, config_path)
 
-    columns_to_extract = ['slope_max']
+    columns_to_extract = ['slope_mean_four_last_frames']
     columns_train = metadata_short[columns_to_extract].values
 
     # Add extracted columns to the features matrix
@@ -418,31 +427,52 @@ def load_and_preprocess_data(root_directory, filter_criteria, name, last_frame, 
 
     # Save all the training data
     np.savez_compressed(
-        os.path.join(root_directory, 'datasets', 'dataset_train_' + name + '.npz'),
+        os.path.join(root_directory, 'PP_NN_original_dataset', 'dataset_train_' + name + f'_{last_frame}.npz'),
         features=updated_features, labels=updated_labels, uids=updated_uids)
 
     updated_metadata.to_pickle(
-        os.path.join(root_directory, 'datasets', 'dataset_train_' + name + '.pkl'))
+        os.path.join(root_directory, 'PP_NN_original_dataset', 'dataset_train_' + name + f'_{last_frame}.pkl'))
 
     print("Data preprocessing and split complete.")
 
-
+def get_paths_and_last_phenotyping_frame():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    path_to_analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
+    path_to_training_PP_folder = config_glow.get('Paths','path_to_training_PP_folder')
+    
+    last_frame_phenotyping = config_glow.getint('PhenotypePrediction','final_time_frame')
+  
+    return path_to_analyzed_LCM_folder,path_to_training_PP_folder, last_frame_phenotyping
 # Main execution
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Filter dataset based on criteria and split into training and test.')
-    parser.add_argument('filter_criteria_file', type=str, help='Path to the Excel file containing filter criteria.')
-    parser.add_argument('name', type=str, help='Name suffix for the output files. This function saves the processed datasets '
-                                               'and metadata to disk under dataset_train_{name}.npz and dataset_train_{name}.pkl')
-    parser.add_argument('last_frame', type=int, help='The time cutoff in frames (e.g. 20 for 1 hr); this is where slope_max will be calculated'
-                                                     'and the features used will be up to 23*{last_frame}')
+    parser.add_argument('--filter_criteria_xlsx_file', type=str, help='Path to the Excel file containing filter criteria',
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
+    parser.add_argument('--name', type=str, help='Name suffix for the output files. This function saves the processed datasets '
+                                               'and metadata to disk under dataset_train_{name}.npz and dataset_train_{name}.pkl',
+                                               default = '20250807_test_MP')
+    parser.add_argument('--last_frame', type=int, help='The time cutoff in frames (e.g. 20 for 1 hr); this is where slope_max will be calculated'
+                                                     'and the features used will be up to 23*{last_frame}',
+                                                     default = 17)
     parser.add_argument('--augment_data', action='store_true', help='Optional data augmentation (includes '
                                                                     'both control wells stepped at 1h and artificial '
-                                                                    'augmented time samplings')
+                                                                    'augmented time samplings',
+                                                                    default = False)
 
     args = parser.parse_args()
-
-    root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis')
-    filter_criteria = read_filter_criteria(args.filter_criteria_file)
-    load_and_preprocess_data(root_directory, filter_criteria, args.name, last_frame=args.last_frame,
-                             augment_data=args.augment_data)
+    path_to_analyzed_LCM_folder,path_to_training_PP_folder, last_frame_dataset  = get_paths_and_last_phenotyping_frame()
+    root_directory = path_to_training_PP_folder
+    filter_criteria = read_filter_criteria(args.filter_criteria_xlsx_file)
+    load_and_preprocess_data(path_to_analyzed_LCM_folder,root_directory, filter_criteria, args.name, last_frame=args.last_frame,
+                             augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset)
 
