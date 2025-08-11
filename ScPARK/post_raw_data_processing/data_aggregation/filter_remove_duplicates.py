@@ -196,10 +196,15 @@ def _filter_by_criteria(metadata_df, features_matrix, labels_matrix, uids_matrix
     matched_criteria = set()
     for criterion in criteria:
         date = pd.to_datetime(criterion['Date']).date()
+        
+        
         wells = criterion['Wells']
+        # print('Date and well in criteria', date, wells)
+        # print('Date and well in metadata_ddf, ',metadata_df['Date'].head(),metadata_df['Well'].head())
         for well in wells:
             # Find indices where both date and well match the criterion
             idx = metadata_df[(metadata_df['Date'] == date) & (metadata_df['Well'].isin([well]))].index
+            print('Found match',idx)
             if not idx.empty:
                 matched_criteria.add(f"{date}-{well}") # ensure that we get hits for all dates and wells we want
             filtered_indices.extend(idx.tolist())
@@ -214,6 +219,13 @@ def _filter_by_criteria(metadata_df, features_matrix, labels_matrix, uids_matrix
     filtered_labels = labels_matrix[filtered_indices]
     filtered_uids = uids_matrix[filtered_indices]
     filtered_features = features_matrix[filtered_indices, :]
+    
+        
+    print('filtered_features',filtered_features)
+    print('filtered_labels',filtered_labels)
+    print('filtered_uids',filtered_uids)
+    print('filtered_metadata',filtered_metadata)
+    
 
     # Check if all criteria are matched
     all_criteria_matched = True
@@ -390,10 +402,10 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
                                                   last_frame_during_dataset_construction  = last_frame_during_dataset_construction )
     
        
-    print('features',features)
-    print('labels',labels)
-    print('uids',uids)
-    print('metadata',metadata)
+    # print('features',features)
+    # print('labels',labels)
+    # print('uids',uids)
+    # print('metadata',metadata)
     if features is None:
         print("No new data to add. Exiting...")
         return
@@ -402,10 +414,10 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
     filtered_features, filtered_labels, filtered_uids, filtered_metadata = _filter_by_criteria(metadata, features,
                                                                                labels, uids, filter_criteria, existing_metadata)
     
-    print('filtered_features',filtered_features)
-    print('filtered_labels',filtered_labels)
-    print('filtered_uids',filtered_uids)
-    print('filtered_metadata',filtered_metadata)
+    # print('filtered_features',filtered_features)
+    # print('filtered_labels',filtered_labels)
+    # print('filtered_uids',filtered_uids)
+    # print('filtered_metadata',filtered_metadata)
     updated_features, updated_labels, updated_uids, updated_metadata = _remove_duplicates(filtered_features, filtered_labels,
                                                                            filtered_uids, filtered_metadata, last_frame)
 
@@ -487,6 +499,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     path_to_analyzed_LCM_folder,path_to_training_PP_folder, last_frame_dataset  = get_paths_and_last_phenotyping_frame()
     root_directory = path_to_training_PP_folder
+    print('filter sheet: ',args.filter_criteria_xlsx_file)
     filter_criteria = read_filter_criteria(args.filter_criteria_xlsx_file)
     load_and_preprocess_data(path_to_analyzed_LCM_folder,root_directory, filter_criteria, args.name, last_frame=args.last_frame,
                              augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset,
