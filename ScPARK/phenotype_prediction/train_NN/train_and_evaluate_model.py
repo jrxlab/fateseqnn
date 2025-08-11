@@ -12,6 +12,7 @@ from sklearn.model_selection import StratifiedKFold
 import os
 import re
 import argparse
+import configparser
 
 def compute_metrics(y_true, y_pred):
     y_true = y_true.flatten()
@@ -149,23 +150,52 @@ def train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val
     writer.close()
     print(f'Finished training with layers={layers}: '
           f'Accuracy={accuracy:.2f}, Precision={precision:.2f}, Recall={recall:.2f}, F1={f1:.2f}, NPV={npv:.2f}')
+    return accuracy, precision, recall, f1, npv
 
 def parse_layer_config(layer_str):
     # Convert a comma-separated string into a tuple of integers
     return tuple(map(int, layer_str.split(',')))
 
 
+def get_final_time_frame_and_training_dataset_path_for_PP():
+    home_dir = os.environ.get('HOME', "~")
+    # Get config gui file
+    config_glow_file = "config_glow.ini"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print( config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file))
+    config_glow.read(config_glow_file)
+    final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
+    training_dataset_path = config_glow.get('Paths','path_to_training_PP_folder')
+  
+    return final_time_frame, training_dataset_path
+
+
 def main():
     parser = argparse.ArgumentParser(description='Train and evaluate model.')
     parser.add_argument('--name', type=str, required=True, help='Dataset name: dataset_train_{name}.npz')
+    parser.add_argument('--last_frame', type=int, help='The time cutoff in frames (e.g. 20 for 1 hr); this is where slope_max will be calculated'
+                                                     'and the features used will be up to 23*{last_frame}',
+                                                     default = 17)
     parser.add_argument('--layers', type=str, help='Layer configuration, e.g., "4096,2048"')
+    parser.add_argument('--saving_directory', type=str, help='to save the model if it is not root directory',
+                        default = None)
+    
     args = parser.parse_args()
 
     name = args.name
     layers = parse_layer_config(args.layers) if args.layers else None
-
-    root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Training_NN', 'easidrug_nn_model_datasets')
-    data = np.load(os.path.join(root_directory, f'dataset_train_{name}.npz'))
+    
+ 
+    final_time_frame, training_dataset_path = get_final_time_frame_and_training_dataset_path_for_PP()
+    root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
+ 
+    
+    data = np.load(os.path.join(root_directory, f'dataset_train_{name}_{args.last_frame}.npz'))
 
     # if layers sent in, this is the final layer configuration and we train the model and store it
     if layers:
@@ -244,13 +274,17 @@ def main():
             'state_dict': model.state_dict()
         }
         # Save the final model
-        torch.save(model_state, os.path.join(root_directory, f'model_{name}.pth'))
+        if args.saving_directory:
+            model_path =  os.path.join(root_directory,args.saving_directory, f'model_{name}_{args.last_frame}.pth')
+        else:
+            model_path =  os.path.join(root_directory, f'model_{name}_{args.last_frame}.pth')
+        torch.save(model_state,model_path)
         writer.close()
 
         print(f'Finished final training with layers={layers}')
 
     else:
-        metadata = pd.read_pickle(os.path.join(root_directory, f'dataset_train_{name}.pkl'))
+        metadata = pd.read_pickle(os.path.join(root_directory, f'dataset_train_{name}_{args.last_frame}.pkl'))
 
         metadata['UID'] = data['uids']
         original_uids = metadata['UID'].apply(extract_base_uid)
@@ -270,6 +304,40 @@ def main():
 
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=43)
 
+        df_result = pd.DataFrame()
+        layer_configurations = [
+            (256,256),
+            (512,256),
+            (512, 512, 512, 512),
+            (1024, 512, 256),
+            (1024, 512, 256, 128, 64),
+            (1024, 1024),
+            (2048, 1024),
+            (512, 1024, 512),
+            (256, 512, 256, 128),
+            (1024, 256, 128),
+            (512, 256, 128, 64, 32, 16, 8)
+        ]
+        
+        df_result = pd.DataFrame(index=[str(lc) for lc in layer_configurations],
+                                 columns = [ metric
+                                                for f in range(5)
+                                                for metric in [
+                                                    f'accuracy_fold_{f}',
+                                                    f'precision_fold_{f}',
+                                                    f'recall_fold_{f}',
+                                                    f'f1_fold_{f}',
+                                                    f'npv_fold_{f}'
+                                                ]
+                                            ]+[f'accuracy_mean',
+                                            f'precision_mean',
+                                            f'recall_mean',
+                                            f'f1_mean',
+                                            f'npv_mean', f'accuracy_std',
+                                            f'precision_std',
+                                            f'recall_std',
+                                            f'f1_std',
+                                            f'npv_std'])
         for fold_idx, (train_groups_idx, test_groups_idx) in enumerate(
                 skf.split(unique_groups, unique_groups['group'])):
             train_groups = unique_groups.iloc[train_groups_idx]['original_uids']
@@ -308,19 +376,7 @@ def main():
             X_test_scaled = scaler.transform(X_test)
 
             input_size = X_train_scaled.shape[1]
-            layer_configurations = [
-                (256,256),
-                (512,256),
-                (512, 512, 512, 512),
-                (1024, 512, 256),
-                (1024, 512, 256, 128, 64),
-                (1024, 1024),
-                (2048, 1024),
-                (512, 1024, 512),
-                (256, 512, 256, 128),
-                (1024, 256, 128),
-                (512, 256, 128, 64, 32, 16, 8)
-            ]
+            
             #dropout_rates = [0.1]
             #learning_rates = [0.001, 0.0005]
             patience = 50
@@ -337,8 +393,25 @@ def main():
             class_weights = torch.tensor(class_weights, dtype=torch.float)
 
             for layers in layer_configurations:
-                train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, X_test_tensor, y_test_tensor,
+                accuracy, precision, recall, f1, npv = train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, X_test_tensor, y_test_tensor,
                                     input_size, layers, class_weights, "fold"+str(fold_idx), patience, min_delta)
+                df_result.loc[str(layers),f'accuracy_fold_{fold_idx}'] = accuracy
+                df_result.loc[str(layers),f'precision_fold_{fold_idx}'] = precision
+                df_result.loc[str(layers),f'recall_fold_{fold_idx}'] = recall
+                df_result.loc[str(layers),f'f1_fold_{fold_idx}'] = f1
+                df_result.loc[str(layers),f'npv_fold_{fold_idx}'] = npv
+     
+        for metric in ['accuracy','precision','recall','f1','npv']:
+             # Select only columns that start with 'accuracy_fold_'
+            acc_cols = [col for col in df_result.columns if col.startswith(f'{metric}_fold_')]
+            print(acc_cols)
+            # Compute row-wise mean (skip NaN automatically)
+            df_result[f'{metric}_mean'] = df_result[acc_cols].mean(axis=1)
+            df_result[f'{metric}_std'] = df_result[acc_cols].std(axis=1)
+        col_stat = [c for c in df_result.columns if c.endswith('mean') or c.endswith('std')]
+        print(df_result[ col_stat])
+        df_result.to_excel(os.path.join(root_directory, f'stratified_5_fold_train_{name}_{args.last_frame}.xlsx'))
+        
 
 if __name__ == "__main__":
     main()

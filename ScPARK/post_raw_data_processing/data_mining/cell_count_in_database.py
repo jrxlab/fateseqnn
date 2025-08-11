@@ -76,11 +76,26 @@ def get_corrected_pkl_path(result_path):
     else:
        list_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith('20') ]
        pkl_path =  longest_string(list_pkl)
-
-    if os.path.exists(pkl_path):
-        return pkl_path
-    else:
-        raise ValueError(f'No pkl in {result_path}')
+       if pkl_path:
+           if os.path.exists(pkl_path):
+               return pkl_path
+           else:
+               print(f'No pkl in {result_path}')
+               return None
+       else:
+           print(result_path)
+           print(pkl_path)
+           multiple_analysis_folder = [os.path.join(result_path,f) for f in os.listdir(result_path) if '.' not in f]
+           if len(multiple_analysis_folder)>0: 
+               choose_first_folder_path = multiple_analysis_folder[0]
+               pkl = get_corrected_pkl_path(choose_first_folder_path)
+               return pkl
+           else:
+               return None
+           print(pkl)
+           
+            
+    
         
         
 def count_phenotype_from_pkl_df(pkl_df):
@@ -105,7 +120,7 @@ def find_unique_microdissection_file(folder_path):
         return []
         
     elif len(matches) > 1:
-        print("Multiple matching .xlsx files found, first one returned.")
+        print(f"Multiple matching .xlsx files found, {matches[0]} returned.")
         return pd.read_excel(matches[0], header = 0)
     else:
         return pd.read_excel(matches[0], header = 0)
@@ -142,12 +157,13 @@ if __name__ == "__main__":
                 # get corrected pkl
                 pkl_lcm = get_corrected_pkl_path(lcm_exp_path)
                 print('Reading ',lcm_exp_path)
-                pkl_df = pd.read_pickle(pkl_lcm)
-                total,t, s, div, disc = count_phenotype_from_pkl_df(pkl_df)
-                lcm_s_cell += s
-                lcm_t_cell += t
-                lcm_disc_cell += disc
-                lcm_div_cell += div
+                if pkl_lcm :
+                    pkl_df = pd.read_pickle(pkl_lcm)
+                    total,t, s, div, disc = count_phenotype_from_pkl_df(pkl_df)
+                    lcm_s_cell += s
+                    lcm_t_cell += t
+                    lcm_disc_cell += disc
+                    lcm_div_cell += div
                 
             lcm_cell_total = lcm_disc_cell + lcm_s_cell + lcm_t_cell + lcm_div_cell
             text_to_be_saved = text_to_be_saved + f"Total: {lcm_cell_total} cells.\nSensitive: {lcm_s_cell} cells.\nTolerant: {lcm_t_cell} cells.\nDividing: {lcm_div_cell} cells.\nDiscarded: {lcm_disc_cell} cells.\n"
@@ -164,23 +180,28 @@ if __name__ == "__main__":
                 
                 pkl_lcmm = get_corrected_pkl_path(lcmm_exp_path)
                 print('Reading ',lcmm_exp_path)
-                pkl_df = pd.read_pickle(pkl_lcmm)
-                total,t, s, div, disc = count_phenotype_from_pkl_df(pkl_df)
-                lcmm_disc_cell += disc
-                lcmm_cell_total += total            
-                # read microdissection_cell_selection + get number of isolated cells
-                udis_selection_df = find_unique_microdissection_file(lcmm_exp_path)
-                if  type(udis_selection_df)!=list:
-                    # print(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip())
-                    if 'Capsule Number' in udis_selection_df.columns:
-                        cells_selected_df = udis_selection_df[udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip()!='']
-                    else:
-                        cells_selected_df = udis_selection_df[udis_selection_df['WELL ID of Sequencing 96w-PLATE'].fillna('').astype(str).str.strip()!='']
-                    pred_t = cells_selected_df[cells_selected_df['Predicted Phenotype'] == 'T'].shape[0]
-                    pred_s = cells_selected_df[cells_selected_df['Predicted Phenotype'] == 'S'].shape[0]
-                    pred_s_and_isolated += pred_s
-                    pred_t_and_isolated += pred_t
-               
+                if pkl_lcmm:
+                    pkl_df = pd.read_pickle(pkl_lcmm)
+                    total,t, s, div, disc = count_phenotype_from_pkl_df(pkl_df)
+                    lcmm_disc_cell += disc
+                    lcmm_cell_total += total            
+                    # read microdissection_cell_selection + get number of isolated cells
+                    udis_selection_df = find_unique_microdissection_file(lcmm_exp_path)
+                    if  type(udis_selection_df)!=list:
+                        # print(udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip())
+                        # print(list(udis_selection_df.columns))
+                        # print('Capsule Number' in udis_selection_df.columns)
+                        if 'Capsule Number' in udis_selection_df.columns:
+                            cells_selected_df = udis_selection_df[udis_selection_df['Capsule Number'].fillna('').astype(str).str.strip()!='']
+                        elif 'Capsule Number ' in udis_selection_df.columns:
+                            cells_selected_df = udis_selection_df[udis_selection_df['Capsule Number '].fillna('').astype(str).str.strip()!='']
+                        else:
+                            cells_selected_df = udis_selection_df[udis_selection_df['WELL ID of Sequencing 96w-PLATE'].fillna('').astype(str).str.strip()!='']
+                        pred_t = cells_selected_df[cells_selected_df['Predicted Phenotype'] == 'T'].shape[0]
+                        pred_s = cells_selected_df[cells_selected_df['Predicted Phenotype'] == 'S'].shape[0]
+                        pred_s_and_isolated += pred_s
+                        pred_t_and_isolated += pred_t
+                   
                  
             text_to_be_saved = text_to_be_saved + f"Total: {lcmm_cell_total} cells.\nDiscarded: {lcmm_disc_cell} cells.\nPred. Sensitive and Isolated: {pred_s_and_isolated} cells.\nPred. Tolerant and Isolated: {pred_t_and_isolated} cells.\n"
     
