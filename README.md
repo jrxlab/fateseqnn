@@ -29,7 +29,7 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
 Most scripts will display their usage when run with the `-h` flag, e.g.:
 ```
 source ~path/to/fateseqnn/fateseq_venv/bin/activate
-python ~path/to/fateseqnn/fateseq_venv/phenotype_prediction/test-and_predict/model_test.py -h
+python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_test.py -h
 ```
 
 ### Installation Instructions
