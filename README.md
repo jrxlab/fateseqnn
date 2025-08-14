@@ -84,7 +84,13 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    ```
 
 
-9. **Test the installation:**
+9. **Configurate our pipeline:**
+ * Open GLOW/config_glow.ini.
+ * Fill all the sections to match your computational but also lab set-up.
+ ![config_glow_annotated](doc/annotated_config_files/config_glow_annotated.png)
+ 
+
+10. **Test the installation:**
    ```sh
    pytest ScPARK/tests -v --gpu
    # Uncomment the below to test cell-events-pipeline
@@ -96,10 +102,6 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    The tests evaluate our image analysis pipeline (please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline 
    for more information on testing that portion of the pipeline), our script to process fluorescent CFP/YFP time 
    trajectories [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and our script to validate microdissection set-up [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py).
-
-10. **Configurate our pipeline:**
- * Open GLOW/config_glow.ini.
- * Fill all the sections to match your computational but also lab set-up.
 
  
 
