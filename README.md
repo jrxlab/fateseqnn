@@ -69,7 +69,7 @@ python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_tes
 git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPARK/cell-events-pipeline
 ```
 
-7. **(Optional) Install cell-events-pipeline requirements:**
+7. ** Install cell-events-pipeline requirements:**
    The cell-events-pipeline pipeline requires tensorrt, which is not supported on MacOSX or Windows.
    cell-events-pipeline has more specific requirements, so it should be installed first if using.
    ```sh
