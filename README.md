@@ -5,8 +5,7 @@ FateSeqNN is an advanced suite of software tools designed to automate cell fate 
 
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)
 
-FateSeq NN consists of 3  major components ([doc](doc/) only contains images for documentation and report templates):
-* [Database](Database/) contains a small parts of the raw and analyzed data used to illustrate our protocol (in writing) using PANC cell line. **It has to be downloaded from a Zenodo repository** (not implemented yet, see [Installation Instructions](#installation-instructions)).
+FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
  Additional tools allow users to manually correct cell death time, generate html interactive reports with custom options for long-term live-cell microscopy (LCM) and live-cell microscopy followed by microdissection (LCMM), but also find the best experimental set-up for your cell line by comparing multiple LCM. Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets.
   **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
@@ -25,6 +24,8 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
      * [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
+
+We recommend to download our example [database](Database/) that contains a small parts of the raw and analyzed data used to illustrate our protocol (in writing) using PANC cell line. **It has to be downloaded from a Zenodo repository** (not implemented yet, see [Installation Instructions](#installation-instructions)).
 
 Most scripts will display their usage when run with the `-h` flag, e.g.:
 ```
@@ -96,8 +97,13 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    for more information on testing that portion of the pipeline), our script to process fluorescent CFP/YFP time 
    trajectories [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and our script to validate microdissection set-up [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py).
 
-10. **Validate microdissection set-up:**
+10. **Configurate our pipeline:**
+ * Open GLOW/config_glow.ini.
+ * Fill all the sections to match your computational but also lab set-up.
 
+ 
+
+11. **Validate microdissection set-up:**
 
 ## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
