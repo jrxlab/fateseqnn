@@ -1,6 +1,6 @@
 # FateSeqNN
 
-FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for Fate-Seq, a Live-Cell Microscopy (LCM) pipeline designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes. **This README only contains  installation instructions and a short description of the code architecture**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-Seq NN and in which context. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
+FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for Fate-Seq, a Live-Cell Microscopy (LCM) pipeline designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes. **This README only contains  installation instructions and a short description of the code architecture**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-Seq NN using our graphical user interfaces (GUI) and in which context. [GLOW](GLOW/README.md) (that contains all Python script to launch our GUIs) and [ScPARK](ScPARK/README.md) (contains all backend scripts) have their own README in each corresponding folder.
 
 
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)
@@ -110,30 +110,7 @@ via `sbatch <script>`.
 When you want to rerun the pipeline, having already run it once, create the new folder with the `metadata.xlsx` inside
 BEFORE launching the pipeline (instead of renaming the already run pipeline).
 
-## Installing FateSeqNN as a Spyder project
-* Open Projects
-* New project
-* Click existing directory
 
-
-![Screenshot of Spyder window after opening Projects](doc/images/open_new_project_existing_directory.png)
-
-
-* Modify Location to path_to_fateseq/fateseq/
-* Create
-
-FateSeq project should appear to the left
-
-## Run a FateSeqNN .py scripts on Spyder
-* Open the .py
-* Modify the pathways in the main section if necessary
-* Run (Ctrl + F5)
-
-If arguments need to be parse, before running:
-* Open Run
-* Open Configuration Per File (Ctrl + F6)
-* Tick "Run with custom configuration"
-* In **General Setting**, modify Command Line Option with the arguments
 
 ## Use a GLOW GUI from a terminal
  * Go to FateSeqNN repository.
