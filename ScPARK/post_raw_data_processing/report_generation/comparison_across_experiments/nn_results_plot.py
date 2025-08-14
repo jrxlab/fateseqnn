@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+import plotly
 import numpy as np
 import argparse
 
@@ -33,7 +34,7 @@ def compute_color_counts(df):
     return color_counts
 
 
-def show_plots(df, parameters):
+def show_plots(df, parameters,pkl_filename):
     if 'Group' not in df.columns:
         df['Group'] = df['Date']
     df = df.sort_values(by='Group')
@@ -49,7 +50,7 @@ def show_plots(df, parameters):
     }
 
     num_plots = len(parameters)
-    fig = make_subplots(rows=num_plots, cols=2, shared_xaxes=False)
+    fig = make_subplots(cols=num_plots, rows=2, shared_xaxes=False)
 
     for i, (label, parameter) in enumerate(parameters):
         df['Label'] = df[label]
@@ -83,7 +84,7 @@ def show_plots(df, parameters):
                         text=color_df['hover_text'],
                         name=legend_names.get(color, 'Unknown'),
                         showlegend=not show_legend,
-                    ), row=i + 1, col=1)
+                    ), col=i + 1, row=1)
                     legend_added[color] = True
 
                     current_x_position += 1
@@ -94,7 +95,7 @@ def show_plots(df, parameters):
             ticktext=x_tick_labels,
             tickangle=-45,
             automargin=True,
-            row=i + 1, col=1
+            col=i + 1, row=1
         )
 
         df = df.sort_values(by='plot_color')
@@ -110,7 +111,7 @@ def show_plots(df, parameters):
                 name=row_data['hover_text'],
                 showlegend=True,
                 line=dict(color=row_data['plot_color'])
-            ), row=i + 1, col=2)
+            ), col=i + 1, row=2)
 
         for phenotype, phenotype_df in df[df['Label'] != 'Ambiguous'].groupby('phenotype', sort=False):
             for _, row_data in phenotype_df.iterrows():
@@ -121,7 +122,7 @@ def show_plots(df, parameters):
                     name=row_data['hover_text'],
                     showlegend=True,
                     line=dict(color=row_data['plot_color'])
-                ), row=i + 1, col=2)
+                ), col=i + 1, row=2)
 
                 if row_data['phenotype'] in ['Sensitive', 'Dead', 'Lost']:
                     last_valid_index = row_data[tt_columns_names].last_valid_index()
@@ -136,7 +137,7 @@ def show_plots(df, parameters):
                             marker_symbol='x',
                             marker_size=7,
                             marker_color='black'
-                        ), row=i + 1, col=2)
+                        ), col=i + 1, row=2)
 
         # Update the title for the scatter plot with color counts
         scatter_title = (f"{parameter} (True Sen={color_counts['True Sensitive']}, "
@@ -144,14 +145,15 @@ def show_plots(df, parameters):
                          f"True Tol={color_counts['True Tolerant']}, "
                          f"False Tol={color_counts['False Tolerant']}, "
                          f"Amb={color_counts['Ambiguous']})")
-        fig.update_xaxes(title_text=scatter_title, row=i + 1, col=1)
+        fig.update_xaxes(title_text=scatter_title, col=i + 1, row=1)
 
     fig.update_layout(
-        height=800 * num_plots,
+        width=700 * num_plots,
         title="Phenotypes per Group with Scatter and FRET Trajectories"
     )
 
-    fig.show()
+    # fig.show()
+    plotly.offline.plot(fig, filename= pkl_filename.replace('.pkl','.html'))
 
 
 if __name__ == "__main__":
@@ -162,10 +164,10 @@ if __name__ == "__main__":
     df_test = pd.read_pickle(args.filename)
 
     parameters = [
-        ('Label_NN', 'NN_confidence'),
+        ('Label_NN_confidence', 'NN_confidence'),
         ('Label_slope_max', 'slope_max'),
-        ('Label_slope_last', 'slope_mean_four_last_frames'),
+        ('Label_slope_mean_four_last_frames', 'slope_mean_four_last_frames'),
         ('Label_k', 'k')
     ]
 
-    show_plots(df_test, parameters)
+    show_plots(df_test, parameters,args.filename)

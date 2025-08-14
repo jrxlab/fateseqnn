@@ -2769,7 +2769,7 @@ def generate_pdf_from_microdissection_plot(
         "Treat lost as sensitive": print_track_lost,
         "Feature for trajectories": feature,
         "Phenotyping time": phenotyping_time,
-        "Phenotrack version": "2024.6",
+        "Cell-events-pipeline version": "2024.6",
         "Trajectory analysis version": analyze_trajectories.__version__,
         "PDF plot version": __version__}
     #Counts cells
@@ -2805,7 +2805,10 @@ def generate_pdf_from_microdissection_plot(
     day = current_date_time.strftime("%d")
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
-    c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
+    
+    signature_dict = get_report_signature()
+    
+    c.drawString(10, A4[1] - A4[1]*0.99, f"{signature_dict['report_signature_first_line']}, {signature_dict['report_signature_second_line']}, report generated the {day} {month} {year}")
    
     
     # Add an empty page before adding the text
@@ -2868,7 +2871,11 @@ def generate_pdf_from_microdissection_plot(
                     c.drawString(table_padding + col * col_width+col_width/2, A4[1]-90 - table_padding - ((row + 1) * row_height) - row_height, str(df_extract.iloc[row+i*30, col]))
                 
         c.setFont("Helvetica", 8)
-        c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
+        signature_dict = get_report_signature()
+        
+        c.drawString(10, A4[1] - A4[1]*0.99, f"{signature_dict['report_signature_first_line']}, {signature_dict['report_signature_second_line']}, report generated the {day} {month} {year}")
+       
+        # c.drawString(10, A4[1] - A4[1]*0.99, f'Jérémie Roux team, équipe Génome non-codant & Pathologies pulmonaires, IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}')
         c.showPage()  # Finalize the second page
     
 
@@ -3055,7 +3062,7 @@ def generate_html_from_microdissection_plot(fig_dict,
         "Phenotyping time": phenotyping_time,
         "Treat lost as sensitive": print_track_lost,
         "Feature for trajectories": feature,
-        "Phenotrack version": "2024.6",
+        "Cell-events-pipeline version": "2024.6",
         "Trajectory analysis version": analyze_trajectories.__version__}
 
     dataframe_html = f"""
@@ -3119,8 +3126,13 @@ def generate_html_from_microdissection_plot(fig_dict,
     day = current_date_time.strftime("%d")
     month = current_date_time.strftime("%B")
     year = current_date_time.strftime("%Y")
-    dataframe_html += f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
-    dataframe_html += f""" IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
+    
+    signature_dict = get_report_signature()
+    dataframe_html +=  signature_dict['report_signature_first_line']
+    dataframe_html += signature_dict['report_signature_second_line']
+    dataframe_html += f""", report generated the {day} {month} {year}"""
+    # dataframe_html += f"""</table><br>J&eacute;r&eacute;mie Roux team, &eacute;quipe G&eacute;nome non-codant & Pathologies pulmonaires,"""
+    # dataframe_html += f""" IPMC (CNRS), Sophia-Antipolis, report generated the {day} {month} {year}"""
     
     # Generate HTML for tabs and tab contents
     tabs_html = '<button class="tablinks" onclick="openTab(event, \'tabInfo\')" id="defaultOpen"><b>Experiment Info</b></button>\n'

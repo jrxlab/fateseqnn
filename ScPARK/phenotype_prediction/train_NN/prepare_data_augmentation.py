@@ -356,7 +356,7 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         description='Create data augmnetation folder')
     parser.add_argument('--path_to_excel', help='Path to xlsx file containing all dates to use for NN training',
-                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF_relaunch_20250807.xlsx')
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF_relaunch_20250807.xlsx')
     parser.add_argument('--cell_lines', help='List of cell lines to keep',
                         default = ['PANC','HeLa','SW837','DLD','HPAFII'])
 

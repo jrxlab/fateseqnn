@@ -246,7 +246,7 @@ def str_to_bool(value):
         raise argparse.ArgumentTypeError(f"Boolean value expected, got {value}")
         
         
-def get_final_time_frame_for_phenotype_prediction():
+def get_final_time_frame_and_training_dataset_path_for_PP():
     home_dir = os.environ.get('HOME', "~")
     # Get config gui file
     config_glow_file = "config_glow.ini"
@@ -259,8 +259,9 @@ def get_final_time_frame_for_phenotype_prediction():
     config_glow.read(os.path.join(current_folder, config_glow_file))
     config_glow.read(config_glow_file)
     final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
+    training_dataset_path = config_glow.get('Paths','path_to_training_PP_folder')
   
-    return final_time_frame
+    return final_time_frame, training_dataset_path
 
 if __name__ == "__main__":
    
@@ -283,14 +284,15 @@ if __name__ == "__main__":
     predicted_tolerant = config_features.get('SelectionParameters', 'predicted_tolerant_cells_to_select')
 
     # root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', 'datasets')
-    root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Training_NN', 'easidrug_nn_model_datasets')
+ 
+    
+    
+    final_time_frame, training_dataset_path = get_final_time_frame_and_training_dataset_path_for_PP()
+    root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
     train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
     model_path = os.path.join(root_directory, f'model_{model_name}.pth')
     
-    
-    final_time_frame = get_final_time_frame_for_phenotype_prediction()
-    
-    print()
+ 
 
     test_data = os.path.join(test_data_path, f"dataset_{final_time_frame}.npz")
     test_pkl = os.path.join(test_data_path, f"dataset_fret_{final_time_frame}.pkl")

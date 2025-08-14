@@ -1190,7 +1190,7 @@ def create_first_page(df, time_step, time_limit_minutes_phenotyping,
         'Assay': df['Assay'].drop_duplicates()[0],
         "Time step": str(time_step)+"m",
         "Phenotyping time": phenotyping_time,
-        "Phenotrack version": "2023.4",
+        "Cell-events-pipeline version": "2023.4",
         "Trajectory analysis version": analyzeTrajectories.__version__,
         "PDF plot version": __version__}
     #Counts cells

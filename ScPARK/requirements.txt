@@ -21,3 +21,5 @@ tqdm
 torch
 PyPDF2
 aicspylibczi>=3.1.1
+kaleido
+nbformat>=4.2.0

@@ -79,7 +79,7 @@ def write_cutoff_to_config_plot(config_path, last_frame):
     # report_generation_dir = fateseqnn_dir/'ScPARK'/'post_raw_data_processing' / 'report_generation'/'LCMM_reports'/'config_files_template'
     # config_plot_path = report_generation_dir / 'config_uDIS_plot.ini'
     
-    config_plot_path = os.path.join('ScPARK','post_raw_data_processing','report_generation','LCMM_reports','config_files_template','config_uDIS_plot.ini')
+    config_plot_path = os.path.join('ScPARK','post_raw_data_processing','report_generation','LCMM_reports','config_files_template','config_LCM_plot.ini')
 
     print('config_plot_path',config_plot_path)
     config = configparser.ConfigParser()
@@ -221,10 +221,10 @@ def _filter_by_criteria(metadata_df, features_matrix, labels_matrix, uids_matrix
     filtered_features = features_matrix[filtered_indices, :]
     
         
-    print('filtered_features',filtered_features)
-    print('filtered_labels',filtered_labels)
-    print('filtered_uids',filtered_uids)
-    print('filtered_metadata',filtered_metadata)
+    # print('filtered_features',filtered_features)
+    # print('filtered_labels',filtered_labels)
+    # print('filtered_uids',filtered_uids)
+    # print('filtered_metadata',filtered_metadata)
     
 
     # Check if all criteria are matched
@@ -448,7 +448,7 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
         updated_metadata = pd.concat([existing_metadata, updated_metadata], ignore_index=True)
         name += "_updated"
 
-
+    os.makedirs(os.path.join(root_directory, 'PP_NN_original_dataset'), exist_ok=True)
     # Save all the training data
     np.savez_compressed(
         os.path.join(root_directory, 'PP_NN_original_dataset', 'dataset_train_' + name + f'_{last_frame}.npz'),
@@ -481,7 +481,7 @@ def get_paths_and_last_phenotyping_frame():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Filter dataset based on criteria and split into training and test.')
     parser.add_argument('--filter_criteria_xlsx_file', type=str, help='Path to the Excel file containing filter criteria',
-                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_MP_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
+                        default = '/mnt/nas/02_Analyzed_data/Training_NN/Training_NN_082025/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx')
     parser.add_argument('--name', type=str, help='Name suffix for the output files. This function saves the processed datasets '
                                                'and metadata to disk under dataset_train_{name}.npz and dataset_train_{name}.pkl',
                                                default = '20250807_test_MP')
@@ -493,8 +493,7 @@ if __name__ == "__main__":
                                                                     'augmented time samplings',
                                                                     default = False)
     
-    parser.add_argument('--C8_activity_phenotyping_features',  help='List of C8 activity features to run old phenotyping method with',
-                                                                    default = ['slope_mean_four_last_frames','slope_max'])
+
 
     args = parser.parse_args()
     path_to_analyzed_LCM_folder,path_to_training_PP_folder, last_frame_dataset  = get_paths_and_last_phenotyping_frame()
@@ -503,5 +502,5 @@ if __name__ == "__main__":
     filter_criteria = read_filter_criteria(args.filter_criteria_xlsx_file)
     load_and_preprocess_data(path_to_analyzed_LCM_folder,root_directory, filter_criteria, args.name, last_frame=args.last_frame,
                              augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset,
-                             C8_activity_phenotyping_features = args.C8_activity_phenotyping_features)
+                             C8_activity_phenotyping_features = ['slope_max'])
 

@@ -5,13 +5,13 @@ from sklearn.preprocessing import StandardScaler
 from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import BinaryClassificationNN
 from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import compute_metrics
 from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
-from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import write_cutoff_to_config_plot
+from ScPARK.phenotype_prediction.train_NN.filter_remove_duplicates import write_cutoff_to_config_plot
 import os
 import argparse
 import configparser
 
 def model_test(test_data_path, df_fret_path, train_data_path, model_path, 
-               predicted_sensitive, predicted_tolerant):
+               predicted_sensitive, predicted_tolerant, config_path):
     test_data = np.load(test_data_path)
     df_fret = pd.read_pickle(df_fret_path)
 
@@ -24,14 +24,17 @@ def model_test(test_data_path, df_fret_path, train_data_path, model_path,
     X_test = X_test[:, :last_frame * 23]
 
     # this config_plot.ini must have the cutoff set properly to last_frame.
-    config_path = os.path.join(os.path.dirname(test_data_path), 'config_plot_test.ini')
+    # config_path = os.path.join(os.path.dirname(test_data_path), 'config_plot_test.ini')
     # Write a config_plot.ini for finding k, slope_max, slope_last_four_frames for this dataset
-    write_cutoff_to_config_plot(config_path, last_frame)
+    # write_cutoff_to_config_plot(config_path, last_frame)
+    
+    
     configuration = configparser.ConfigParser()
     configuration.read(config_path)
     # time depends on time step in configuration file
     time_limit_cutoff = int(configuration.get('TimeInMinutes', 'time_limit_cutoff'))
-    print(time_limit_cutoff)
+    print('Cutoff time = ',time_limit_cutoff)
+    # print(time_limit_cutoff)
     print(X_test.shape)
     # Remove cells that died before the time limit cutoff
     alive_mask = df_fret['Death Time'] > time_limit_cutoff
@@ -46,18 +49,20 @@ def model_test(test_data_path, df_fret_path, train_data_path, model_path,
     y_test = y_test[~nan_mask]
     df_fret = df_fret[~nan_mask].reset_index(drop=True)  # Keep df_fret consistent with features
     print(X_test.shape)
-    print("Processing test trajectories up to ", last_frame, " frames")
-    # print('\n\n\n\ndf_fret_path = ',df_fret_path, df_fret)
+    print("Processing test trajectories up to ", last_frame, " frames using ", config_path)
+    # print(df_fret.head())
+    # print(list(df_fret.index))
+    list_columns_bef = list(df_fret.columns)
     df, _ = process_traj_all_wells(df_fret, config_path)
     # print('\n\n\n\ndf = ',config_path, df)
-    pd.set_option('display.max_columns', None)
+    # pd.set_option('display.max_columns', None)
     # print(df[['slope_max', 'slope_mean_four_last_frames']])
     # print('df_fret1 = ',df_fret)
     # print(df[['slope_max', 'slope_mean_four_last_frames']])
 
    
 
-    columns_to_extract = ['slope_max']
+    columns_to_extract = ['slope_max']#"slope_mean_four_last_frames",
     columns_train = df[columns_to_extract].values
     # Add extracted columns to the features matrix
     X_test = np.hstack((X_test, columns_train))
@@ -103,9 +108,15 @@ def model_test(test_data_path, df_fret_path, train_data_path, model_path,
     # Add to the original pkl
     # Here use time of phenotyping as the last frame, so we can visualize the results
     # config_path_tmp = config_path
-    config_path = os.path.join(os.path.dirname(test_data_path), 'config_plot_all.ini')
+    config_path = os.path.join(os.path.dirname(test_data_path), 'config_plot_all.ini') #'config_plot_all.ini'
+    
+    # print(config_path)
     write_cutoff_to_config_plot(config_path, 120)
-
+    print("Processing test trajectories up to ", last_frame, " frames using ", config_path)
+    # print(df_fret.head(), config_path)
+    # print(list(df_fret.index))
+    list_columns_aft = list(df_fret.columns)
+    # print(list_columns_bef,list_columns_aft)
     df_result, _ = process_traj_all_wells(df_fret, config_path = config_path)
     # print(df_result[['slope_max', 'slope_mean_four_last_frames']])
     # print(list(df_result.columns))
@@ -174,30 +185,43 @@ if __name__ == "__main__":
     
     
     args = parser.parse_args()
-
-    test_data_path = args.path
     config_features = configparser.ConfigParser()
     config_features.read(args.config_path)
     model_name = config_features.get('RankingParameters', 'model_name')
 
+    
+    final_time_frame, training_dataset_path = get_final_time_frame_and_training_dataset_path_for_PP()
+    root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
+   
+    if args.saving_model_directory:
+        model_path = os.path.join(root_directory,args.saving_model_directory, f'model_{model_name}.pth')
+        # train_data_path = os.path.join(root_directory,args.saving_model_directory, f'dataset_train_{model_name}.npz')
+    else:
+        model_path = os.path.join(root_directory, f'model_{model_name}.pth')
+    train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
+
+    test_data_path = args.path
+
     predicted_sensitive = config_features.get('SelectionParameters', 'predicted_sensitive_cells_to_select')
     predicted_tolerant = config_features.get('SelectionParameters', 'predicted_tolerant_cells_to_select')
 
-    final_time_frame, training_dataset_path = get_final_time_frame_and_training_dataset_path_for_PP()
-    root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
-    train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
-    if args.saving_model_directory:
-        model_path = os.path.join(root_directory,args.saving_model_directory, f'model_{model_name}.pth')
-    else:
-        model_path = os.path.join(root_directory, f'model_{model_name}.pth')
+  
  
     test_data = os.path.join(test_data_path, f"dataset_{final_time_frame}.npz")
     test_pkl = os.path.join(test_data_path, f"dataset_fret_{final_time_frame}.pkl")
+    # test_data = train_data_path
+    # test_pkl =  os.path.join(root_directory, f'dataset_train_{model_name}.pkl')
+   
+    
+    print('Testing with model: ',model_path)
     df_result = model_test(test_data_path=test_data,
                            df_fret_path=test_pkl,
                            train_data_path = train_data_path,
                            model_path = model_path,
                            predicted_sensitive=int(predicted_sensitive),
-                           predicted_tolerant=int(predicted_tolerant))
-    df_result.to_pickle(os.path.join(test_data_path, f"predictions_{model_name}.pkl"))
+                           predicted_tolerant=int(predicted_tolerant), config_path = args.config_path)
+    if args.saving_model_directory:
+        df_result.to_pickle(os.path.join(root_directory,args.saving_model_directory, f"predictions_{model_name}.pkl"))
+    else:
+        df_result.to_pickle(os.path.join(root_directory, f"predictions_{model_name}.pkl"))
     print(f"Finished testing. Results saved to {test_data_path}/predictions_{model_name}.pkl")

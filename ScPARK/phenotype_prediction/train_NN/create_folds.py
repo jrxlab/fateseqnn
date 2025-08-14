@@ -76,8 +76,6 @@ def create_folds(metadata, features, labels, uids, root_dir, name, last_frame,fo
         save_dataset(train_features, train_labels, train_uids, train_metadata, train_npz_filename, train_pkl_filename)
 
 if __name__ == "__main__":
-    root_dir = '/mnt/nas/02_Analyzed_data/Image_analysis/datasets'
-    root_dir = '/mnt/nas/02_Analyzed_data/Training_NN/easidrug_nn_model_datasets'
     final_time_frame, training_dataset_path, folds_list = get_final_time_frame_folds_and_training_dataset_path_for_PP()
     
     root_dir  = os.path.join(training_dataset_path,'PP_NN_original_dataset'

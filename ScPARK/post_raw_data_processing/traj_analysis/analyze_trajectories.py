@@ -85,8 +85,8 @@ def _process_single_row(ind_row, df, name_frames_col_C8_model, name_frames_col_s
     if df['fate'].iloc[ind_row] != 'Discarded':
 
         tt = df[name_frames_col_C8_model].iloc[ind_row].to_numpy()
-
-        # print(ind_row)
+        # print('_process_single_row',ind_row, len(name_frames_col_C8_model),len(time_vector_phenotype), len(tt))
+        # print(df.loc[ind_row,:])
         k, t0, successfully_optimized, goodness_of_fit_aic, goodness_of_fit_bic, goodness_of_fit_r2 = _fit_C8_phenomenological_model_one_cell(
             tt, time_vector_phenotype, dict_initial_guess_jr_mod, dict_param_jr_mod_calibration)
 
@@ -118,6 +118,7 @@ def _extract_mechanistic_features_chunk(df_chunk, name_frames_col_C8_model, name
     Process a chunk of the DataFrame.
     """
     # print(name_frames_col_C8_model,'_extract_mechanistic_features_chunk')
+    # print(df_chunk[name_frames_col_C8_model])
     n_deriv_cols = len(name_frames_col_slope)
     df_mechanistic_features = pd.DataFrame(
         np.nan * np.ones((df_chunk.shape[0], 9 + n_deriv_cols)),
@@ -130,6 +131,7 @@ def _extract_mechanistic_features_chunk(df_chunk, name_frames_col_C8_model, name
     # for i in range(len(df_chunk)):
     #     _process_single_row( i, df_chunk, name_frames_col_C8_model, name_frames_col_slope,
     #                                time_vector_phenotype, dict_initial_guess_jr_mod, dict_param_jr_mod_calibration)
+    # print(df_chunk.index.duplicated().any())
     with ProcessPoolExecutor() as executor:
         futures = {executor.submit(_process_single_row, i, df_chunk, name_frames_col_C8_model, name_frames_col_slope,
                                    time_vector_phenotype, dict_initial_guess_jr_mod, dict_param_jr_mod_calibration): i
@@ -480,6 +482,8 @@ def _fit_C8_phenomenological_model_one_cell(tt, time_vector_phenotype,
 
 
     # Fit the model to the data
+    # print(tt.shape,dict_param_jr_mod_calibration, params,time_vector_phenotype)
+    # print(len(tt), len(time_vector_phenotype))
     result = model_func.fit(data=tt, params=params, time=time_vector_phenotype,
                             **dict_param_jr_mod_calibration)
 

@@ -233,7 +233,7 @@ def generate_html_report(html_strings, wells_df, time_phenotyping_in_min,
         "Cutoff time": str(cutoff_time) + "m",
         "Treat lost as sensitive": print_track_lost,
         "Feature for trajectories": feature,
-        "Phenotrack version": "2024.6",
+        "Cell-events-pipeline version": "2024.6",
         "Trajectory analysis version": analyze_trajectories.__version__,
         "Interactive plot version": version}
 

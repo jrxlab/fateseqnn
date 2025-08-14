@@ -284,7 +284,7 @@ def get_final_time_frame_for_phenotype_prediction():
 if __name__ == "__main__":
     folder_path = sys.argv[1]
     print(folder_path)
-    # gets folder from first argument, looks for specific xlsx file (soft link as necessary)
+    # gets folder from first argument, looks for 23*30specific xlsx file (soft link as necessary)
     # loads the json, extracts relevant features, flattens, assigns labels,
     # and saves it in a smaller format
     try:

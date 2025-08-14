@@ -73,7 +73,7 @@ def extract_base_uid(uid):
 
 
 def train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, X_test_tensor, y_test_tensor,
-                             input_size, layers, class_weights, fold, patience=50, min_delta=0.001):
+                             input_size, layers, class_weights, fold, log_dir, patience=50, min_delta=0.001):
     model = BinaryClassificationNN(input_size, list(layers))
     model.apply(weights_init)
 
@@ -83,7 +83,7 @@ def train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val
 
     best_val_loss = float('inf')
     epochs_no_improve = 0
-    writer = SummaryWriter(comment=f'{fold}_Layers_{"_".join(map(str, layers))}')
+    writer = SummaryWriter(comment=f'{fold}_Layers_{"_".join(map(str, layers))}', log_dir=log_dir)
 
     for epoch in range(10000):
         model.train()
@@ -182,7 +182,7 @@ def main():
                                                      'and the features used will be up to 23*{last_frame}',
                                                      default = 17)
     parser.add_argument('--layers', type=str, help='Layer configuration, e.g., "4096,2048"')
-    parser.add_argument('--saving_directory', type=str, help='to save the model if it is not root directory',
+    parser.add_argument('--saving_model_directory', type=str, help='to save the model if it is not root directory',
                         default = None)
     
     args = parser.parse_args()
@@ -196,6 +196,9 @@ def main():
  
     
     data = np.load(os.path.join(root_directory, f'dataset_train_{name}_{args.last_frame}.npz'))
+    
+    log_dir = os.path.join(root_directory,'runs')
+    os.makedirs(log_dir,exist_ok=True)
 
     # if layers sent in, this is the final layer configuration and we train the model and store it
     if layers:
@@ -227,7 +230,7 @@ def main():
         criterion = nn.BCEWithLogitsLoss(pos_weight=class_weights[1])
         optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
-        writer = SummaryWriter(comment=f'Layers_{"_".join(map(str, layers))}')
+        writer = SummaryWriter(comment=f'Layers_{"_".join(map(str, layers))}', log_dir=log_dir)
 
         patience = 50
         min_delta = 0.001
@@ -274,8 +277,8 @@ def main():
             'state_dict': model.state_dict()
         }
         # Save the final model
-        if args.saving_directory:
-            model_path =  os.path.join(root_directory,args.saving_directory, f'model_{name}_{args.last_frame}.pth')
+        if args.saving_model_directory:
+            model_path =  os.path.join(root_directory,args.saving_model_directory, f'model_{name}_{args.last_frame}.pth')
         else:
             model_path =  os.path.join(root_directory, f'model_{name}_{args.last_frame}.pth')
         torch.save(model_state,model_path)
@@ -394,7 +397,7 @@ def main():
 
             for layers in layer_configurations:
                 accuracy, precision, recall, f1, npv = train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, X_test_tensor, y_test_tensor,
-                                    input_size, layers, class_weights, "fold"+str(fold_idx), patience, min_delta)
+                                    input_size, layers, class_weights, "fold"+str(fold_idx), patience, min_delta, log_dir=log_dir)
                 df_result.loc[str(layers),f'accuracy_fold_{fold_idx}'] = accuracy
                 df_result.loc[str(layers),f'precision_fold_{fold_idx}'] = precision
                 df_result.loc[str(layers),f'recall_fold_{fold_idx}'] = recall
