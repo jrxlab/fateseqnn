@@ -58,7 +58,7 @@ To train a new model, first be sure that cell-events pipeline has been run on al
  2. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini) and path_to_training_PP_folder in **Paths** with the path of the folder you just have created. final_time_frame is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them but your phenotype ground truth will be computed at 6 hours (120 frames), we recommend using 120.
- 3. Create filter_criteria_training_set.xlsx, an excel file with all LCM dates you want to include in your training set and save it in path_to_training_PP_folder.
+ 3. Create filter_criteria_training_set.xlsx, an excel file with all LCM dates you want to include in your training set and save it in path_to_training_PP_folder. It contains four columns: 'Date' (format: YYYY-MM-D), 'Wells' (separated with coma, without space), 'Control Wells' and 'Cell Line'.
  4. Use [create_npz_training_inputs.py](train_NN/create_npz_training_inputs.py) to 
 generate dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl in each LCM folder you wish to include in your training set.
 ```
