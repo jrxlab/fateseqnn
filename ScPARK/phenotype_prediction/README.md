@@ -87,6 +87,8 @@ and this can also be tested.
 The hyperparameter testing is written out as text and via [Tensorboard](https://pytorch.org/tutorials/recipes/recipes/tensorboard_with_pytorch.html). You can display the different runs via `tensorboard --logdir=runs` and 
 you can click the hparams tab to see different graphs. You can export to a csv (and then load into Excel or
 Google sheets) by first clicking the hparams tab then scrolling down and clicking the Download button on the bottom left of the screen. 
+
+
  8. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
  9. After training each fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
  Be sure you have specified the model you want to use in the input `.ini` file.
