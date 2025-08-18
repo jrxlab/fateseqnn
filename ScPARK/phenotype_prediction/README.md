@@ -65,7 +65,7 @@ generate dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl 
 python ScPARK/phenotype_prediction/train_NN/create_npz_training_inputs.py --path_to_excel path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx
 
 ```
- 5. Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
+ 5. (Optionnal) Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
  6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time. I fyou want to augment your dataset by usiing shifting trajectories and control trajectories, run
 ```
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number --augment_data 
