@@ -77,6 +77,10 @@ else:
 ```
 
  7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. Choose one architecture.
+```
+ python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17
+```
+
  There are two modes to training: hyperparameter testing and final model train.
 Currently, hyperparameter testing only tests different layer configurations.
 Learning rate and dropout rate are set to specific values, which were found to outperform
