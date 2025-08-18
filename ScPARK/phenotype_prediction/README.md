@@ -76,9 +76,19 @@ else:
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number
 ```
 
- 7. First train your model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) testing sevral architectures during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. Choose one architecture.
+ 7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. Choose one architecture.
+ There are two modes to training: hyperparameter testing and final model train.
+Currently, hyperparameter testing only tests different layer configurations.
+Learning rate and dropout rate are set to specific values, which were found to outperform
+other possibilities. However, in the future, one could test more hyperparameters; there is software,
+such as Optuna, that automates this process. We also have not added Gaussian data augmentation back in,
+and this can also be tested.
+
+The hyperparameter testing is written out as text and via [Tensorboard](https://pytorch.org/tutorials/recipes/recipes/tensorboard_with_pytorch.html). You can display the different runs via `tensorboard --logdir=runs` and 
+you can click the hparams tab to see different graphs. You can export to a csv (and then load into Excel or
+Google sheets) by first clicking the hparams tab then scrolling down and clicking the Download button on the bottom left of the screen. 
  8. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
- 9. After training each  fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
+ 9. After training each fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
  Be sure you have specified the model you want to use in the input `.ini` file.
  This will write out pkl files saved with the model name. To visualize the results, run
  [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py). You can also get a text display
