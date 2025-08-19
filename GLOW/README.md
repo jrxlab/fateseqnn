@@ -20,9 +20,11 @@ In the following document, you will find how to configurate all these GUI, how t
 
 
 ## Database organisation
+
+
 ## Configuration
 ### Global configuration
-To  adapte FateSeqNN to your storage oragnisation and define default parameters, you must fill [config_glow.ini](config_glow.ini)
+To  adapt FateSeqNN to your storage oragnisation and define default parameters, you must fill [config_glow.ini](config_glow.ini)
 * Open [config_glow.ini](config_glow.ini).
 * Fill all the sections to match your computational but also lab set-up.
  
@@ -49,22 +51,24 @@ saved; this should be saved in the same folder where the "czi" files will be wri
 The script "edit_metadata_per_well" should be run on the cluster. The output path structure is assumed to be /Database/02-Analyzed_data/Image_analysis/2024.
 
 After launching "edit_metadata_per_well", click "Open Folder" and choose a folder containing the ".czi" files (Probably in Database/01_Raw_data if you follow our database organization). Unix will not normally show the files when you're trying
-to open a folder, so be sure to click far enough down so that you're within the folder. ![Opening folder on Unix](./doc/images/open_folder_unix.png)
+to open a folder, so be sure to click far enough down so that you're within the folder. ![Opening folder on Unix](doc/images/open_folder_unix.png)
 
 After selecting the folder, it might take a few seconds for the interface to load. This is because it's reading the .czi
-files to obtain the metadata. The text entry fields are then enabled. ![Edit metadata without metadata.txt](./doc/images/edit_metadata_per_well1.png)
+files to obtain the metadata. The text entry fields are then enabled. ![Edit metadata without metadata.txt](doc/images/edit_metadata_per_well1.png)
 
 If the metadata.txt file exists in that folder
 (created by the above global metadata script, or manually) the upper fields will be automatically filled with that
-information.  ![Edit metadata with metadata.txt](./doc/images/edit_metadata_per_well2.png) In either case, these can be edited and there's no
+information.  ![Edit metadata with metadata.txt](doc/images/edit_metadata_per_well2.png) In either case, these can be edited and there's no
 restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
 
 The user must then fill out all the information per well by double clicking on the row in the table. This will bring up
-a new window. ![Edit well metadata window](./doc/images/edit_metadata_per_well_well.png)
+a new window. ![Edit well metadata window](doc/images/edit_metadata_per_well_well.png)
+
 
 The "Control Well" should be the well containing the sample you wish to use for normalizing the treatment signal. If there are additional treatments or doses to add, you can do so via the "Add additional treatment..." button.
 For now this will only be stored as metadata in the metadata.xlsx file and not used for plot generation.
-![Edit metadata filled out](./doc/images/edit_metadata_per_well3.png)
+![Edit metadata filled out](doc/images/edit_metadata_per_well3.png)
+
 
 After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically
 create a new folder under the directory $Database/02_Analysed_data/Image_analysis/ with the same name as the CZI folder name. Beneath that directory, the file
