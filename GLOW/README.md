@@ -20,11 +20,25 @@ In the following document, you will find how to configurate all these GUI, how t
 
 
 ## Database organisation
-
-
 ## Configuration
+### Global configuration
+To  adapte FateSeqNN to your storage oragnisation and define default parameters, you must fill [config_glow.ini](config_glow.ini)
+* Open [config_glow.ini](config_glow.ini).
+* Fill all the sections to match your computational but also lab set-up.
+ 
+ ![config_glow_annotated](doc/annotated_config_files/config_glow_annotated.png){width=600px}
+
+### Configuration of cell-events-pipeline
+
+### Configuration of signal processing during report generation
+
 
 ## LCM and LCMM Modes
+We describe here all the steps to carry out a long-term live-cell microscopy experiment, when to use GLOW and the input and output you will generate.
+### LCM
+![glowforlcm](doc/images/GLOWforLCM.png)
+
+### LCMM
 
 ## Usage of GUI
 ### Usage - edit metadata
