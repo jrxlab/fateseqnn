@@ -96,8 +96,7 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    pytest ScPARK/tests -v --gpu
    # Uncomment the below to test cell-events-pipeline
    # You will need to specify the model file in tests/input_files/config.ini
-   #pytest tests --gpu
-   python GLOW/launch_cell_events_pipeline.py
+   # pytest tests --gpu
    ```
    
    The tests evaluate our image analysis pipeline (please see the [README](ScPARK/cell-events-pipeline/README.md) for cell-events-pipeline 
