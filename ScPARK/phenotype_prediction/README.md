@@ -103,24 +103,26 @@ you can click the hparams tab to see different graphs. You can export to a csv (
 Google sheets) by first clicking the hparams tab then scrolling down and clicking the Download button on the bottom left of the screen. 
 
 
- 8. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
+ 8. Create fold sets to carry x_fold cross validation [create_folds.py](train_NN/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
 ```
  python ScPARK/phenotype_prediction/train_NN/create_folds.py Training_PP_NN_folder --last_frame 17
 ```
 
 This will generate a new npz and .pkl for each fold for the cross validation by removing all cells from each corresponding LCM in **TrainingNNFolds** section in config_glow.ini.
 
- 9. Use [train_fold.py] to train the NN model with the chosen architecture for all the folds, then test each model on the LCM date that waas left out during fold creation and plot the result in an .html for each fold.
+ 9. Use [train_fold.py](train_NN/train_folds.py)  to train the NN model with the chosen layers (define the architecture of the NN model) for all the folds, then test each model on the LCM date that was left out during fold creation and plot the result in an .html for each fold.
  ```
  python ScPARK/phenotype_prediction/train_NN/train_folds.py Training_PP_NN_folder --last_frame 17 --layers 512,256
 ```
+ In short, this script will create a folder *cross_validation_model_{Training_PP_NN_folder}_{last_frame}_{layers}*. Then for each fold, it will use [train_and_evaluate_model.py](train/train_and_evaluate_model.py) to train the NN model with the layers you want using the corresponding training set and save it into a model_{Training_PP_NN_folder}_fold_{fold_number}_{last_frame}.pth in the new folder, create also a corresponding config_UDIS_plot_fold_{fold_number}.ini containing the name of your trained model and test this model of the left-out LCM experiment by using [test_model.py](test_and_predict/model_test.py). It will also evaluate the accuracy of the prediction using our method from [Cell Systems, 2020](#cell-systems-2020-method). All these predictions will be save in predictions_{Training_PP_NN_folder}_fold_{fold_number}_{last_frame}.pkl. Finally, for each fold, it will call [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py) to generate predictions_{Training_PP_NN_folder}_fold_{fold_number}_{last_frame}.html, an html report to compare the methods for each fold.
+
+
+ If you wish to train and test a specific model outside the cross-validation: 
  
- 
- After training each fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
+ After training each fold model with [train_and_evaluate_model.py](train_NN/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
  Be sure you have specified the model you want to use in the input `.ini` file.
  This will write out pkl files saved with the model name. To visualize the results, run
- [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py). You can also get a text display
- of average accuracy and precision using [calc_score.py](../utilities/calc_score.py).
+ [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py).
 
 If you wish to add controls augmented at 1h, 2h, etc, run the pipeline that way as well. First copy over the `metadata.xlsx` 
 to an appropriately named folder in `/mnt/nas/02_Analyzed_data/Image_analysis/augmented`, e.g. `20240719_1h`.
