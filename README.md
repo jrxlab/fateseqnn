@@ -4,6 +4,8 @@ FateSeqNN is an advanced suite of software tools designed to automate cell fate 
 
 
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)
+![fateseq_pipeline_PROTOCOL](doc/images/Fate-seq_PIPELINE.png)
+
 
 FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
