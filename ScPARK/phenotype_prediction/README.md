@@ -55,7 +55,7 @@ See the README in that folder for details.
 ### Training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
  1. Create your training folder, where you want your training datasets to be saved. In the following, we will call it Training_PP_NN_folder but you can name it as you wish.
- 2. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini) and path_to_training_PP_folder in **Paths** with the path of the folder you just have created. final_time_frame is the biggest
+ 2. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), path_to_training_PP_folder in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. final_time_frame is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them but your phenotype ground truth will be computed at 6 hours (120 frames), we recommend using 120.
  3. Create filter_criteria_training_set.xlsx, an excel file with all LCM dates you want to include in your training set and save it in Training_PP_NN_folder. It contains four columns: 'Date' (format: YYYY-MM-D), 'Wells' (separated with coma, without space), 'Control Wells' and 'Cell Line'.
@@ -66,7 +66,7 @@ python ScPARK/phenotype_prediction/train_NN/create_npz_training_inputs.py --path
 
 ```
  5. (Optionnal) Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
- 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time. I fyou want to augment your dataset by usiing shifting trajectories and control trajectories, run
+ 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time. If you want to augment your dataset by using shifting trajectories and control trajectories, run
 ```
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number --augment_data 
 ```
@@ -76,13 +76,23 @@ else:
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number
 ```
 
- 7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. Choose one architecture.
+ 7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. This script will generate stratified_5_fold_train_{Training_PP_NN_folder}_{last_frame}.xlsx in your training folder. This .xlsx contains different metrics obtained for each fold, their mean and standard deviation. Choose one architecture.
 ```
  python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17
 ```
 
  There are two modes to training: hyperparameter testing and final model train.
-Currently, hyperparameter testing only tests different layer configurations.
+Currently, hyperparameter testing only tests different layer configurations ((256,256),
+            (512,256),
+            (512, 512, 512, 512),
+            (1024, 512, 256),
+            (1024, 512, 256, 128, 64),
+            (1024, 1024),
+            (2048, 1024),
+            (512, 1024, 512),
+            (256, 512, 256, 128),
+            (1024, 256, 128),
+            (512, 256, 128, 64, 32, 16, 8)).
 Learning rate and dropout rate are set to specific values, which were found to outperform
 other possibilities. However, in the future, one could test more hyperparameters; there is software,
 such as Optuna, that automates this process. We also have not added Gaussian data augmentation back in,
@@ -94,7 +104,19 @@ Google sheets) by first clicking the hparams tab then scrolling down and clickin
 
 
  8. Create fold sets to carry x_fold cross validation [create_folds.py](train/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
- 9. After training each fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
+```
+ python ScPARK/phenotype_prediction/train_NN/create_folds.py Training_PP_NN_folder --last_frame 17
+```
+
+This will generate a new npz and .pkl for each fold for the cross validation by removing all cells from each corresponding LCM in **TrainingNNFolds** section in config_glow.ini.
+
+ 9. Use [train_fold.py] to train the NN model with the chosen architecture for all the folds, then test each model on the LCM date that waas left out during fold creation and plot the result in an .html for each fold.
+ ```
+ python ScPARK/phenotype_prediction/train_NN/train_folds.py Training_PP_NN_folder --last_frame 17 --layers 512,256
+```
+ 
+ 
+ After training each fold model with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
  Be sure you have specified the model you want to use in the input `.ini` file.
  This will write out pkl files saved with the model name. To visualize the results, run
  [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py). You can also get a text display
