@@ -189,7 +189,7 @@ and then the time step artifically advanced by +2 frames.
 ### Preparing the data
 Specify the data you want to use for training with an Excel file, listing the
 date in the first column and the wells to use in the second column (example in [doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx](doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx))
-The script [filter_remove_duplicates](ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py)
+The script [filter_remove_duplicates.py](ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py)
 takes this in as an argument, along with `name`, `last_frame`, and optionally `--augment_data`.
 
 The parameter `name` is for output, but it is also used to add data. For example, if
@@ -200,8 +200,8 @@ This function saves the processed datasets and metadata to disk under
 dataset_train_{name}_{last_frame}.npz and dataset_fret_{name}_{last_frame}.pkl.
 
 ```shell
-source ~/Workspace/01-Software/fateseq/venv/bin/activate
-python ~/Workspace/01-Software/fateseq/post_processing/data_aggregation/filter_remove_duplicates.py filter_criteria_HeLa_PANC_DLD_SW.xlsx 1h_HeLa_PANC_DLD_SW_augment 20 --augment
+source fateseq_venv/bin/activate
+python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py filter_criteria_HeLa_PANC_DLD_SW.xlsx 1h_HeLa_PANC_DLD_SW_augment 20 --augment
 ```
 
 If those files with that `name` don't already exist, all files will be read again in order to create the 
@@ -214,7 +214,7 @@ won't happen.
 
 ### Choose hyperparameters
 After creating the desired training dataset, the next step is to choose the hyperparameters
-via [train_and_evaluate_model](train/train_and_evaluate_model.py)
+via [train_and_evaluate_model.py](ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py)
 
 There are two modes to training: hyperparameter testing and final model train.
 Currently, hyperparameter testing only tests different layer configurations.
@@ -229,44 +229,43 @@ Google sheets) by first clicking the hparams tab then scrolling down and clickin
 
 ### Train and test final models
 Once the best layer configuration is selected, it's time to train the final models. In order to accurately
-test, we do leave-one-out five fold validation on the July datasets. The code [create_folds.py](train/create_folds.py) takes in the full dataset and creates the five folds, excluding the July 9, 2024 dataset from the
+test, we do leave-one-out five fold validation on the July datasets. The code [create_folds.py](ScPARK/phenotype_prediction/train_NN/create_folds.py) takes in the full dataset and creates the five folds, excluding the July 9, 2024 dataset from the
 first fold, the July 11, 2024 dataset from the second fold, the July 17, 2024 dataset from the third fold,
 the July 19, 2024 dataset from the fourth fold, and the July 24, 2024 dataset from the fifth fold. DO NOT
 TEST A DATASET WITH A MODEL TRAINED ON THAT SAME DATA. So "fold_1" always excludes July 9 and July 9 should only
 be tested on fold_1; "fold_2: always excludes July 11 and July 11 should only be tested on fold_2; etc. 
 It should be obvious if you mess this up, because you should have nearly 100% accuracy. 
 
-After training each five fold model, test using the [model_test.py](test/model_test.py) code. 
+After training each five fold model, test using the [model_test.py](ScPARK/phenotype_prediction/test_and_predict/model_test.py) code. 
 Be sure you have specified the model you want to use in the input `.ini` file.
 This will write out pkl files saved with the model name. To visualize the results, run
-[nn_results.py](../post_processing/report_generation/nn_results.py). You can also get a text display
-of average accuracy and precision using [calc_score.py](../utilities/calc_score.py). 
+[nn_results.py](ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py).
 
 ### Example
-Here is an example of all the steps. Here we're creating an augmented dataset of all the PANC experiments, at one hour:
+Here is an example of all the steps, terminal is open in fateseqNN folder. Here we're creating an augmented dataset of all the PANC experiments, at one hour:
 ```shell
-source ~/Workspace/01-Software/fateseq/venv/bin/activate
+source fateseq_venv/bin/activate
 
-python ~/Workspace/01-Software/fateseq/post_processing/data_aggregation/filter_remove_duplicates.py /mnt/nas/02_Analyzed_data/Image_analysis/datasets/filter_criteria_PANC.xlsx 1h_PANC_augment 20 --augment_data
+python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py path/to/Training_PP_NN_folder/filter_criteria_PANC.xlsx 1h_PANC_augment 20 --augment_data
 
-# Once completed, two new files have been created in /mnt/nas/02_Analyzed_data/Image_analysis/datasets: 
-# dataset_train_1h_PANC_augment.pkl and dataset_train_1h_PANC_augment.npz
+# Once completed, two new files have been created in Training_PP_NN_folder: 
+# dataset_train_1h_PANC_augment_20.pkl and dataset_train_1h_PANC_augment_20.npz
 
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment
 
 # This randomly scrambles the data to evaluate different layer configurations. It reports Fold results;
 # these are NOT the same folds as for the final testing!
 # Write down the best layer configuration and split for final testing
 
-python ~/Workspace/01-Software/fateseq/prediction/train/create_folds.py 1h_PANC_augment
+python ScPARK/phenotype_prediction/train_NN/create_folds.py 1h_PANC_augment
 
 # This creates the _fold_1, _fold_2 etc npz files in the datasets folder
 
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment_fold_1 --layers "1024,1024" 
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment_fold_2 --layers "1024,1024"
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment_fold_3 --layers "1024,1024"
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment_fold_4 --layers "1024,1024"
-python ~/Workspace/01-Software/fateseq/prediction/train/train_and_evaluate_model.py --name 1h_PANC_augment_fold_5 --layers "1024,1024"
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_1 --layers "1024,1024" 
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_2 --layers "1024,1024"
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_3 --layers "1024,1024"
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_4 --layers "1024,1024"
+python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_5 --layers "1024,1024"
 
 # In this case 1024,1024 was the best layer configuration. We need to train all the five folds (remember 
 # these are DIFFERENT from the other folds - these are the leave one July experiment out folds.
@@ -286,10 +285,4 @@ python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02
 python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240719_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240719_LCM_PANC_KC8_TRAIL/config_plot_train.ini
 
 python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240724_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240724_LCM_PANC_KC8_TRAIL/config_plot_train.ini 
-
-# This writes pkl files to the test directory. You can visualize these with nn_results_plot or get average
-# results with the below:
-
-python ~/Workspace/01-Software/fateseq/utilities/calc_score.py 1h_PANC_augment
-
 ```
