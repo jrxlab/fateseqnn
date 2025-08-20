@@ -105,7 +105,7 @@ you can click the hparams tab to see different graphs. You can export to a csv (
 Google sheets) by first clicking the hparams tab then scrolling down and clicking the Download button on the bottom left of the screen. 
 
 
- 8. Create fold sets to carry x_fold cross validation [create_folds.py](train_NN/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
+ 8. Create fold sets to carry x_fold cross validation with [create_folds.py](train_NN/create_folds.py) . We use 5 replicates of LCM for PANC from July 2024, 3 for SW from january 2025, 5 for HPAF from march 2025 and 5 for DLD from november 2023.
 ```
  python ScPARK/phenotype_prediction/train_NN/create_folds.py Training_PP_NN_folder --last_frame 17
 ```
