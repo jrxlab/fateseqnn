@@ -55,18 +55,18 @@ See the README in that folder for details.
 ### Training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
  1. Create your training folder, where you want your training datasets to be saved. In the following, we will call it **Training_PP_NN_folder** in the following document but you can name it as you wish.
- 2. Define *final_time_frame* in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), *path_to_training_PP_folder* in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. *final_time_frame* is the biggest
+ 2. Define `final_time_frame` in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), `path_to_training_PP_folder` in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. *final_time_frame* is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them but your phenotype ground truth will be computed at 6 hours (120 frames), we recommend using 120.
- 3. Create *filter_criteria_training_set.xlsx*, an excel file with all LCM dates you want to include in your training set and save it in Training_PP_NN_folder. It contains four columns: 'Date' (format: YYYY-MM-D), 'Wells' (separated with coma, without space), 'Control Wells' and 'Cell Line'.
+ 3. Create `filter_criteria_training_set.xlsx`, an excel file with all LCM dates you want to include in your training set and save it in Training_PP_NN_folder. It contains four columns: `'Date'` (format: YYYY-MM-D), `'Wells'` (separated with coma, without space), `'Control Wells'` and `'Cell Line'`.
  4. Use [create_npz_training_inputs.py](train_NN/create_npz_training_inputs.py) to 
-generate *dataset_{final_time_frame}.npz* and *dataset_fret_{final_time_frame}.pkl* in each LCM folder you wish to include in your training set.
+generate `dataset_{final_time_frame}.npz` and `dataset_fret_{final_time_frame}.pkl` in each LCM folder you wish to include in your training set.
 ```
 python ScPARK/phenotype_prediction/train_NN/create_npz_training_inputs.py --path_to_excel path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx
 
 ```
  5. (Optionnal) Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
- 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotype prediction time that we call *last_frame*. In the following, last_frame = 17 (51 min). If you want to augment your dataset by using shifting trajectories and control trajectories, run
+ 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotype prediction time that we call `last_frame`. In the following, last_frame = 17 (51 min). If you want to augment your dataset by using shifting trajectories and control trajectories, run
 ```
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17 --augment_data 
 ```
@@ -76,7 +76,7 @@ else:
  python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17
 ```
 
- 7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. This script will generate stratified_5_fold_train_{Training_PP_NN_folder}_{last_frame}.xlsx in your training folder. This .xlsx contains different metrics obtained for each fold, their mean and standard deviation. Choose one architecture.
+ 7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. This script will generate `stratified_5_fold_train_{Training_PP_NN_folder}_{last_frame}.xlsx` in your training folder. This .xlsx contains different metrics obtained for each fold, their mean and standard deviation. Choose one architecture.
 ```
  python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17
 ```
@@ -116,18 +116,18 @@ This will generate a new npz and .pkl for each fold for the cross validation by 
  ```
  python ScPARK/phenotype_prediction/train_NN/train_folds.py Training_PP_NN_folder --last_frame 17 --layers 512,256
 ```
- In short, this script will create a folder *cross_validation_model_{Training_PP_NN_folder}_{last_frame}_{layers}* in Training_PP_NN_folder. Then for each fold, it will :
-* i) use [train_and_evaluate_model.py](train/train_and_evaluate_model.py) to train the NN model with the layers you want using the corresponding training set and save it into a *model_{Training_PP_NN_folder}_ fold_{fold_number}_ {last_frame}.pth* in the new folder.
-* ii) create a corresponding *config_UDIS_plot_fold_{fold_number}.ini* containing the name of your trained model.
+ In short, this script will create a folder `cross_validation_model_{Training_PP_NN_folder}_{last_frame}_{layers}` in Training_PP_NN_folder. Then for each fold, it will :
+* i) use [train_and_evaluate_model.py](train/train_and_evaluate_model.py) to train the NN model with the layers you want using the corresponding training set and save it into a `model_{Training_PP_NN_folder}_ fold_{fold_number}_ {last_frame}.pth` in the new folder.
+* ii) create a corresponding `config_UDIS_plot_fold_{fold_number}.ini` containing the name of your trained model.
 * iii) test this model of the left-out LCM experiment by using [test_model.py](test_and_predict/model_test.py). 
-* iv) evaluate the accuracy of the prediction using our method from [Cell Systems, 2020](#cell-systems-2020-method). All these predictions will be save in *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.pkl*.
-* v)call [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py) to generate *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.html*, an html report to compare the methods for each fold.
+* iv) evaluate the accuracy of the prediction using our method from [Cell Systems, 2020](#cell-systems-2020-method). All these predictions will be save in `predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.pkl`.
+* v)call [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py) to generate `predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.html`, an html report to compare the methods for each fold.
 
 10. Train your final model using all the training dataset with 
 ```
  python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17 --layers 256,512 --saving_model_directory final_model
 ```
-and generate your final model in Training_PP_NN_folder/final_model/model_{Training_PP_NN_folder}_{last_frame}.pth
+and generate your final model in `Training_PP_NN_folder/final_model/model_{Training_PP_NN_folder}_{last_frame}.pth`.
 
 11. Save your model name in [config_uDIS_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and [config_LCM_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini)  templates. 
 
