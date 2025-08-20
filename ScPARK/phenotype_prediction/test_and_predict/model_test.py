@@ -53,6 +53,7 @@ def model_test(test_data_path, df_fret_path, train_data_path, model_path,
     # print(df_fret.head())
     # print(list(df_fret.index))
     list_columns_bef = list(df_fret.columns)
+    print(list_columns_bef)
     df, _ = process_traj_all_wells(df_fret, config_path)
     # print('\n\n\n\ndf = ',config_path, df)
     # pd.set_option('display.max_columns', None)
@@ -213,7 +214,7 @@ if __name__ == "__main__":
     # test_pkl =  os.path.join(root_directory, f'dataset_train_{model_name}.pkl')
    
     
-    print('Testing with model: ',model_path)
+    print('Testing with model: ',model_path, 'with final frame = ', final_time_frame)
     df_result = model_test(test_data_path=test_data,
                            df_fret_path=test_pkl,
                            train_data_path = train_data_path,
@@ -222,6 +223,8 @@ if __name__ == "__main__":
                            predicted_tolerant=int(predicted_tolerant), config_path = args.config_path)
     if args.saving_model_directory:
         df_result.to_pickle(os.path.join(root_directory,args.saving_model_directory, f"predictions_{model_name}.pkl"))
+        
+        print(f"""Finished testing. Results saved to {os.path.join(root_directory,args.saving_model_directory, f"predictions_{model_name}.pkl")}""")
     else:
         df_result.to_pickle(os.path.join(root_directory, f"predictions_{model_name}.pkl"))
-    print(f"Finished testing. Results saved to {test_data_path}/predictions_{model_name}.pkl")
+        print(f"""Finished testing. Results saved to {os.path.join(root_directory, f"predictions_{model_name}.pkl")}""")

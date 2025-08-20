@@ -39,7 +39,7 @@ def get_analyzed_LCM_folder_and_final_time_frame():
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
     for folder in os.listdir(search_root):
-            if folder.startswith(starting_folder_name):
+            if folder.startswith(starting_folder_name) and 'P19' not in folder:# pbm in our database only
                 matching_folders.append(folder)
     return matching_folders
 
@@ -163,7 +163,7 @@ def submit_jobs_from_excel(path_to_excel, result_path, cell_lines):
                             npz = os.path.join(lcm_folder_path,f'dataset_{final_time_frame}.npz')
                             pkl = os.path.join(lcm_folder_path,f'dataset_fret_{final_time_frame}.pkl')
                             # If the file already exists, no need to recompute
-                            if os.path.isfile(npz) and os.path.isfile (pkl):
+                            if os.path.isfile(npz) and os.path.isfile (pkl): #and 'DLD' not in lcm_folder_path:
                                 print(f'dataset_{final_time_frame}.npz and dataset_fret_{final_time_frame}.pkl already exist for {exp_folder}')
                                 result = None
                             else:

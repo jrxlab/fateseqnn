@@ -279,8 +279,11 @@ def main():
         # Save the final model
         if args.saving_model_directory:
             model_path =  os.path.join(root_directory,args.saving_model_directory, f'model_{name}_{args.last_frame}.pth')
+            os.makedirs(os.path.join(root_directory,args.saving_model_directory), exist_ok=True)
         else:
             model_path =  os.path.join(root_directory, f'model_{name}_{args.last_frame}.pth')
+            os.makedirs(root_directory, exist_ok=True)
+      
         torch.save(model_state,model_path)
         writer.close()
 
@@ -396,8 +399,12 @@ def main():
             class_weights = torch.tensor(class_weights, dtype=torch.float)
 
             for layers in layer_configurations:
-                accuracy, precision, recall, f1, npv = train_and_evaluate_model(X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, X_test_tensor, y_test_tensor,
-                                    input_size, layers, class_weights, "fold"+str(fold_idx), patience, min_delta, log_dir=log_dir)
+                           
+                accuracy, precision, recall, f1, npv = train_and_evaluate_model(X_train_tensor = X_train_tensor, y_train_tensor= y_train_tensor, 
+                                                                                X_val_tensor=X_val_tensor, y_val_tensor=y_val_tensor,
+                                                                                X_test_tensor = X_test_tensor, y_test_tensor = y_test_tensor,
+                                     input_size = input_size, layers =  layers,  class_weights = class_weights,fold = "fold"+str(fold_idx),
+                                     patience =  patience, min_delta=min_delta, log_dir=log_dir)
                 df_result.loc[str(layers),f'accuracy_fold_{fold_idx}'] = accuracy
                 df_result.loc[str(layers),f'precision_fold_{fold_idx}'] = precision
                 df_result.loc[str(layers),f'recall_fold_{fold_idx}'] = recall

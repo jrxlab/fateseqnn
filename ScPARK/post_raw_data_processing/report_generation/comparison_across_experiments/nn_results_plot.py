@@ -99,10 +99,15 @@ def show_plots(df, parameters,pkl_filename):
         )
 
         df = df.sort_values(by='plot_color')
+        
+        frame_final = 120
+        frames_col = [col for col in df.columns if not isinstance(col, str)]
+        if np.max(frames_col)<frame_final:
+            frame_final = np.max(frames_col)
 
-        time_vector = 3 * np.array([col for col in df if not isinstance(col, str)][:120])
-        tt_columns_names = ['plot_traj_' + str(col) for col in df if not isinstance(col, str)][:120]
-
+        time_vector = 3 * np.array([col for col in df if not isinstance(col, str)][:frame_final])
+        tt_columns_names = ['plot_traj_' + str(col) for col in df if not isinstance(col, str)][:frame_final]
+        # print(tt_columns_names)
         for _, row_data in df[df['Label'] == 'Ambiguous'].iterrows():
             fig.add_trace(go.Scatter(
                 x=time_vector,

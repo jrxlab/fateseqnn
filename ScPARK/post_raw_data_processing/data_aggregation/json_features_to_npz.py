@@ -6,7 +6,7 @@ from tqdm import tqdm
 from json_any.task.storage import LoadFromJSON
 import glob
 import configparser
-from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import standardize_dates
+from ScPARK.phenotype_prediction.train_NN.filter_remove_duplicates import standardize_dates
 #import analyzeTrajectories
 
 
@@ -77,8 +77,17 @@ def get_corrected_pkl_path(metadata_path):
     else:
         list_pkl =  [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith ('20')]
         if len(list_pkl)>0:
-            pkl_path =  longest_string(list_pkl)
-            return pkl_path
+            if len(list_pkl) == 1:
+            
+                return list_pkl[0]
+            else:
+                # print([f for f in sorted(os.listdir(result_path)) if f.startswith('20') and '.' not in f])
+                list_end_frame = [int(f.split('EndFrame')[1]) for f in sorted(os.listdir(result_path)) if f.startswith('20') and '.' not in f and 'EndFrame' in f]
+                end_frame = np.max(list_end_frame)
+                if end_frame:
+                    return [p for p in list_pkl if str(end_frame) in p][0]
+                else:
+                    return None
         else:
             pkl_path = result_path[:treat_index] + result_path[endframe_index:] + '.pkl'
             if os.path.exists(pkl_path):
@@ -103,8 +112,9 @@ def find_metadata_file(folder_path):
         print("Multiple metadata files matching 'metadata_EndFrameXXX.xlsx' found.",metadata_files)
         
         # get cell-events-pipelines position folder
-        print('list : ',[f for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f])
-        list_end_frame = [int(re.search(r'EndFrame.*?(\d{1,3})$', f).group(1)) for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f]
+        print(folder_path)
+        print('list : ',[f.split('EndFrame')[1] for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f])
+        list_end_frame = [int(f.split('EndFrame')[1]) for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f]
         print('list end frame',list_end_frame)
         end_frame = np.max(list_end_frame)
         if end_frame:
@@ -302,3 +312,6 @@ if __name__ == "__main__":
     np.savez_compressed(os.path.join(folder_path, f'dataset_{final_time_frame}.npz'),
                         features=np.vstack(features), labels=np.array(labels), uids=np.array(uids))
     metadata.to_pickle(os.path.join(folder_path, f'dataset_fret_{final_time_frame}.pkl'))
+
+
+

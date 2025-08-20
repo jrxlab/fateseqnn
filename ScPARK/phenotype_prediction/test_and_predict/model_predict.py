@@ -13,41 +13,40 @@ from sklearn.preprocessing import StandardScaler
 from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import BinaryClassificationNN
 from ScPARK.phenotype_prediction.train_NN.train_and_evaluate_model import compute_metrics
 from ScPARK.post_raw_data_processing.traj_analysis.analyze_trajectories import process_traj_all_wells
-from ScPARK.post_raw_data_processing.data_aggregation.filter_remove_duplicates import write_cutoff_to_config_plot
 import os
 import argparse
 import configparser
 
 def model_test(test_data_path, df_fret_path, train_data_path, model_path, 
-               predicted_sensitive, predicted_tolerant, config_path):
+               predicted_sensitive, predicted_tolerant, config_path, use_NN):
 
-    configuration = configparser.ConfigParser()
-    configuration.read(config_path)
-    NN = configuration.getboolean('RankingParameters','use_neuralnet_for_prediction')
+   
     
- 
     # print('Use of NN',NN,type(NN))
-    if NN:
+    if use_NN:
+        configuration = configparser.ConfigParser()
+        configuration.read(config_path)
         test_data = np.load(test_data_path)
         df_fret = pd.read_pickle(df_fret_path)
 
-
+        time_limit_cutoff = configuration.getint('TimeInMinutes', 'time_limit_cutoff')
+        time_step = configuration.getint('TimeInMinutes', 'time_step')
+        print(time_limit_cutoff)
         train_data = np.load(train_data_path)
 
-        last_frame = int([col for col in df_fret.columns if type(col) ==int][-1])
-        print(last_frame,type(last_frame))
+        # last_frame = int([col for col in df_fret.columns if type(col) ==int][-1])
+        # print(last_frame,type(last_frame))
+        last_frame = int( time_limit_cutoff/time_step)
 
         X_test, y_test = test_data['features'], test_data['labels']
-        X_test = X_test[:, :20 * 23]
+        X_test = X_test[:, :last_frame * 23]
 
 
         # Write a config_plot.ini for finding k, slope_max, slope_last_four_frames for this dataset
-        write_cutoff_to_config_plot(config_path, last_frame)
-        configuration = configparser.ConfigParser()
-        configuration.read(config_path)
+        # write_cutoff_to_config_plot(config_path, last_frame)
+        
         # time depends on time step in configuration file
-        time_limit_cutoff = int(configuration.get('TimeInMinutes', 'time_limit_cutoff'))
-        print(time_limit_cutoff)
+        
         print(X_test.shape)
         # Remove cells that died before the time limit cutoff
         alive_mask = df_fret['Death Time'] > time_limit_cutoff
@@ -282,15 +281,29 @@ if __name__ == "__main__":
 
     predicted_sensitive = config_features.get('SelectionParameters', 'predicted_sensitive_cells_to_select')
     predicted_tolerant = config_features.get('SelectionParameters', 'predicted_tolerant_cells_to_select')
-
-    # root_directory = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', 'datasets')
- 
+    use_NN = config_features.getboolean('RankingParameters','use_neuralnet_for_prediction')
+    
+    time_step = config_features.getint('TimeInMinutes', 'time_step')
+    
+    time_limit_cutoff = config_features.getint('TimeInMinutes', 'time_limit_cutoff')
     
     
     final_time_frame, training_dataset_path = get_final_time_frame_and_training_dataset_path_for_PP()
+    
+    phenotyping_frame = int(time_limit_cutoff/time_step)
+    
     root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
-    train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}.npz')
-    model_path = os.path.join(root_directory, f'model_{model_name}.pth')
+    train_data_path = os.path.join(root_directory, f'dataset_train_{model_name}_{phenotyping_frame}.npz')
+    model_path = os.path.join(root_directory, f'model_{model_name}_{phenotyping_frame}.pth')
+    
+    
+    if os.path.exists(model_path) and use_NN:
+        print('\n\nLaunching prediction using model ', model_path)
+    else:
+        use_NN = False
+        print('\n\nLaunching prediction without model ', model_path)
+        if not os.path.exists(model_path):
+            print(f'\n\nModel {model_path} does not exist.')
     
  
 
@@ -304,7 +317,7 @@ if __name__ == "__main__":
                            model_path = model_path,
                            predicted_sensitive=int(predicted_sensitive),
                            predicted_tolerant=int(predicted_tolerant),
-                           config_path=args.config_path)
+                           config_path=args.config_path, use_NN = use_NN)
     df_result.to_pickle(os.path.join(test_data_path, f"predictions_{model_name}.pkl"))
     print(f"Finished testing. Results saved to {test_data_path}/predictions_{model_name}.pkl")
    

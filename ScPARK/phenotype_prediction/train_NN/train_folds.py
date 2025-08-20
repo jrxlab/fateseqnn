@@ -57,7 +57,7 @@ def copy_config_ini(config_file_path_src, config_file_path_dst, model_name, last
     
     config['RankingParameters']['model_name'] = model_name
     # print(last_frame,type(config['TimeInMinutes'][ 'time_step']),last_frame *config['TimeInMinutes'][ 'time_step'])
-    config['TimeInMinutes'][ 'time_limit_cutoff'] = str(last_frame *config.getint('TimeInMinutes', 'time_step'))
+    config['TimeInMinutes'][ 'time_limit_cutoff'] = str(int(last_frame) *config.getint('TimeInMinutes', 'time_step'))
     
     
     # Step 3: Save the modified config
@@ -67,7 +67,7 @@ def copy_config_ini(config_file_path_src, config_file_path_dst, model_name, last
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
     for folder in os.listdir(search_root):
-            if folder.startswith(starting_folder_name):
+            if folder.startswith(starting_folder_name) and 'LCM_' in folder:
                 matching_folders.append(folder)
     return matching_folders
 
@@ -96,37 +96,43 @@ if __name__ == "__main__":
     # find all corresponding folds
     # list_fold = [f for f in os.listdir(root_dir) if f.startswith(f'dataset_train_{name}_fold') and f.endswith('.npz')]
     print('Folds date list: ',folds_list)
-    # train model and save it
-    for fold, date_fold in enumerate(sorted(folds_list)):
-        fold_number = fold+1
-        print('\n\nTraining fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
-        # # Activation de l'environnement virtuel 
-        train_fold_cmd = (
-           f"python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name {name}_fold_{fold_number} --last_frame {args.last_frame} --layers {args.layers} --saving_model_directory {name_saving_dir}")
+    # # train model and save it
+    # for fold, date_fold in enumerate(sorted(folds_list)):
+    #     fold_number = fold+1
+    #     print('\n\nTraining fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
+    #     # # Activation de l'environnement virtuel 
+    #     train_fold_cmd = (
+    #         f"python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name {name}_fold_{fold_number} --last_frame {args.last_frame} --layers {args.layers} --saving_model_directory {name_saving_dir}")
         
       
-        execute_command(train_fold_cmd)
-        copy_config_ini(config_file_path_src = 'ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini', 
-                        config_file_path_dst =  os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini'), 
-                        model_name = f'{name}_fold_{fold_number}_{args.last_frame}', last_frame=args.last_frame)
+    #     execute_command(train_fold_cmd)
+    #     copy_config_ini(config_file_path_src = 'ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini', 
+    #                     config_file_path_dst =  os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini'), 
+    #                     model_name = f'{name}_fold_{fold_number}_{args.last_frame}', last_frame=args.last_frame)
         
         
     
-     # Test model on each fold
-    for fold, date_fold in enumerate(sorted(folds_list)):
-        fold_number = fold+1
-        # find exp folder
-        year = date_fold[:4]
-        print('\n\nTesting fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
-        path_to_year_analyzed_data = os.path.join(analyzed_LCM_folder,year)
-        list_matching_folder = find_folders_starting_with(date_fold.replace('-',''), search_root=path_to_year_analyzed_data)
-        exp_folder = os.path.join(path_to_year_analyzed_data, list_matching_folder[0])
-        print(f'\nReading .pkl and npz from {exp_folder}.')
-        test_on_fold_cmd = (
-                          f"python ScPARK/phenotype_prediction/test_and_predict/model_test.py {exp_folder} {os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini')}  --saving_model_directory {name_saving_dir}")
+    #   # Test model on each fold
+    # for fold, date_fold in enumerate(sorted(folds_list)):
+    #     fold_number = fold+1
+    #     # find exp folder
+    #     year = date_fold[:4]
+    #     print('\n\nTesting fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
+    #     path_to_year_analyzed_data = os.path.join(analyzed_LCM_folder,year)
+    #     list_matching_folder = find_folders_starting_with(date_fold.replace('-',''), search_root=path_to_year_analyzed_data)
+    #     exp_folder = os.path.join(path_to_year_analyzed_data, list_matching_folder[0])
+    #     print(f'\nReading .pkl and npz from {exp_folder}.')
+    #     test_on_fold_cmd = (
+    #                       f"python ScPARK/phenotype_prediction/test_and_predict/model_test.py {exp_folder} {os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini')}  --saving_model_directory {name_saving_dir}")
         
+    #     # debug
+    #     root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
       
-        execute_command(test_on_fold_cmd)
+       
+    #     test_pkl = os.path.join(exp_folder, f"dataset_fret_{final_time_frame}.pkl")
+    #     pk = pd.read_pickle(test_pkl)
+    #     print(fold, list(pk.columns))
+    #     execute_command(test_on_fold_cmd)
         
     
     
@@ -139,8 +145,8 @@ if __name__ == "__main__":
         ('Label_slope_mean_four_last_frames', 'slope_mean_four_last_frames'),
         ('Label_k', 'k')
     ]
-
-    for prediction_pkl in [f for f in os.listdir(path_saving_folder) if f.startswith('prediction') and f.endswith('.pkl')]:
+    # print([f for f in os.listdir(path_saving_folder) ])
+    for prediction_pkl in [f for f in sorted(os.listdir(path_saving_folder)) if f.startswith('prediction') and f.endswith('.pkl')][1:]:
        
         print_test_cmd = (
         f"python ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results_plot.py {os.path.join(path_saving_folder,prediction_pkl)}")
