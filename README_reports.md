@@ -3,6 +3,9 @@
 ## During Long-term LCM
 
 ## After several LCMs
+### Training PP CNN
+
+### Cell Systems, 2020 method
 
 ## During LCMM
 
