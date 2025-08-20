@@ -66,14 +66,14 @@ python ScPARK/phenotype_prediction/train_NN/create_npz_training_inputs.py --path
 
 ```
  5. (Optionnal) Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
- 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotyping time. If you want to augment your dataset by using shifting trajectories and control trajectories, run
+ 6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotype prediction time that we call *last_frame*. In the following, last_frame = 17 (51 min). If you want to augment your dataset by using shifting trajectories and control trajectories, run
 ```
- python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number --augment_data 
+ python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17 --augment_data 
 ```
 
 else:
 ```
- python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame phenotyping_frame_number
+ python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17
 ```
 
  7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. This script will generate stratified_5_fold_train_{Training_PP_NN_folder}_{last_frame}.xlsx in your training folder. This .xlsx contains different metrics obtained for each fold, their mean and standard deviation. Choose one architecture.
@@ -123,10 +123,11 @@ This will generate a new npz and .pkl for each fold for the cross validation by 
 * iv) evaluate the accuracy of the prediction using our method from [Cell Systems, 2020](#cell-systems-2020-method). All these predictions will be save in *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.pkl*.
 * v)call [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py) to generate *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.html*, an html report to compare the methods for each fold.
 
-10. Train your final model using all folds with 
+10. Train your final model using all the training dataset with 
 ```
  python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17 --layers 256,512 --saving_model_directory final_model
 ```
+and generate your final model in Training_PP_NN_folder/final_model/model_{Training_PP_NN_folder}_{last_frame}.pth
 
 11. Save your model name in [config_uDIS_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and [config_LCM_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini)  templates. 
 
