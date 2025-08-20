@@ -123,6 +123,15 @@ This will generate a new npz and .pkl for each fold for the cross validation by 
 * iv) evaluate the accuracy of the prediction using our method from [Cell Systems, 2020](#cell-systems-2020-method). All these predictions will be save in *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.pkl*.
 * v)call [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py) to generate *predictions_{Training_PP_NN_folder}_ fold_{fold_number}_{last_frame}.html*, an html report to compare the methods for each fold.
 
+10. Train your final model using all folds with 
+```
+ python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17 --layers 256,512 --saving_model_directory final_model
+```
+
+11. Save your model name in [config_uDIS_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and [config_LCM_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini)  templates. 
+
+**You are now ready to start LCM&M!!**
+
 
  If you wish to train and test a specific model outside the cross-validation: 
  
