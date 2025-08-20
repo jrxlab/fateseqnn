@@ -125,11 +125,11 @@ This will generate a new npz and .pkl for each fold for the cross validation by 
 
 10. Train your final model using all the training dataset with 
 ```
- python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17 --layers 256,512 --saving_model_directory final_model
+ python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name Training_PP_NN_folder --last_frame 17 --layers 256,512 
 ```
 and generate your final model in `Training_PP_NN_folder/final_model/model_{Training_PP_NN_folder}_{last_frame}.pth`.
 
-11. Save your model name in [config_uDIS_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and [config_LCM_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini)  templates. 
+11. Save your model name in `model_name` in section **RankingParameters** [config_uDIS_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and [config_LCM_plot.ini](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini)  templates. 
 
 **You are now ready to start LCM&M!!**
 
