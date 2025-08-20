@@ -276,13 +276,13 @@ python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1
 # and 1h_PANC_augment_fold_5 for July 24. This needs to be done in a text editor and saved to a file.
 # Here I've called in config_plot_train.ini 
 
-python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240709_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240709_LCM_PANC_KC8_TRAIL/config_plot_train.ini
+python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240709_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240709_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
 
-python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240711_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240711_LCM_PANC_KC8_TRAIL/config_plot_train.ini 
+python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240711_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240711_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini 
 
-python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240717_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240717_LCM_PANC_KC8_TRAIL/config_plot_train.ini 
+python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240717_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240717_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
 
-python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240719_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240719_LCM_PANC_KC8_TRAIL/config_plot_train.ini
+python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240719_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240719_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
 
-python ~/Workspace/01-Software/fateseq/prediction/test/model_test.py /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240724_LCM_PANC_KC8_TRAIL /mnt/nas/02_Analyzed_data/Image_analysis/2024/20240724_LCM_PANC_KC8_TRAIL/config_plot_train.ini 
+python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240724_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240724_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
 ```
