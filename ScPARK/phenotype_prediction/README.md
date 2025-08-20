@@ -55,7 +55,7 @@ See the README in that folder for details.
 ### Training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
  1. Create your training folder, where you want your training datasets to be saved. In the following, we will call it **Training_PP_NN_folder** in the following document but you can name it as you wish.
- 2. Define final_time_frame in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), path_to_training_PP_folder in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. final_time_frame is the biggest
+ 2. Define *final_time_frame* in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), *path_to_training_PP_folder* in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. final_time_frame is the biggest
  phenotyping time you want to consider. For instance if you want to train your model for three phenotyping times  (ex: 50 min, 1h and 1h30)
  to compare them but your phenotype ground truth will be computed at 6 hours (120 frames), we recommend using 120.
  3. Create filter_criteria_training_set.xlsx, an excel file with all LCM dates you want to include in your training set and save it in Training_PP_NN_folder. It contains four columns: 'Date' (format: YYYY-MM-D), 'Wells' (separated with coma, without space), 'Control Wells' and 'Cell Line'.
