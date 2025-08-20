@@ -188,16 +188,16 @@ and then the time step artifically advanced by +2 frames.
 
 ### Preparing the data
 Specify the data you want to use for training with an Excel file, listing the
-date in the first column and the wells to use in the second column (examples in `/mnt/nas/02_Analyzed_data/Image_analysis/datasets`)
-The script [filter_remove_duplicates](../post_processing/data_aggregation/filter_remove_duplicates.py)
+date in the first column and the wells to use in the second column (example in [doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx](doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx))
+The script [filter_remove_duplicates](ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py)
 takes this in as an argument, along with `name`, `last_frame`, and optionally `--augment_data`.
 
 The parameter `name` is for output, but it is also used to add data. For example, if
 you wish to add data to the dataset `1h_HeLa_PANC_DLD_SW_augment`, you would send this in 
 as the name and the software will add to the already created `npz` and `pkl` files in the
-`/mnt/nas/02_Analyzed_data/Image_analysis/datasets` folder. 
+Training_PP_NN_folder folder. 
 This function saves the processed datasets and metadata to disk under 
-dataset_train_name.npz and dataset_test_name.npz
+dataset_train_{name}_{last_frame}.npz and dataset_fret_{name}_{last_frame}.pkl.
 
 ```shell
 source ~/Workspace/01-Software/fateseq/venv/bin/activate
