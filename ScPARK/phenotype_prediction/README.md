@@ -82,17 +82,19 @@ else:
 ```
 
  There are two modes to training: hyperparameter testing and final model train.
-Currently, hyperparameter testing only tests different layer configurations ((256,256),
-            (512,256),
-            (512, 512, 512, 512),
-            (1024, 512, 256),
-            (1024, 512, 256, 128, 64),
-            (1024, 1024),
-            (2048, 1024),
-            (512, 1024, 512),
-            (256, 512, 256, 128),
-            (1024, 256, 128),
-            (512, 256, 128, 64, 32, 16, 8)).
+Currently, hyperparameter testing only tests different layer configurations :
+* (256,256),
+* (512,256),
+* (512, 512, 512, 512),
+* (1024, 512, 256),
+* (1024, 512, 256, 128, 64),
+* (1024, 1024),
+* (2048, 1024),
+* (512, 1024, 512),
+* (256, 512, 256, 128),
+* (1024, 256, 128),
+* (512, 256, 128, 64, 32, 16, 8).
+
 Learning rate and dropout rate are set to specific values, which were found to outperform
 other possibilities. However, in the future, one could test more hyperparameters; there is software,
 such as Optuna, that automates this process. We also have not added Gaussian data augmentation back in,
@@ -110,7 +112,7 @@ Google sheets) by first clicking the hparams tab then scrolling down and clickin
 
 This will generate a new npz and .pkl for each fold for the cross validation by removing all cells from each corresponding LCM in **TrainingNNFolds** section in config_glow.ini.
 
- 9. Use [train_fold.py](train_NN/train_folds.py)  to train the NN model with the chosen layers (define the architecture of the NN model) for all the folds, then test each model on the LCM date that was left out during fold creation and plot the result in an .html for each fold.
+ 9. Use [train_fold.py](train_NN/train_folds.py)  to train the NN model with the chosen layers (which defines the architecture of the NN model) for all the folds, then test each model on the LCM date that was left out during fold creation and plot the result in an .html for each fold.
  ```
  python ScPARK/phenotype_prediction/train_NN/train_folds.py Training_PP_NN_folder --last_frame 17 --layers 512,256
 ```
