@@ -26,8 +26,47 @@ from datetime import datetime
 # Import the function
 from ScPARK.post_raw_data_processing.report_generation.comparison_across_experiments.compare_LCM_conditions_plot import generate_comparative_html_report
 
+def ask_repository():
+    """Ask user to select or create a repository."""
+    def choose_existing():
+        nonlocal repo_path
+        repo_path = filedialog.askdirectory(title="Select Repository Folder")
+        dialog.destroy()
+
+    def create_new():
+        nonlocal repo_path
+        parent_dir = filedialog.askdirectory(title="Select Parent Directory for New Repository")
+        if not parent_dir:
+            return
+        new_name = simpledialog.askstring("New Repository", "Enter name for new repository:")
+        if new_name:
+            repo_path = os.path.join(parent_dir, new_name)
+            try:
+                os.makedirs(repo_path, exist_ok=True)
+                messagebox.showinfo("Repository Created", f"New repository created:\n{repo_path}")
+            except Exception as e:
+                messagebox.showerror("Error", f"Could not create repository:\n{e}")
+        dialog.destroy()
+
+    repo_path = None
+    dialog = tk.Toplevel()
+    dialog.title("Repository Selection")
+    dialog.geometry("350x150")
+
+    tk.Label(dialog, text="Do you want to select or create a repository?").pack(pady=10)
+
+    tk.Button(dialog, text="Select Existing Repository", command=choose_existing, width=30).pack(pady=5)
+    tk.Button(dialog, text="Create New Repository", command=create_new, width=30).pack(pady=5)
+
+    dialog.transient(root)
+    dialog.grab_set()
+    root.wait_window(dialog)
+    return repo_path
+
+
 def create_excel_and_run():
-    repo_path = filedialog.askdirectory(title="Select Repository Folder")
+    # repo_path = filedialog.askdirectory(title="Select Repository Folder")
+    repo_path = ask_repository()
  
 
     def ask_features(default_text):

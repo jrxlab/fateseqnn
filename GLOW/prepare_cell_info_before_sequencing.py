@@ -92,13 +92,49 @@ def read_lcmm_excel_and_generate_sending_sheet(excel_path):
                     # concat
                     final_df = pd.concat((final_df, cells_selected_df), axis = 0)
         else:
-            print('No corresponding folder')               
+            print(f'No corresponding folder to {date} in {year_folder}.')               
     return final_df
 
-    
+def ask_repository():
+    """Ask user to select or create a repository."""
+    def choose_existing():
+        nonlocal repo_path
+        repo_path = filedialog.askdirectory(title="Select Repository Folder")
+        dialog.destroy()
+
+    def create_new():
+        nonlocal repo_path
+        parent_dir = filedialog.askdirectory(title="Select Parent Directory for New Repository")
+        if not parent_dir:
+            return
+        new_name = simpledialog.askstring("New Repository", "Enter name for new repository:")
+        if new_name:
+            repo_path = os.path.join(parent_dir, new_name)
+            try:
+                os.makedirs(repo_path, exist_ok=True)
+                messagebox.showinfo("Repository Created", f"New repository created:\n{repo_path}")
+            except Exception as e:
+                messagebox.showerror("Error", f"Could not create repository:\n{e}")
+        dialog.destroy()
+
+    repo_path = None
+    dialog = tk.Toplevel()
+    dialog.title("Repository Selection")
+    dialog.geometry("350x150")
+
+    tk.Label(dialog, text="Do you want to select or create a repository?").pack(pady=10)
+
+    tk.Button(dialog, text="Select Existing Repository", command=choose_existing, width=30).pack(pady=5)
+    tk.Button(dialog, text="Create New Repository", command=create_new, width=30).pack(pady=5)
+
+    dialog.transient(root)
+    dialog.grab_set()
+    root.wait_window(dialog)
+    return repo_path
+   
 
 def create_excel_and_run():
-    repo_path = filedialog.askdirectory(title="Select Repository Folder")
+    repo_path = ask_repository()
     if repo_path:  # user didn't cancel
         os.makedirs(repo_path, exist_ok=True)
         print(f"Selected or created: {repo_path}")
@@ -149,7 +185,7 @@ def create_excel_and_run():
         # print("Time:", current_time)
 
         excel_path = os.path.join(repo_path, f"{parent_folder_name}_{current_date}_{current_time}_LCMM_experiments.xlsx")
-        df = pd.DataFrame([['Examples_to_delete (year-mm-dd)'],['2025-06-30'],['2024-05-10']],columns=["Date"])
+        df = pd.DataFrame([['Examples_to_delete (year-mm-dd)'],['2025-03-05'],['2024-12-19']],columns=["Date"])
         df.to_excel(excel_path, index=False)
 
         # Open Excel to let user fill data

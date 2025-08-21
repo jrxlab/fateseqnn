@@ -101,12 +101,14 @@ def save_fig_as_html_and_open_it(fig, pathway_html_file):
     webbrowser.open(pathway_html_file)
 
 def get_parent_folder_pkl(date, analyzed_LCM_folder):
-    if '2024' in date :
-        parent_folder = os.path.join(analyzed_LCM_folder,'2024')
-    elif '2023' in date:
-        parent_folder = os.path.join(analyzed_LCM_folder,'2023')
-    else:
-        raise ValueError ('Exp. not in Database')
+    year = date[:4]
+    parent_folder = os.path.join(analyzed_LCM_folder,year)
+    # if '2024' in date :
+    #     parent_folder = os.path.join(analyzed_LCM_folder,'2024')
+    # elif '2023' in date:
+    #     parent_folder = os.path.join(analyzed_LCM_folder,'2023')
+    # else:
+    #     raise ValueError ('Exp. not in Database')
         
     all_folders = os.listdir(parent_folder)
     date_pkl_standard = date.replace('-','')
@@ -151,7 +153,11 @@ def get_pkls(path_to_xl,analyzed_LCM_folder):
         else:
             parent_folder = get_parent_folder_pkl(date,analyzed_LCM_folder)
             pkl_path = os.path.join(parent_folder,row['Specific Pickle'])
-            df =  pd.read_pickle(pkl_path)
+            print(parent_folder)
+            if os.path.isfile(pkl_path):
+                df =  pd.read_pickle(pkl_path)
+            else:
+                print(f'{pkl_path} does not exist, modify Specific Pickle row in .xlsx. Date {date} removed from analysis.')
             
         if not type(row['Wells'])== str:
             wells_to_keep = df['Well'].drop_duplicates().to_list()
@@ -728,7 +734,7 @@ if __name__ == "__main__":
     
     print('Train non overlapping method')
     config_path = "ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini"
-    path_to_xl = 'Database/identify_LCMM_conditions/compare_LCM_experiments_PANC_KC7.xlsx'
+    path_to_xl = '/home/jrxlab/Workspace/01-Software/2025_fateNN_publication/FateSeqNN_20250725/fateseqnn/Database/03_RNAseq_data/test_2/20250821_0930_LCM_experiments.xlsx'
     
     generate_comparative_html_report(path_to_xl = path_to_xl,
                          cutoff_time_list=[90,60], #[60,90,120]

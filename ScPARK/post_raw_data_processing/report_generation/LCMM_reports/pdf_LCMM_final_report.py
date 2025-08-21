@@ -111,7 +111,12 @@ def create_microdissection_report(path_to_metadata_xl, additionnal_text = None):
     path = Path(path_to_metadata_xl)
     output_path = path.parent
     
-    date =str(int(df_metadata['Date'].iloc[0]))
+    if isinstance(df_metadata['Date'].iloc[0],str):
+        date = df_metadata['Date'].iloc[0].replace('-','')
+    else:
+        date =str(int(df_metadata['Date'].iloc[0]))
+    
+    
 
     time_of_treatment = df_metadata['Time of Treatment'].iloc[0].replace(':','_')
     # output_path = df_metadata['result_folder'].iloc[0]
