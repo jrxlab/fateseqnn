@@ -13,12 +13,6 @@ FateSeqNN is an advanced suite of software tools designed to automate cell fate 
 * [Installation Instructions](#installation-instructions)
 
 
-
-
-
-
-
-
 FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
  Additional tools allow users to manually correct cell death time, generate html interactive reports with custom options for long-term live-cell microscopy (LCM) and live-cell microscopy followed by microdissection (LCMM), but also find the best experimental set-up for your cell line by comparing multiple LCM. Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets.
@@ -51,11 +45,17 @@ python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_tes
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)
 
 # Fateseq Modes
+We describe here all the steps to carry out a long-term live-cell microscopy experiment, when to use GLOW and the input and output you will generate.
 ## LCM
-## LCMM
-## RNAseq Analysis
-## Training Phenotyping Prediction Neural Network
+![glowforlcm](doc/images/GLOWforLCM.png)
 
+## LCMM
+![glowforlcmm](doc/images/GLOWforLCMM.png)
+
+## RNAseq Analysis
+
+## Training Phenotyping Prediction Neural Network
+To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
 
 # Installation Instructions
 

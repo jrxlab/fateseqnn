@@ -23,16 +23,6 @@ In the following document, you will find how to configurate all these GUI, how t
 
 
 
-
-## LCM and LCMM Modes
-We describe here all the steps to carry out a long-term live-cell microscopy experiment, when to use GLOW and the input and output you will generate.
-### LCM
-![glowforlcm](doc/images/GLOWforLCM.png)
-
-### LCMM
-![glowforlcmm](doc/images/GLOWforLCMM.png)
-
-
 ## Configuration
 The entire FATESEQNN pipeline has a global configuration file named [config_glow.ini](config_glow.ini) where we define default paths and other parameters to adapt the piepline to your lab set-up. But both our image analysis pipeline [cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) and our fluorescent signal processing script [analyze_trajectories](~/ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) use specific configurations files, too where all the parameters of each pipeline are saved. Here we present the three configurations files and each of their sections.
 
