@@ -2,8 +2,21 @@
 
 FateSeqNN is an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6). Fate-Seq is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand) and identify differentially expressed genes. **This README only contains  installation instructions and a short description of the code architecture**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-Seq NN using our graphical user interfaces (GUI) and in which context. [GLOW](GLOW/README.md) (that contains all Python script to launch our GUIs) and [ScPARK](ScPARK/README.md) (contains all backend scripts) have their own README in each corresponding folder. A summary of FATE-SEQ protocol is given in given in section [Fate-Seq steps](#fate-seq-steps).
 
+**Table of Content:**
+* [Fateseq Pipeline](#fateseq-pipeline)
+* [Fateseq Modes](#fateseq-modes)
+    * [LCM](#lcm)
+    * [LCMM](#lcmm)
+    * [RNAseq Analysis](#rnaseq_analysis)
+    * [Training Phenotyping Prediction Neural Network](#training-phenotyping_prediction-neural-network)
 
-![fateseq_pipeline](doc/images/readme_fateseqnn.png)
+* [Installation Instructions](#installation-instructions)
+
+
+
+
+
+
 
 
 FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
@@ -34,7 +47,17 @@ source ~path/to/fateseqnn/fateseq_venv/bin/activate
 python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_test.py -h
 ```
 
-### Installation Instructions
+# Fateseq Pipeline
+![fateseq_pipeline](doc/images/readme_fateseqnn.png)
+
+# Fateseq Modes
+## LCM
+## LCMM
+## RNAseq Analysis
+## Training Phenotyping Prediction Neural Network
+
+
+# Installation Instructions
 
 1. **Ensure Python 3.10 and Google Chrome are installed:**
 
