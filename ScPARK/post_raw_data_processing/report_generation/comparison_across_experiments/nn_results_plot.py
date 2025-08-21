@@ -151,10 +151,13 @@ def show_plots(df, parameters,pkl_filename):
                          f"False Tol={color_counts['False Tolerant']}, "
                          f"Amb={color_counts['Ambiguous']})")
         fig.update_xaxes(title_text=scatter_title, col=i + 1, row=1)
-
+    if 'Cell Type' in df.columns:
+        cell_type = 'Cell Type' 
+    else:
+        cell_type = 'Cell Line' 
     fig.update_layout(
         width=700 * num_plots,
-        title="Phenotypes per Group with Scatter and FRET Trajectories"
+        title=f"Phenotypes per Group with Scatter and FRET Trajectories - {df['Date'].iloc[0]} - {df[cell_type].iloc[0]}. "
     )
 
     # fig.show()
