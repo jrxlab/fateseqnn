@@ -68,12 +68,12 @@ python ScPARK/phenotype_prediction/train_NN/create_npz_training_inputs.py --path
  5. (Optionnal) Use [prepare_data_augmentation.py](train_NN/prepare_data_augmentation.py) to generate an augmented dataset by using control well trajectories and taking samples of trajectories.
  6. Use [filter_remove_duplicates.py](../ScPARK/post_raw_data_processing/data_aggregation/filter_remove_duplicates.py) to create a unique .npz for all the training set (including augmented datasets too) with all trajectories cut at a defined phenotype prediction time that we call `last_frame`. In the following, last_frame = 17 (51 min). If you want to augment your dataset by using shifting trajectories and control trajectories, run
 ```
- python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17 --augment_data 
+ python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --path/to/filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17 --augment_data 
 ```
 
 else:
 ```
- python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17
+ python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py --path/to/filter_criteria_xlsx_file path/to/Training_PP_NN_folder/filter_criteria_training_set.xlsx --name Training_PP_NN_folder --last_frame 17
 ```
 
  7. First carry hyperparameter testing with [train_and_evaluate_model.py](train/train_and_evaluate_model.py) that will evaluate model accuracy and other metrics for each corresponding architecture during a stratified 5 fold validation. Repeat the process several times to check metrics consistency across architectures. This script will generate `stratified_5_fold_train_{Training_PP_NN_folder}_{last_frame}.xlsx` in your training folder. This .xlsx contains different metrics obtained for each fold, their mean and standard deviation. Choose one architecture.
