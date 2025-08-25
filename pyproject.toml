@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fateseqnn"
+version = "1.0.0"
+description = "Fateseqnn is a advanced software to automatically generates reports for Live-cell microscopy and microdissection of isogenic cancer cells."
+authors = [{name = "Marielle Pere", email = "marielle.pere@inria.fr"}]
+readme = "README.md"
+requires-python = "==3.10.13"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
