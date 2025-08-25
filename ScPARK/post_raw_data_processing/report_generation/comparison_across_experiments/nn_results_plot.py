@@ -6,6 +6,7 @@ import numpy as np
 import argparse
 
 def assign_color(row):
+
     if 'Label' in row:
         if row['Label'] == 'Ambiguous':
             return 'gray'

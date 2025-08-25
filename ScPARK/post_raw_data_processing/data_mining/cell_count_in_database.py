@@ -19,9 +19,13 @@ def get_path_to_image_analysis_and_cell_lines():
     current_folder = os.path.dirname(os.path.abspath(__file__))
     if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
         config_glow_file = "GLOW/config_glow.ini"
+        
+    
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     # print( config_glow_file)
+    print(home_dir)
+    print(os.path.join(current_folder, config_glow_file))
     config_glow.read(os.path.join(current_folder, config_glow_file))
     config_glow.read(config_glow_file)
     analyzed_images_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')

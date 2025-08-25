@@ -1122,10 +1122,10 @@ def parse_arguments():
     script_dir = Path(__file__).parent.resolve()
     parser = argparse.ArgumentParser(
         description='Take a .pkl as input, retrace cell lineage for each well and compare C8 activity between sister cells right after division or 3h after')
-    parser.add_argument('main_directory', help='Path to saving directory', default = 'Database/compare_C8_activity_between_sister_cells')
-    parser.add_argument('pkl_path', help='Path to .pkl', default = 'Database/02_Analyzed_data/Image_analysis/2024/20241113_LCM_PANC1_KC7_TRAIL/20241113_LCM_PANC1_KC7_TRAILEndFrame237_corrected.pkl')
+    parser.add_argument('--main_directory', help='Path to saving directory', default = 'Database/compare_C8_activity_between_sister_cells')
+    parser.add_argument('--pkl_path', help='Path to .pkl', default = 'Database/02_Analyzed_data/Image_analysis/2024/20241113_LCM_PANC1_KC7_TRAIL/20241113_LCM_PANC1_KC7_TRAILEndFrame237_corrected.pkl')
     parser.add_argument('--load_data', help = 'True if you have already run the code at least once and you want to anlyze another well',default = False)
-    parser.add_argument('specific_dose', help = 'Int, dose you want to anlyze',default = 25)
+    parser.add_argument('--specific_dose', help = 'Int, dose you want to anlyze',default = 25)
     return parser.parse_args()
 
     

@@ -96,43 +96,43 @@ if __name__ == "__main__":
     # find all corresponding folds
     # list_fold = [f for f in os.listdir(root_dir) if f.startswith(f'dataset_train_{name}_fold') and f.endswith('.npz')]
     print('Folds date list: ',folds_list)
-    # # train model and save it
-    # for fold, date_fold in enumerate(sorted(folds_list)):
-    #     fold_number = fold+1
-    #     print('\n\nTraining fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
-    #     # # Activation de l'environnement virtuel 
-    #     train_fold_cmd = (
-    #         f"python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name {name}_fold_{fold_number} --last_frame {args.last_frame} --layers {args.layers} --saving_model_directory {name_saving_dir}")
+    # train model and save it
+    for fold, date_fold in enumerate(sorted(folds_list)):
+        fold_number = fold+1
+        print('\n\nTraining fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
+        # # Activation de l'environnement virtuel 
+        train_fold_cmd = (
+            f"python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name {name}_fold_{fold_number} --last_frame {args.last_frame} --layers {args.layers} --saving_model_directory {name_saving_dir}")
         
       
-    #     execute_command(train_fold_cmd)
-    #     copy_config_ini(config_file_path_src = 'ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini', 
-    #                     config_file_path_dst =  os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini'), 
-    #                     model_name = f'{name}_fold_{fold_number}_{args.last_frame}', last_frame=args.last_frame)
+        execute_command(train_fold_cmd)
+        copy_config_ini(config_file_path_src = 'ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_LCM_plot.ini', 
+                        config_file_path_dst =  os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini'), 
+                        model_name = f'{name}_fold_{fold_number}_{args.last_frame}', last_frame=args.last_frame)
         
         
     
-    #   # Test model on each fold
-    # for fold, date_fold in enumerate(sorted(folds_list)):
-    #     fold_number = fold+1
-    #     # find exp folder
-    #     year = date_fold[:4]
-    #     print('\n\nTesting fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
-    #     path_to_year_analyzed_data = os.path.join(analyzed_LCM_folder,year)
-    #     list_matching_folder = find_folders_starting_with(date_fold.replace('-',''), search_root=path_to_year_analyzed_data)
-    #     exp_folder = os.path.join(path_to_year_analyzed_data, list_matching_folder[0])
-    #     print(f'\nReading .pkl and npz from {exp_folder}.')
-    #     test_on_fold_cmd = (
-    #                       f"python ScPARK/phenotype_prediction/test_and_predict/model_test.py {exp_folder} {os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini')}  --saving_model_directory {name_saving_dir}")
+      # Test model on each fold
+    for fold, date_fold in enumerate(sorted(folds_list)):
+        fold_number = fold+1
+        # find exp folder
+        year = date_fold[:4]
+        print('\n\nTesting fold #',fold_number,f'removing {date_fold}, with layers ', args.layers)
+        path_to_year_analyzed_data = os.path.join(analyzed_LCM_folder,year)
+        list_matching_folder = find_folders_starting_with(date_fold.replace('-',''), search_root=path_to_year_analyzed_data)
+        exp_folder = os.path.join(path_to_year_analyzed_data, list_matching_folder[0])
+        print(f'\nReading .pkl and npz from {exp_folder}.')
+        test_on_fold_cmd = (
+                          f"python ScPARK/phenotype_prediction/test_and_predict/model_test.py {exp_folder} {os.path.join(path_saving_folder,f'config_uDIS_plot_fold_{fold_number}.ini')}  --saving_model_directory {name_saving_dir}")
         
-    #     # debug
-    #     root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
+        # debug
+        root_directory = os.path.join(training_dataset_path,'PP_NN_original_dataset')
       
        
-    #     test_pkl = os.path.join(exp_folder, f"dataset_fret_{final_time_frame}.pkl")
-    #     pk = pd.read_pickle(test_pkl)
-    #     print(fold, list(pk.columns))
-    #     execute_command(test_on_fold_cmd)
+        test_pkl = os.path.join(exp_folder, f"dataset_fret_{final_time_frame}.pkl")
+        pk = pd.read_pickle(test_pkl)
+        print(fold, list(pk.columns))
+        execute_command(test_on_fold_cmd)
         
     
     
