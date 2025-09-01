@@ -67,13 +67,19 @@ To train our neural network for a new cell line or a new phenotyping time, pleas
    ```
    If Python 3.10 is not installed, download and install it from the official [Python website](https://www.python.org/downloads/release/python-3100/).
 
+   **If you are on Windows, ensure Git Bash is installed.**
+
    We are using plotly to generate our interactive reports that relies on Kaleido and Google Chrome. **Make sure Google Chrome is up-to-date**.
 
 2. **Clone the repository:**
+   In a Terminal opened in the folder you want to install fateseqNN in, run 
    ```sh
    git clone https://gitlab.inria.fr/jrxlab/fateseqnn.git
    cd fateseqnn
    ```
+
+   **If you are on Windows, always use a Git bash terminal.**
+
 3. **Download database from Zenodo into fateseqnn/Database**
 
 4. **Create a virtual environment and activate it:**
@@ -82,6 +88,12 @@ To train our neural network for a new cell line or a new phenotyping time, pleas
    ```sh
    python -m venv fateseqnn_venv
    source fateseqnn_venv/bin/activate
+   ```
+
+   Windows:
+   ```sh
+   python -m venv fateseqnn_venv
+   source fateseqnn_venv/Scripts/activate
    ```
 
 5. **Upgrade pip:**
