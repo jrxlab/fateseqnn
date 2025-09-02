@@ -63,13 +63,13 @@ To collect this unique type of data, FATE-SEQ combines 3 state-of-the-art single
 
 And follows 4 steps before target validation: 
 
-1. Cell culture & clone selection by long-term LCM after drug exposure to death ligands. 
+1. **Cell culture & clone selection by long-term LCM after drug exposure to death ligands.** 
 
-2. Drug exposure followed by short-term LCM to observe cell response initiation to death ligands. 
+2. **Drug exposure followed by short-term LCM to observe cell response initiation to death ligands.**
 
-3. Prediction of single-cell drug-response phenotype and microdissection.  
+3. **Prediction of single-cell drug-response phenotype and microdissection.** 
 
-4. RNA-sequencing and data analysis (bioinformatics and gene priorization). 
+4. **RNA-sequencing and data analysis (bioinformatics and gene priorization).** 
 
 ![fateseq_pipeline](doc/images/readme_fateseqnn.png)
 
