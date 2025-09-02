@@ -101,11 +101,11 @@ Therefore, FATE-SEQNN can be used in four modes:
 
 * [RNA-seq Analysis and Bioinformatics](#rnaseq-analysis) – step 4 (Not impremented yet). 
 
-In the following document, we will briefly present the architecture and the purpose of each mode along with the key algorithms. Each mode has its own description and quick start/troubleshooting technical sheet. 
+In the following document, we will briefly present the architecture of FATESEQNN and the associated Database, and the purpose of each mode along with the key algorithms. Each mode has its own description and quick start/troubleshooting technical sheet. 
 
 
 # Fateseq Modes
-We describe here all the steps to carry out a long-term live-cell microscopy experiment, when to use GLOW and the input and output you will generate.
+We describe here all the steps to carry out a long-term live-cell microscopy experiment, when to use GLOW and the input and output the pipeline will generate.
 
 ## LCM
 ![glowforlcm](doc/images/GLOWforLCM.png)
