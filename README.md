@@ -23,7 +23,7 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
 
 **Table of Content:**
-* [Fateseq Pipeline](#fateseq-pipeline)
+* [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
 * [Fateseq Modes](#fateseq-modes)
     * [LCM](#lcm)
     * [LCMM](#lcmm)
