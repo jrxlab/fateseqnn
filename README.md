@@ -79,9 +79,9 @@ FATE-SEQNN allows:
 
 * The automatic detection of cellular events from live cell microscopy videos during step 1 and 2 using a U-Net and signal filters (using [cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) algorithm).  
 
-* The signal processing of the fluorescent time-trajectories extracted for each single-cell [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py). 
+* The signal processing of the fluorescent time-trajectories extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
 
-* The reporting of experiments with live-cell imaging, see [README_report.md](README_report.md) during step 1, 2 and 3. 
+* The automated reporting of experiments with live-cell imaging, see [README_report.md](README_report.md) during step 1, 2 and 3. 
 
 * The early prediction of cellular drug response from single-cell fluorescence trajectories by a convolutional neural network and cell ranking (prediction) for step 3. 
 
