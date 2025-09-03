@@ -115,18 +115,9 @@ The following timeline describes all the steps to build a multi-omics database u
 ![fateseq_pipeline_PROTOCOL](doc/images/Fate-seq_PIPELINE.png)
 
 
-The following subsections describe in details each step of an LCM, LCMM and RNQseq data analysis.
+The details of these modes are presented in [README_reports.md](README_reports.md) along with their associated reports.
 
-## LCM
-![glowforlcm](doc/images/GLOWforLCM.png)
 
-## LCMM
-![glowforlcmm](doc/images/GLOWforLCMM.png)
-
-## RNAseq Analysis
-
-## Training Phenotyping Prediction Neural Network
-To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
 
 # Installation Instructions
 
