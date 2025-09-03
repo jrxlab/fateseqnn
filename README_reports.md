@@ -8,7 +8,7 @@ This README presents all reports you can generate with FateSeqNN and the steps t
 * One simple .txt to keep track on the number of cells in your database. 
 
 **Table of contents**
-
+xx
 
 ## After Long-term LCM
 
@@ -128,24 +128,31 @@ python GLOW/identify_best_phenotyping_time_and_feature.py
 ´´´
 
 This is the first tab you´ll see:
+
 ![image_gui_id_best](doc/images/glow_id_best_first_tab.png)
 
 1. Choose or create the saving folder for the report.
+
 ![image_gui_id_repo](doc/images/glow_id_best_create_repo.png).
 
 Once create, you will see the following message appear along with and excel sheet:
+
 ![image_gui_id_repo_create](doc/images/glow_id_best_msg_repo_created.png).
 
-2. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. Don´t forget to save your excel file before clicking ok in the first tab!
+2. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. **Don´t forget to save your excel file before clicking ok in the first tab!**
+
 ![image_gui_id_best_excel](doc/images/glow_id_best_fill_excel.png)
 
 2. Choose the cutoff times you want to compare.
+
 ![image_gui_id_best_excel](doc/images/glow_best-id_cutoff.png)
 
 3. Select the selection features you want to compare.
+
 ![image_gui_id_best_excel](doc/images/glow_id_best_fourth_tab.png)
 
 4. Launch the analysis. You will see the following message appear:
+
 ![image_gui_id_best_excel](doc/images/glow_id_best_succes.png)
 
 5. Open the report. 
