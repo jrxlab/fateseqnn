@@ -1,9 +1,9 @@
 # FATE-SEQ NN Reports and files generated.
 This README presents all reports you can generate with FateSeqNN and the steps to generate them. It includes:
 * One report [after Long-term LCM](#after-long-term-lcm).
+* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method).
 * One report between LCM and microdissection to predict future cell drug response phenotype.
 * One report after microdissection.
-* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method).
 * One .xlsx to combine information on all microdissected cells to be sent for RNA sequencing.
 * One simple .txt to keep track on the number of cells in your database. 
 
@@ -37,10 +37,10 @@ An LCM report has three different types of tabs:
 
 ![glowforlcm](doc/images/GLOWforLCM.png)
 
-In details, 
+In details:
 1. Prepare experiment set-up (see experimental Protocol). Long-term LCMs are usually carried out using 96-well plates. 
 
-2. After a pre-treat period (usually half an hour, to avoid noisy trajectories), launch LCM for 10h (or more). Each position is captured every 3 min and the three channels (POL, CFP, YFP) are saved into a .czi (See Input and Output below). 
+2. After a pre-treat period (usually half an hour, to avoid noisy fluorescent trajectories), launch LCM for 10h (or more). Each position is captured every 3 min and the three channels (POL, CFP, YFP) are saved into a .czi (See Input and Output below). 
 
 3. Use edit_global_metadata.py GUI on Zeiss computer to store experimental information such as Drug used, time of treatment, etc and create metadata.txt.  
 
@@ -124,6 +124,122 @@ You can also decide to retrain the U-Net of cell-events pipeline. To do so, plea
 
 ### Steps of LCMM
 ![glowforlcmm](doc/images/GLOWforLCMM.png)
+In details:
+Once the cell lines are validated, the next step is to perform short term LCM experiments (< 3h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture.  
+
+To select cells for isolation by laser-capture micro-dissection, we use the non-overlapping method presented in Meyer et al, Cell Systems (2020): a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames feature) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells, respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require training using lots of long-term LCM to parametrize the models. 
+
+ 
+
+Steps 
+
+The Short-term LCM and microdissection mode starts as LCCM but shorter: 
+
+Prep experimental set-up (see Protocol). 
+
+Live-cell Microscopy for 90 min.  
+
+Save experiment set-up with EditMetadata GUI. 
+
+Analyse czi images with phenotrack and set-up parameters in config_plot.ini for data analysis with LaunchPipeline GUI to create date_LCMM_CellLine_Clone_DrugEndFramexx.pkl and all the folders per positions with the features extracted by phenotrack and the position/tiff/sequence_annotation.tiff. 
+
+Correct death_time in pkl with EditDeathTime GUI to create date_LCMM_CellLine_Clone_DrugEndFramexx_corrected.pkl. 
+
+Use LaunchMicrodissectionPrediction GUI to 
+
+Create config_microdissection.ini (copy from fateseq/post_processing/report_generation/config_microdissection.ini) and define how many cells you want to predict and which predictive model to use (non_overlapping method or NN). 
+
+Combine all cells FRET trajectories into dataset_fret.pkl (fateseq/post_processing/data_aggregation/read_jsons.py) and dataset.npz (fateseq/post_processing/data_aggregation/json_features_to_npz.py – only useful when using NN predictions) 
+
+Predict cell phenotype (with fateseq/prediction/test/model_predict.py) saved in prediction_name_predictiveNNModel.pkl, 
+
+With fateseq/post_processing/report_generation/microdissection_plot.py: 
+
+Save palm coordinates for each position in date_TimeOfTreatment_Palm_output.txt  
+
+Generate data_TimeOfTreatment_microdissection_plot.html,  
+
+Create date_TimeOfTreatment_microdissection_cell_selection.xlsx (and its .pdf version) with only phenotyped cells.  
+
+Carry laser microdissection.  
+
+Complete date_TimeOfTreatment_microdissection_cell_selection.xlsx with capsule numbers, selected cells during microdissection and comments. 
+
+Generate the date_TimeOfTreatment_microdissection _final_report.pdf final report of the experiment using Create uDIS Report GUI ( ateseq/post_processing/report_generation/ microdissection_report.py). 
+
+Freeze cells in a 96-well plate. 
+
+(Optional) Complete /mnt/nas/10_scRNAseq/CellLine/Clone/Date_NGS_Order-Sheet.xlsx with the description of each cell sent and send the corresponding 96-well plate for sequencing. 
+
+(Troubleshooting) Use fateseq/post_processing/report_generation/troubleshooting_microdissection.py to generate a new troubleshooting_post_microdissection/data_TimeOfTreatment_microdissection_plot.html 
+
+Go to Bioinformatic Mode. 
+
+ 
+
+Input & Output 
+
+Similarly to the LLCM Mode, the pipeline takes as input the czi generated by the Zeiss microscope and stored in mnt/nas/01_Raw_data/YEAR/date_LCMM_CellLine_Clones_Drug/ during LCM along with mnt/nas/01_Raw_data/YEAR/date_LCMM_CellLine_Clones_Drug/metadata.txt, an text file containing all experimental set-up information  and filled when the LCM is launched using the GUI editMetadata installed on the Zeiss computer. 
+
+Several outputs will be generated in mnt/nas/02_Analyzed_data/Image_Analysis/YEAR/date_LCMM_CellLine_Clones_Drug/: 
+
+Two folders describing phenotrack runs (Script folder & Log folder) 
+
+One folder per each position during LCM (Date_LCM_CellLine_Clone_Drug-treat-PositionEndFramexx/), generated by phenotrack and are organized into the same 4 subfolders (csv, tiff, xlsx, json) 
+
+Several additional files: 
+
+See LLCM Mode for details on Metadata.xlsx, Metadata_EndFramexx.xlsx, Config.ini, config_plot.ini, Date_LCM_CellLine_Clone_Drug_corrected.pkl and Date_LCM_CellLine_Clone_Drug.pkl 
+
+Config_microdissection.ini 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/user_interface/launch_microdissection_prediction.py) 
+
+Like config_plot.ini but first two sections [TimeInMinutes] and [Flags] are adapted to short-term LCM along with [SelectionParameters] that has been calibrated during Training Mode (see Parametrize non-overlapping Method section) 
+
+dataset_fret.pkl and dataset.npz 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/post_processing/report_generation/lcmm_post_phenotrackcalling  fateseq/post_processing/data_aggregation/json_features_to_npz) 
+
+Contains the FRET Trajectories and experimental info for all cells in the experiments but also all cells in the database used to train the predictive NN model. 
+
+Predictions_namePredictiveModel.pkl 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/post_processing/prediction/test/model_predict.py) 
+
+Contains FRET trajectories, quantitative features extracted by fateseq/post_processing/analysis/analyze_trajectories.py especially k, slope_max, slope_mean values and predictions made by NN and the non-overlapping method for each cell. It also contains the associated predicted phenotype labels for each each cell for the four types of predictions (Label_NN_confidence if the NN is used, Label_k/Label_slope_max and Label_slope_mean_four_last_frames for the non-overlapping method). 
+
+Date_TimeOfTreatment_Palm_output.txt: 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/post_processing/report_generation/microdissection_plot) 
+
+Contains for each position its center post ring-flip between LCM and microdissection. Palm software is able to read it and retrieve each position on the microscope. 
+
+Date_TimeOfTreatment_microdissection_cell_selection.xlsx 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/post_processing/report_generation/microdissection_plot) 
+
+For each cell predicted Sensitive or Tolerant, unique ID (date_TimeOfTreatment_Position_OriginalCellID), Predicted phenotype (S or T), Predicted response (hi/lo), Well ID of sequencing 96-well plate post microdissection, slope max and slope mean four last frame values, comments post microdissection, global comment on the experiment and FRET trajectory 
+
+Date_TimeOfTreatment_microdissection_plot.html and Date_TimeOfTreatment_microdissection_plot.pdf 
+
+Generated by LaunchMicrodissectionPrediction GUI (fateseq/post_processing/report_generation/microdissection_plot) 
+
+Contains three type of tabs: 
+
+Experiment info extracted from metadata.xlsx 
+
+Date-LCMM-Cell Line with each position in the ring before and after flip, FRET trajectories (red for predicted S, blue for predicted T, grey unpredicted) with and without unpredicted cells and barplots for each predictive method (3 for non-overlapping: k, slope max, slope mean four last frames and 1 for NN) 
+
+Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
+
+This report is interactive and the position, original cell id and predicted phenotype appears when hovering the trajectory or point. 
+
+Date_TimeOfTreatment_microdissection_final_report.pdf (and Date_TimeOfTreatment_microdissection_cell_selection.pdf) 
+
+Generated by Create uDIS Report GUI (calling fateseq/post_processing/report_generation/microdissection_report.py) 
+
+Pdf report with a copy of Date_TimeOfTreatment_microdissection_plot.pdf with experimental info from LCM but also a summary of the info contained in Date_TimeOfTreatment_microdissection_cell_selection.xlsx (also contained in Date_TimeOfTreatment_microdissection_cell_selection.pdf).
 
 
 
@@ -131,7 +247,15 @@ You can also decide to retrain the U-Net of cell-events pipeline. To do so, plea
 
 ## After several LCMM and before RNAseq
 
+Once you microdissected enough cells for a specific cell line/ clone, generate a .xlsx to prepare order sheet to send cell sample to sequencing and analyze RNAseq data once sequenced using prepare_cell_info_before_sequencing.py. 
+
+
+Then fill /mnt/nas/10_scRNAseq/CellLine/Clone/Date_NGS_Order-Sheet.xlsx, an excel sheet sent by GIGA-Genomics Core Facility, our RNA-seq platform that must contain for each each cell its Sample Name (Unique ID in Date_TimeOfTreatment_microdissection_cell_selection.xlsx), the type of sample and its WELL ID OF 96w-PLATE. 
+
+
 ## After RNA sequencing
+Once the cells have been sequenced, we receive the sequencing data. This step is required to analyze the single-cell RNA-seq data to identify genes corresponding to drug-tolerance and drug-sensitivity states in isogenic cancer cells. To do so, we will match the profile of our naive isogenic single-cells with their predicted drug response after treatment by death ligands during ST-LCMM. 
+
 Not implemented yet.
 
 
@@ -139,6 +263,7 @@ Not implemented yet.
 
 
 # Understanding configurations files
+## config_glow.ini
 
 ## config.ini
 
