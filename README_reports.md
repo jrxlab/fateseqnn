@@ -1,13 +1,13 @@
 # FATE-SEQ NN Reports and files generated.
 This README presents all reports you can generate with FateSeqNN and the steps to generate them. It includes:
-* One report after Long-term LCM
-* One report between LCM and microdissection to predict future cell drug response phenotype
-* One report after microdissection
-* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method)
-* One .xlsx to combine information on all microdissected cells to be sent for RNA sequencing
+* One report [after Long-term LCM](#after-long-term-lcm).
+* One report between LCM and microdissection to predict future cell drug response phenotype.
+* One report after microdissection.
+* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method).
+* One .xlsx to combine information on all microdissected cells to be sent for RNA sequencing.
 * One simple .txt to keep track on the number of cells in your database. 
 
-## During Long-term LCM
+## After Long-term LCM
 
 The goal of a long-term LCM is to select which cell clone will be used and their best corresponding experimental conditions. 
 
