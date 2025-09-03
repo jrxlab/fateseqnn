@@ -77,7 +77,7 @@ And follows 4 steps before target validation:
 
 4. **RNA-sequencing and data analysis (bioinformatics and gene priorization).** 
 
-Step 2 to 4. are represented in the following graphical Abstract from Bian et all, 2022, STAR Protocol:
+These steps are represented in the following graphical Abstract from Bian et all, 2022, STAR Protocol:
 
 ![FateseqNN_graphic_abstractBIanSTARProtocol](doc/images/LCMM_from_bian_star_protocol.jpg)
 
