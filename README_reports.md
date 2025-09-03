@@ -14,7 +14,23 @@ The goal of a long-term LCM is to select which cell clone will be used and their
 This validation will indicate if these cell lines are good candidates for Fate-seq NN analysis, and it relies on long term LCM to: (1) Check the C8 activity of the selected clone, (2) Check the existence of a biological threshold by computing the C8 activation rate, (3) Check if the maximum of C8 activation rate is a good predictor of the cell phenotype between 1 and 3 hours. The biological threshold allows, in long term LCM, to separate sensitive and tolerant cells depending on their C8 activation rate. 
 
 ### LCM Report
-
+An LCM report has three different types of tabs:
+* A first tab with Experiment metadata and information on the pipeline parametrization
+* A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The hogher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, we validate a dose-effect and a positive response to TRAIL, we check:
+    * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
+    * Cell count according to phenotype.  **Cell phenotype** can be
+        * **Tolerant** if cell is still alive after phenotyping_time (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)), 
+        * **Sensitive** if cell is dead by phenotyping_time, 
+        * **Discarded** if cells are lost during cell-events-pipeline tracking or if the experimentalist discarded the cell during death-time correction (see Step 6)
+        * **Dividing** if cells have split during experiments. Sister cells have the same trajectories before split. 
+    Each phenotype corresponds to specific death times (Tolerant: Inf, Sensitive: Positive Int indicating frame of death, Discarded: NaN, Dividing: Negative Number indicating dividing frame) attributed to each cell by cell-events pipeline that can be corrected during step 6 using correct_death_time.py GUI.
+    * Cell trajectories colored according to fate and phenotype.
+    * Quantitative features characterizing cell ability to undergo apoptosis in response to TRAIL:
+        * k parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
+        * slope max: maximum of CFP/YFP trajectory derivative.
+        * slope mean: mean derivative of CFP/YFP trajectory computed on the last four frames before time cutoff (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)).
+        * Death time distribution. 
+* A tab per well (or position or drug/cell line according to the layout you chose) summarizing cell counting according to phenotype and fate, cell CFP/YFP trajectories, C8 activation rates (k from C8 phenomenological model and slopes) and death time distribution.
 ### Steps to generate the LCM report and Additional files generated
 
 ![glowforlcm](doc/images/GLOWforLCM.png)
@@ -34,7 +50,7 @@ When the LCM is over:
 
 6. Correct cell death time in .pkl using correct_death_time.py GUI. The goal is to correct any tracking mistakes (wrong death time, wrong fate, etc) done by cell-events-pipeline comparing .pkl information with czi and sequence_annotations.tiff. Use our ImageJ script [open_verif_segmentation_mask_vs_channel.ijm](ScPARK\imageJ_helpers\open_verif_segmentation_mask_vs_channel.ijm) to open both czi and .tiff simultaniously for each position. The corrected pkl will be named date_LCM_CellLine_Clone_DrugEndFramexx_corrected.pkl
 
-7. Create the final html report date_LCM_CellLine_Clone_DrugEndFramexx_corrected.html by using generate_LCM_interactive_report.py GUI. 
+7. Create the final html report date_LCM_CellLine_Clone_DrugEndFramexx_corrected.html by using generate_LCM_interactive_report.py GUI. Do not forget to fill the second tab to set the parameters of the report (colors, signal processing methods, cutoff time to calculate important features), see [Understanding Configuration files](#understanding-configurations-files) for more precision. 
 
 8. (Optional) Once, you carried out several LCMs, use identify_best_phenotyping_time_and_feature.py GUI  to compare different cutoff times, signal processing methods and experimental set-up across several experiments to find best set-up for prediction. You can also decide to train our CNN for phenotyping prediction (see [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md)). Go to SLCMM Mode when experimental conditions for short-term LCM and microdissection are calibrated. 
 
