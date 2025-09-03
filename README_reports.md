@@ -107,10 +107,37 @@ And several additional files:
 
 ## After several LCMs
 After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL. The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
-### Cell Systems, 2020 method
+
+Indeed, to select cells for isolation by laser-capture microdissection, we use the non-overlapping method presented in *Meyer et al, Cell Systems (2020)*: a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames in the code) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require "training" using lots of long-term LCM to parametrize the models, it is why we need to carry out several long-term LCM experiments first. 
+
+### Non-overlapping method, Meyer et al., Cell Systems (2020)
+As we explained above, sensitive cells to TRAIL tend to have a higher CFP/YFP slope than their tolerant cousins. Therefore to predict in advance single-cell response to TRAIL without continuing the LCM experiment after one hour we use the non-overlapping method (after two hours, TRAIL impacts the naive molecular state of cells, preventing us to access the naive cell state): We rank cells according to their slope value (obtained by computing the mean derivative value of the CFP/YFP ratio for the last four time points/frames recoded during short-term LCM), cells with highest slope values are predicted sensitive while cells with lowest values are predicted tolerant. The experimentalist can decide how many top cells can be selected as sensitive for isolation  and how many bottom cells as tolerant (see [Understanding Configuration files](#understanding-configurations-files)).  The second important parameter here is the cutoff time that defines how long must be the short-term LCM before making the phenotype prediction and cell selection for the microdissection. As said before, this cutoff time must be lower than two hours to avoid drug impact of cell naive state but must be large enough to enable an accurate prediction of the future cell phenotype using the  non-overlapping method for at least four sensitive and four tolerant cells. 
+
+To identify this cutoff time and the number of sensitive and tolerant cells that are accurately predicted by our method, you can use identify_best_phenotyping_time_and_feature.py to compare for several LCMs different cutoff times and selection features (k, slope_max (max of CFP/YFP derivative) or slope_mean_four_last_frames).
+
+The report generated looks like this:
+xx
+
+To generate it, run:
+´´´
+source fateseq_venv/bin/activate
+python GLOW/identify_best_phenotyping_time_and_feature.py
+´´´
+
+Then:
+
+1. Choose or create the saving folder for the report and fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder.
+
+2. Choose the cutoff times you want to compare.
+
+3. Select the selection features you want to compare.
+
+4. Launch the analysis.
+
+5. Open the report 
 
 ### Training PP CNN
-You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the FRET threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. 
+You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. 
  
 To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
 
@@ -125,14 +152,11 @@ You can also decide to retrain the U-Net of cell-events pipeline. To do so, plea
 ### Steps of LCMM
 ![glowforlcmm](doc/images/GLOWforLCMM.png)
 In details:
-Once the cell lines are validated, the next step is to perform short term LCM experiments (< 3h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture.  
+Once the cell lines are validated and our models are trained, the next step is to perform short term LCM experiments (< 3h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture.  
 
-To select cells for isolation by laser-capture micro-dissection, we use the non-overlapping method presented in Meyer et al, Cell Systems (2020): a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames feature) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells, respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require training using lots of long-term LCM to parametrize the models. 
+
 
  
-
-Steps 
-
 The Short-term LCM and microdissection mode starts as LCCM but shorter: 
 
 Prep experimental set-up (see Protocol). 
