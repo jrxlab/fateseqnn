@@ -55,7 +55,7 @@ Overall, Fate-seq aimed at:
 
 * The construction of a consistent multi-omic database organized as follow:
 
-![fateseq_database](doc/images/Fate-seq_database.png)
+![fateseq_database](doc/images/FATESEQNNDatabase.png)
 
  
 
