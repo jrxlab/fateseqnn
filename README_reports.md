@@ -15,7 +15,7 @@ This validation will indicate if these cell lines are good candidates for Fate-s
 
 ### LCM Report
 An LCM report has three different types of tabs:
-* A first tab with Experiment metadata and information on the pipeline parametrization
+* A first tab with Experiment metadata and information on the pipeline parametrization.
 * A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The hogher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, we validate a dose-effect and a positive response to TRAIL, we check:
     * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
     * Cell count according to phenotype.  **Cell phenotype** can be
@@ -31,6 +31,8 @@ An LCM report has three different types of tabs:
         * slope mean: mean derivative of CFP/YFP trajectory computed on the last four frames before time cutoff (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)).
         * Death time distribution. 
 * A tab per well (or position or drug/cell line according to the layout you chose) summarizing cell counting according to phenotype and fate, cell CFP/YFP trajectories, C8 activation rates (k from C8 phenomenological model and slopes) and death time distribution.
+
+
 ### Steps to generate the LCM report and Additional files generated
 
 ![glowforlcm](doc/images/GLOWforLCM.png)
