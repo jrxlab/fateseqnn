@@ -145,12 +145,25 @@ Once create, you will see the following message appear along with and excel shee
 4. Launch the analysis. You will see the following message appear:
 ![image_gui_id_best_excel](doc/images/glow_id_best_succes.png)
 
-5. Open the report 
+5. Open the report. 
 
 ### Training PP CNN
-You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. 
- 
+You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
+
 To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
+
+
+To compare the CNN accuracy with the non-overlapping method, at the end of the CNN training, the user can generate a comparative report between the four models (with CNN, with non-overlapping method using k, slope_max and slope_mean_four_last_frames) tested on data from a specific LCM experiment that was not included in the training dataset.
+
+**Important**: As a CNN classify each cell as tolerant or sensitive (we did not implemented a Ambiguous/Unpredicted third class), the method is different from the non-overlapping method. Sensitive cells selected for isolation with this method are cells that have been classified sensitive by the CNN with the highest confidence score (confidence_NN feature), same for cells predicted tolerant. Therefore, cells selected for microdissection as sensitive get the highest confidence score, cells selected as tolerant get confidence_NN close to 0 and Ambiguous/Unpredicted cells have confidence_NN=-1 while sensitive cells selected by the non-overlapping method have the highest values of the feature, selected tolerant cells have the lowest and all cells in between are classified as Ambiguous/Unpredicted. 
+
+Here is the kind of report you can expect. Each column is a selection method, top row represent the corresponding feature value while bottow row represent CFP/YFP cell trajectories according to the predicted phenotype: blue tolerant cells succesfully predicted tolerant (or true tolerant), red for true sensitive, purple for false tolerant (true sensitive cells predicted tolerant) and yellow for false sensitive, grey indicates ambiguous/non predicted cells.
+
+![id_best_p_time](doc/images/id_best_phenotyping_time_report.png)
+
+The complete example report is available [here](doc\file_examples\training_phenotype_prediction_NN\predictions_Training_PP_NN_fold_13_17.html).
+ 
+
 
 You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
 ## During and after LCMM
