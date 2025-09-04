@@ -24,11 +24,11 @@ FATE-SEQNN allows:
 
 In details, FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to
-   *  record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
+   * record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
    * launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster using **launch_cell_events_pipeline.py**. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
  Additional tools allow users to:
-   * manually correct cell death time (**correct_death_time.py**).
-   * generate html interactive reports with custom options for long-term live-cell microscopy (**generate_LCM_interactive_report.py**) and live-cell microscopy followed by microdissection (**generate_LCM2uDIS_outputs.py** and **generate_LCMM_report.py**)
+   * manually correct cell death time identified by cell-events pipeline (**correct_death_time.py**).
+   * generate html interactive reports with custom options for long-term live-cell microscopy (**generate_LCM_interactive_report.py**) and live-cell microscopy followed by microdissection (**generate_LCM2uDIS_outputs.py** and **generate_LCMM_report.py**).
    * find the best experimental set-up for your cell line by comparing multiple LCMs (**identify_best_phenotyping_time_and_feature.py**). 
    * combine multiple LCMM data into a unique excel sheet to prepare cell samples for RNA sequencing (**prepare_cell_infp_before_sequencing.py**).
    * generate a pkl containing metadata and a specific time-series feature extracted by cell-events pipeline and saved in a .json (such as the area or cell entropy) for all cells from an experiments (**launch_read_jsons.py**).
