@@ -23,13 +23,21 @@ FATE-SEQNN allows:
 ![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
 
 In details, FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
-* [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
- Additional tools allow users to manually correct cell death time, generate html interactive reports with custom options for long-term live-cell microscopy (LCM) and live-cell microscopy followed by microdissection (LCMM), but also find the best experimental set-up for your cell line by comparing multiple LCMs. Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets.
-  **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
+* [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to
+   *  record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
+   * launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster using **launch_cell_events_pipeline.py**. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
+ Additional tools allow users to:
+   * manually correct cell death time (**correct_death_time.py**).
+   * generate html interactive reports with custom options for long-term live-cell microscopy (**generate_LCM_interactive_report.py**) and live-cell microscopy followed by microdissection (**generate_LCM2uDIS_outputs.py** and **generate_LCMM_report.py**)
+   * find the best experimental set-up for your cell line by comparing multiple LCMs (**identify_best_phenotyping_time_and_feature.py**). 
+   * combine multiple LCMM data into a unique excel sheet to prepare cell samples for RNA sequencing (**prepare_cell_infp_before_sequencing.py**).
+   * generate a pkl containing metadata and a specific time-series feature extracted by cell-events pipeline and saved in a .json (such as the area or cell entropy) for all cells from an experiments (**launch_read_jsons.py**).
+
+Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
+
 * [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** contains all the Python scripts called by GLOW to generate the reports presented in the corresponding protocol, including reports for LCM and LCMM. We also added all R scripts to analyze the final single-cell RNAseq data, ImageJ script (in Java-based Python 2 dialect) to speed-up image analysis and death time correction, and scripts to automatically count cells in the database. See [ScPARK README](ScPARK/README.md) for more details.  ScPARK is organized in 6 components:
 
-     * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
-cell death within the same live-cell experiment, operating on time-lapse movies
+     * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and cell death within the same live-cell experiment, operating on time-lapse movies
 to perform cell segmentation, tracking, and feature extraction. **It has to be installed from a different Gitlab repository** 
 (see [Installation Instructions](#installation-instructions)).
      * [imageJ_helpers](imageJ_helpers/README.md) contains all the helpers for ImageJ.
