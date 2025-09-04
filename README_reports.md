@@ -159,7 +159,7 @@ Once create, you will see the following message appear along with and excel shee
 
 ![image_gui_id_repo_create](doc/images/glow_id_best_msg_repo_created.png).
 
-2. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. **Don´t forget to save your excel file before clicking ok in the first tab!**
+2. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. `Date` column is the date the LCMM experiment you want to compare has been carried out, `Well` allows to define which well in this experiment to consider, `Rename` column is optional but is useful to define a shorter name to refer to this experiment in the report, if left empty the experiment will be named like the corresponding folder in `02_Analyzed_data` but this name can be quite long, `Pickle` column is useful if you do not want to use the pickle with the highest number of "_corrected" (coded by default) but another one. **Don´t forget to save your excel file before clicking ok in the first tab!**
 
 ![image_gui_id_best_excel](doc/images/glow_id_best_fill_excel.png)
 
