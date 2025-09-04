@@ -58,7 +58,7 @@ When the LCM is over:
 
 7. Create the final html report `{date}_LCM_{CellLine_Clone_DrugEndFrame}xx_corrected.html` by using **generate_LCM_interactive_report.py** GUI. Do not forget to fill the second tab to set the parameters of the report (colors, signal processing methods, cutoff time to calculate important features), see [Understanding Configuration files](#understanding-configurations-files) for more precision. 
 
-8. (Optional) Once, you carried out several LCMs, use **identify_best_phenotyping_time_and_feature.py** GUI  to compare different cutoff times, signal processing methods and experimental set-up across several experiments to find best set-up for prediction. You can also decide to train our CNN for phenotyping prediction (see [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md)). Go to SLCMM Mode when experimental conditions for short-term LCM and microdissection are calibrated. 
+8. (Optional) Once, you carried out several LCMs, use **identify_best_phenotyping_time_and_feature.py** GUI  to compare different cutoff times, signal processing methods and experimental set-up across several experiments to find best set-up for prediction. You can also decide to train our CNN for phenotyping prediction (see [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md)). Go to [After several LCMs](#after-several-lcms) when experimental conditions for short-term LCM and microdissection are determined. 
 
 **Input & Output**
 
@@ -179,7 +179,7 @@ The complete example report is available [here](doc\file_examples\training_pheno
 You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
 
 
-## During and after LCMM
+## Short-term LCM and Microdissection (LCMM)
 Once the cell lines are validated and our models are trained, the next step is to perform short term LCM experiments (< 2h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture.  
 
 
