@@ -28,12 +28,6 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
 
 **Table of Content:**
 * [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
-* [Fateseq Modes](#fateseq-modes)
-    * [LCM](#lcm)
-    * [LCMM](#lcmm)
-    * [RNAseq Analysis](#rnaseq_analysis)
-    * [Training Phenotyping Prediction Neural Network](#training-phenotyping_prediction-neural-network)
-
 * [Installation Instructions](#installation-instructions)
 
 Most scripts will display their usage when run with the `-h` flag, e.g.:
