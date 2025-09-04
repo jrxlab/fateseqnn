@@ -2,7 +2,23 @@
 
 **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
 
- **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6).  **This README contains an introduction to FateSeq, its connexions with FateSeqNN and  installation instructions**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN using our graphical user interfaces (GUIs). [GLOW](GLOW/README.md) (that contains all Python script to launch our GUIs) and [ScPARK](ScPARK/README.md) (contains all backend scripts) have their own README in each corresponding folder.
+ **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. 
+
+FATE-SEQNN allows: 
+
+* The **automatic detection of cellular events from live cell microscopy videos** using a U-Net and signal filters (using [cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) algorithm).  
+
+* The **signal processing of the fluorescent time-trajectories** extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
+
+* The **automated reporting of experiments with live-cell imaging**, see [README_report.md](README_report.md) during step 1, 2 and 3. 
+
+* The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) for step 3. 
+
+* The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)). 	 
+
+* The **access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers** but also the possibility to build your own database using our Python pipeline. 
+
+**This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN using our graphical user interfaces (GUIs). [GLOW](GLOW/README.md) (that contains all Python script to launch our GUIs) and [ScPARK](ScPARK/README.md) (contains all backend scripts) have their own README in each corresponding folder.
 
 ![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
 
@@ -43,13 +59,13 @@ To better understand these mechanisms, we developed FATE-SEQ, a cutting-edge sin
 
 Overall, Fate-seq aimed at: 
 
-* A better assessment of therapeutic efficacy thanks to single-cell observation of cell populations, considering all the heterogeneity of response (division, quiescence, type of cell death, etc.) to the drug observed, which is not possible with the pharmacological indicators currently used. 
+* A **better assessment of therapeutic efficacy** thanks to single-cell observation of cell populations, considering all the heterogeneity of response (division, quiescence, type of cell death, etc.) to the drug observed, which is not possible with the pharmacological indicators currently used. 
 
-* A unique molecular profiling of each cell's innate state of sensitivity to the drug, to characterize the non-genetic tolerance of cells, and not a drug-induced state or a new genetic mutation obtained after thousands of divisions, by comparing treated and untreated populations as practiced by the pharmaceutical industry today. 
+* A **unique molecular profiling of each cell's innate state of sensitivity to the drug**, to characterize the non-genetic tolerance of cells, and not a drug-induced state or a new genetic mutation obtained after thousands of divisions, by comparing treated and untreated populations as practiced by the pharmaceutical industry today. 
 
-* The rational and rapid identification of molecular targets for therapeutic combination strategies at the earliest stages of pre-clinical drug development, rather than at the clinical stage, to propose more effective treatments and reduce the attrition rate of molecules in oncology by avoiding the time-consuming, ineffective, and costly empirical tests still employed by the pharmaceutical industry. 
+* The **rational identification of molecular targets for therapeutic combination strategies** at the earliest stages of pre-clinical drug development, rather than at the clinical stage, to propose more effective treatments and reduce the attrition rate of molecules in oncology by avoiding the time-consuming, ineffective, and costly empirical tests still employed by the pharmaceutical industry. 
 
-* The construction of a consistent multi-omic database organized as follow:
+* The construction of a **consistent multi-omic database** organized as follow (see [README_reports.md](README_reports.md) for the description of each file):
 
 ![fateseq_database](doc/images/FATESEQNNDatabase.png)
 
@@ -57,11 +73,11 @@ Overall, Fate-seq aimed at:
 
 To collect this unique type of data, FATE-SEQ combines 3 state-of-the-art single-cell technologies:  
 
-* Live-cell imaging (LCM) and determination of cellular drug response. 
+* **Live-cell imaging (LCM)** and determination of cellular drug response. 
 
-* Isolation of predicted tolerant cells from predicted sensitive cells by laser microdissection.  
+* Isolation of predicted tolerant cells from predicted sensitive cells by **laser-capture microdissection**.  
 
-* Single-cell RNA sequencing profiling. 
+* **Single-cell RNA sequencing** profiling. 
 
 And follows 4 steps before target validation: 
 
@@ -77,23 +93,6 @@ These steps are represented in the following graphical Abstract from Bian et all
 
 ![FateseqNN_graphic_abstractBIanSTARProtocol](doc/images/LCMM_from_bian_star_protocol.jpg)
 
-To increase the throughput of the platform and for better reproducibility, we developed its computational aspect called FATE-SEQNN. 
-
-FATE-SEQNN allows: 
-
-* The automatic detection of cellular events from live cell microscopy videos during step 1 and 2 using a U-Net and signal filters (using [cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) algorithm).  
-
-* The signal processing of the fluorescent time-trajectories extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
-
-* The automated reporting of experiments with live-cell imaging, see [README_report.md](README_report.md) during step 1, 2 and 3. 
-
-* The early prediction of cellular drug response from single-cell fluorescence trajectories by a convolutional neural network and cell ranking (prediction) for step 3. 
-
-* The identification of differentially expressed genes between predicted tolerant & sensitive cells and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)). 	 
-
-* The access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers but also the possibility to build your own database using our Python pipeline. 
-
-FATE-SEQNN comes with different GUI (see [GLOW](GLOW/README.md)) to facilitate its use by biologists, experiment reporting & troubleshooting. 
 
 Therefore, FATE-SEQNN can be used in four modes: 
 
@@ -101,12 +100,10 @@ Therefore, FATE-SEQNN can be used in four modes:
 
 * [Short-term LCM and microdissection (LCMM)](#lcmm) - step 2 and 3  
 
-* Training ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) - step 1 
+* Training ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) -  between step 1 and step 2.
 
 * [RNA-seq Analysis and Bioinformatics](#rnaseq-analysis) – step 4 (Not impremented yet). 
 
-
-# Fateseq Modes
 The following timeline describes all the steps to build a multi-omics database using FateSeq and FateSeqNN:
 ![fateseq_pipeline_PROTOCOL](doc/images/Fate-seq_PIPELINE.png)
 
