@@ -2,7 +2,7 @@
 
 **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
 
- **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. It is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
+ **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. 
 
 FATE-SEQNN allows: 
 
@@ -18,11 +18,11 @@ FATE-SEQNN allows:
 
 * The **access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers** but also the possibility to build your own database using our Python pipeline. 
 
-**This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN using our graphical user interfaces (GUIs). [GLOW](GLOW/README.md) (that contains all Python script to launch our GUIs) and [ScPARK](ScPARK/README.md) (contains all backend scripts) have their own README in each corresponding folder.
+**This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN using our graphical user interfaces (GUIs). [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
 ![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
 
-FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
+In details, FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to record metadata and launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
  Additional tools allow users to manually correct cell death time, generate html interactive reports with custom options for long-term live-cell microscopy (LCM) and live-cell microscopy followed by microdissection (LCMM), but also find the best experimental set-up for your cell line by comparing multiple LCMs. Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets.
   **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal.**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
@@ -96,13 +96,13 @@ These steps are represented in the following graphical Abstract from Bian et all
 
 Therefore, FATE-SEQNN can be used in four modes: 
 
-* [Long-term LCM (LCM)](#lcm) - step 1 
+* **Long-term LCM (LCM)** - step 1 
 
-* [Short-term LCM and microdissection (LCMM)](#lcmm) - step 2 and 3  
+* **Short-term LCM and microdissection (LCMM)** - step 2 and 3  
 
-* Training ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) -  between step 1 and step 2.
+* **Training** ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) -  between step 1 and step 2.
 
-* [RNA-seq Analysis and Bioinformatics](#rnaseq-analysis) – step 4 (Not impremented yet). 
+* **RNA-seq Analysis and Bioinformatics** – step 4 (Not impremented yet). 
 
 The following timeline describes all the steps to build a multi-omics database using FateSeq and FateSeqNN:
 ![fateseq_pipeline_PROTOCOL](doc/images/Fate-seq_PIPELINE.png)
