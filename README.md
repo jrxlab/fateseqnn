@@ -133,8 +133,6 @@ The details of these modes are presented in [README_reports.md](README_reports.m
    cd fateseqnn
    ```
 
-   **If you are on Windows, always use a Git bash terminal.**
-
 3. **Download database from Zenodo into fateseqnn/Database**
 
 4. **Create a virtual environment and activate it:**
