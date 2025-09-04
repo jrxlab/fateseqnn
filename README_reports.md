@@ -1,14 +1,33 @@
 # FATE-SEQ NN Reports and files generated.
 This README presents all reports you can generate with FateSeqNN and the steps to generate them. It includes:
 * One report [Long-term LCM](#long-term-lcm).
-* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method).
-* One report between LCM and microdissection to predict future cell drug response phenotype.
-* One report after microdissection.
-* One .xlsx to combine information on all microdissected cells to be sent for RNA sequencing.
-* One simple .txt to keep track on the number of cells in your database. 
+* Two reports to identify the best phenotyping time and phenotype prediction method (between CNN and non-overlapping method) generated [after several LCMs](#after-several-lcms).
+* One report [between LCM and microdissection](#) to predict future cell drug response phenotype.
+* One report [after LCM and microdissection (LCMM)](#report-after-lcmm).
+* One [`{CellLine_CellClone}_{date}_{time}_cell_info.xlsx`](#after-several-lcmm-and-before-rnaseq) to combine information on all microdissected cells to be sent for RNA sequencing.
+* One simple [`cell_count.txt`](#total-cell-counter) to keep track on the number of cells in your database. 
 
 **Table of contents**
-xx
+* Long-term LCM
+    * LCM Report
+    * Steps to generate the LCM report and Additional files generated
+* After several LCMs
+    * Non-overlapping method, Meyer et al., Cell Systems (2020)
+    * Training Phenotyping Prediction CNN (PP NN)
+* Short-term LCM and Microdissection (LCMM)
+    * Report between Short-term LCM and microdissection
+    * Report After LCMM
+    * Steps of LCMM
+* After several LCMM and before RNAseq
+* After RNA sequencing
+* Total Cell Counter
+* Understanding configurations files
+    * config_glow.ini
+
+    * config.ini
+
+    * config_LCM.ini and config_uDIS.ini
+
 
 ## Long-term LCM
 
@@ -158,7 +177,7 @@ Once create, you will see the following message appear along with and excel shee
 
 5. Open the report. 
 
-### Training PP CNN
+### Training Phenotyping Prediction CNN (PP NN)
 You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
 
 To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
