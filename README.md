@@ -3,7 +3,7 @@
 **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
 
  **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. 
- 
+
 
 ![fateseqnn_ga](doc/images/FateseqNN_GA.png)
 
@@ -14,11 +14,11 @@ FATE-SEQNN allows:
 
 * The **signal processing of the fluorescent time-trajectories** extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
 
-* The **automated reporting of experiments with live-cell imaging**, see [README_report.md](README_report.md) during step 1, 2 and 3. 
+* The **automated reporting of experiments with live-cell imaging**, see [README_report.md](README_report.md) during step 1, 2, 3, 4 and 5. 
 
-* The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) for step 3. 
+* The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) in step 4. 
 
-* The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)). 	 
+* The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)) in step 7. 	 
 
 * The **access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers** but also the possibility to build your own database using our Python pipeline. 
 
