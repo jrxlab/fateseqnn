@@ -90,7 +90,7 @@ To collect this unique type of data, FATE-SEQ combines 3 state-of-the-art single
 
 * **Single-cell RNA sequencing** profiling. 
 
-And follows 4 steps before target validation: 
+And follows 4 experimental steps before target validation: 
 
 1. **Cell culture & clone selection by long-term LCM after drug exposure to death ligands.** 
 
@@ -99,11 +99,6 @@ And follows 4 steps before target validation:
 3. **Prediction of single-cell drug-response phenotype and microdissection.** 
 
 4. **RNA-sequencing and data analysis (bioinformatics and gene priorization).** 
-
-These steps are represented in the following graphical Abstract from Bian et all, 2022, STAR Protocol:
-
-![FateseqNN_graphic_abstractBIanSTARProtocol](doc/images/LCMM_from_bian_star_protocol.jpg)
-
 
 Therefore, FATE-SEQNN can be used in four modes: 
 
