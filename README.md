@@ -178,7 +178,9 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
 
  
 
-11. **Validate microdissection set-up:**
+11. (Optionnal) **Validate microdissection set-up:**
+
+You can also test your microdissection set-up following our protocol (not implemented yet).
 
 ## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
