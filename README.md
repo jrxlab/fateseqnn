@@ -4,7 +4,9 @@
 
  **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.  A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN and instructions to use our graphical user interfaces (GUIs). 
 
-![fateseqnn_ga](doc/images/FateseqNN_GA.png)
+
+
+![fateseqnn_ga](GLOW/doc/images/FateseqNN_GA.png)
 
 
 FATE-SEQNN allows: 
@@ -21,10 +23,9 @@ FATE-SEQNN allows:
 
 * The **access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers** but also the possibility to build your own database using our Python pipeline. 
 
-**This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
 
-In details, FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
+In details, FateSeq NN consists of 2  major components ([doc](GLOW/doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to
    * record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
    * launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster using **launch_cell_events_pipeline.py**. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
@@ -51,7 +52,9 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
 
 Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
 
-![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
+![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png)
+
+ **This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
 
 **Table of Content:**
@@ -79,7 +82,7 @@ Overall, Fate-seq aimed at:
 
 * The construction of a **consistent multi-omic database** organized as follow (see [README_reports.md](README_reports.md) for the description of each file):
 
-![fateseq_database](doc/images/FATESEQNNDatabase.png)
+![fateseq_database](GLOW/doc/images/FATESEQNNDatabase.png)
 
 
 FATE-SEQNN can be used in four modes: 
@@ -162,7 +165,7 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
  * Open GLOW/config_glow.ini.
  * Fill all the sections to match your computational but also lab set-up.
  
- ![config_glow_annotated](doc/annotated_config_files/config_glow_annotated.png){width=600px}
+ ![config_glow_annotated](GLOW/doc/annotated_config_files/config_glow_annotated.png){width=600px}
  
 
 10. **Test the installation:**
