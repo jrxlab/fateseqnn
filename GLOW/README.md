@@ -18,20 +18,12 @@ users to select options both for the signal processing of the FRET ratios and co
 
 In the following document, you will find how to configurate all these GUI, how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are connected to ScPARK scripts and how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes).
 
-**Table of Content**
+
 ## 📘 Table of Contents
 
 - [GLOW: Graphical User Interface for Live-cell Observation Workflow](#glow-graphical-user-interface-for-live-cell-observation-workflow)
 - [Description](#description)
 - [Configuration](#configuration)
-  - [Global configuration](#global-configuration)
-  - [Configuration of cell-events-pipeline](#configuration-of-cell-events-pipeline)
-    - [Cell Events Detection](#cell-events-detection)
-    - [Cell Events Correction](#cell-events-correction)
-    - [Cell Events Export](#cell-events-export)
-  - [Configuration of fluorescent signal processing during report generation](#configuration-of-fluorescent-signal-processing-during-report-generation)
-    - [Fluorescent Signal Processing](#fluorescent-signal-processing)
-    - [Fluorescent Signal Export](#fluorescent-signal-export)
 - [Database organisation](#database-organisation)
 - [Usa of each GUI](#usa-of-each-gui)
   - [edit_global_metadata.py and edit_metadata_per_well.py](#edit_global_metadatapy-and-edit_metadata_per_wellpy)
