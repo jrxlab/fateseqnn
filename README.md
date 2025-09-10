@@ -2,7 +2,7 @@
 
 **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
 
- **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.  A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN and instructions to use our graphical user interfaces (GUIs). 
+ **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.  A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN and instructions to use our graphical user interfaces (GUIs). 
 
 ![fateseqnn_ga](doc/images/FateseqNN_GA.png)
 
@@ -36,8 +36,6 @@ In details, FateSeq NN consists of 2  major components ([doc](doc/) only contain
    * combine multiple LCMM data into a unique excel sheet to prepare cell samples for RNA sequencing (**prepare_cell_infp_before_sequencing.py**).
    * generate a pkl containing metadata and a specific time-series feature extracted by cell-events pipeline and saved in a .json (such as the area or cell entropy) for all cells from an experiments (**launch_read_jsons.py**).
 
-Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
-
 * [ScPARK](ScPARK/README.md): **Single-cell Phenotyping and Automated Report Kit** contains all the Python scripts called by GLOW to generate the reports presented in the corresponding protocol, including reports for LCM and LCMM. We also added all R scripts to analyze the final single-cell RNAseq data, ImageJ script (in Java-based Python 2 dialect) to speed-up image analysis and death time correction, and scripts to automatically count cells in the database. See [ScPARK README](ScPARK/README.md) for more details.  ScPARK is organized in 6 components:
 
      * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and cell death within the same live-cell experiment, operating on time-lapse movies
@@ -52,6 +50,9 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
      * [tests](ScPARK/tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
+
+Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
+
 
 **Table of Content:**
 * [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
