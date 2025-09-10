@@ -24,8 +24,6 @@ FATE-SEQNN allows:
 **This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
 
-![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
-
 In details, FateSeq NN consists of 2  major components ([doc](doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to
    * record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
@@ -52,6 +50,8 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
 
 Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
+
+![FateseqNNArchitecture.png](doc/images/FateseqNNArchitecture.png)
 
 
 **Table of Content:**
