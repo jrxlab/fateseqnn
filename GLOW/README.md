@@ -35,13 +35,14 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 
 
  ## Database organisation
-Our database is organisez in three main folders.
+Our database is organized in three main folders.
 1. **01_Raw_data**, organized per year and date of experiment that contains all .czi saved during LCM by Zeiss microscope.
-2. 02_Analyzed_data, split into **
-3. 03_RNAseq_data
+2. 02_Analyzed_data, split into:
+    * **Image_Analysis**, organized per year and date of experiment that contains all the output from FateSeqNN pipeline.
+    * **Training_PP_NN**, contaning all necessary files to train our Convolutional Neural Network to predict cell phenotype between short-term LCM and microdissection (see corresponding [README](ScPARK/phenotype_prediction/README.md)).
+3. **03_RNAseq_data**, organized per cell batch sent for RNA sequencing, usually one batch correspond to one clone of a specific Cell Line with 96 cells (one cell per cap in a 96-well plate).
 
-
-
+![fateseqNN_DATABASE](GLOW/doc/images/FATESEQNNDatabase.png)
 
 ## Usa of each GUI
 ### edit_global_metadata.py and edit_metadata_per_well.py
