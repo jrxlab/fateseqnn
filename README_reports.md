@@ -58,7 +58,7 @@ An LCM report has three different types of tabs:
 ### Steps to generate the LCM report and Additional files generated
 The following graphic summarizes all the steps of an LCM experiment.
 
-![glowforlcm](GLOW/docimages/GLOWforLCM.png)
+![glowforlcm](GLOW/doc/images/GLOWforLCM.png)
 
 In details:
 1. Prepare experiment set-up (see experimental Protocol). Long-term LCMs are usually carried out using 96-well plates. 
@@ -149,31 +149,31 @@ python GLOW/identify_best_phenotyping_time_and_feature.py
 
 This is the first tab you´ll see:
 
-![image_gui_id_best](GLOW/docimages/glow_id_best_first_tab.png)
+![image_gui_id_best](GLOW/doc/images/glow_id_best_first_tab.png)
 
 1. Choose or create the saving folder for the report.
 
-![image_gui_id_repo](GLOW/docimages/glow_id_best_create_repo.png).
+![image_gui_id_repo](GLOW/doc/images/glow_id_best_create_repo.png).
 
 Once create, you will see the following message appear along with and excel sheet:
 
-![image_gui_id_repo_create](GLOW/docimages/glow_id_best_msg_repo_created.png).
+![image_gui_id_repo_create](GLOW/doc/images/glow_id_best_msg_repo_created.png).
 
 2. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. `Date` column is the date the LCMM experiment you want to compare has been carried out, `Well` allows to define which well in this experiment to consider, `Rename` column is optional but is useful to define a shorter name to refer to this experiment in the report, if left empty the experiment will be named like the corresponding folder in `02_Analyzed_data` but this name can be quite long, `Specific Pickle` column is useful if you do not want to use the pickle with the highest number of "_corrected" (coded by default) but another one. Examples are written by default in the excel, delete them and replace them with your own experiment dates. **Don´t forget to save your excel file before clicking ok in the first tab!**
 
-![image_gui_id_best_excel](GLOW/docimages/glow_id_best_fill_excel.png)
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_fill_excel.png)
 
 2. Choose the cutoff times you want to compare.
 
-![image_gui_id_best_excel](GLOW/docimages/glow_best-id_cutoff.png)
+![image_gui_id_best_excel](GLOW/doc/images/glow_best-id_cutoff.png)
 
 3. Select the selection features you want to compare.
 
-![image_gui_id_best_excel](GLOW/docimages/glow_id_best_fourth_tab.png)
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_fourth_tab.png)
 
 4. Launch the analysis. You will see the following message appear:
 
-![image_gui_id_best_excel](GLOW/docimages/glow_id_best_succes.png)
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_succes.png)
 
 5. Open the report. 
 
@@ -189,7 +189,7 @@ To compare the CNN accuracy with the non-overlapping method, at the end of the C
 
 Here is the kind of report you can expect. Each column is a selection method, top row represent the corresponding feature value while bottow row represent CFP/YFP cell trajectories according to the predicted phenotype: blue tolerant cells succesfully predicted tolerant (or true tolerant), red for true sensitive, purple for false tolerant (true sensitive cells predicted tolerant) and yellow for false sensitive, grey indicates ambiguous/non predicted cells.
 
-![id_best_p_time](GLOW/docimages/id_best_phenotyping_time_report.png)
+![id_best_p_time](GLOW/doc/images/id_best_phenotyping_time_report.png)
 
 The complete example report is available [here](doc\file_examples\training_phenotype_prediction_NN\predictions_Training_PP_NN_fold_13_17.html).
  
@@ -219,7 +219,7 @@ This report contains three type of tabs:
 
 
 ### Steps of LCMM
-![glowforlcmm](GLOW/docimages/GLOWforLCMM.png)
+![glowforlcmm](GLOW/doc/images/GLOWforLCMM.png)
 The Short-term LCM and microdissection mode starts as LCCM but shorter: 
 
 1. Prep experimental set-up (see Protocol). 
