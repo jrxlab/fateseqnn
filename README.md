@@ -54,7 +54,8 @@ Overall, the **global objective is to build a homogeneous single-cell multi-omic
 
  **This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
-:warning: In our lab, we use two computers, one attached to the microscope and a powerful second one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. You can use a unique computer with the operatin system of your choice but the entire pipeline is designed for Linux and SLURM.
+> [!IMPORTANT]
+ In our lab, we use two computers, one attached to the microscope and a powerful second one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. You can use a unique computer with the operatin system of your choice but the entire pipeline is designed for Linux and SLURM.
 
 **Table of Content:**
 * [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
