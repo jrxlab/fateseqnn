@@ -2,9 +2,7 @@
 
 **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
 
- **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.  A entire [README](README_reports.md) is dedicated to the presentation of all the reports you can generate with Fate-SeqNN and instructions to use our graphical user interfaces (GUIs). 
-
-
+ **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports. **[GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN.**  
 
 ![fateseqnn_ga](GLOW/doc/images/FateseqNN_GA.png)
 
@@ -15,7 +13,7 @@ FATE-SEQNN allows:
 
 * The **signal processing of the fluorescent time-trajectories** extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
 
-* The **automated reporting of experiments with live-cell imaging**, see [README_report.md](README_report.md) during step 1, 2, 3, 4 and 5. 
+* The **automated reporting of experiments with live-cell imaging**  during step 1, 2, 3, 4 and 5. 
 
 * The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) in step 4. 
 
@@ -25,7 +23,7 @@ FATE-SEQNN allows:
 
 
 
-In details, FateSeq NN consists of 2  major components ([doc](GLOW/doc/) only contains images for documentation and report templates):
+In details, FateSeq NN consists in 2 major components ([doc](GLOW/doc/) only contains images for documentation and report templates):
 * [GLOW](GLOW/README.md): **GUI for Live-cell Observation Workflow** contains all the scripts corresponding to our graphical user interfaces (GUI). These GUIs enable biologists to
    * record metadata (**edit_global_metadata.py** and **edit_metadata_per_well.py**).
    * launch [Cell-events pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) in parallel on a SLURM cluster using **launch_cell_events_pipeline.py**. Cell-events pipeline is a workflow to automatically track cells over time and identify their death and division time for a specific position recorded by our microscope during LCM.
@@ -80,10 +78,7 @@ Overall, Fate-seq aimed at:
 
 * The **rational identification of molecular targets for therapeutic combination strategies** at the earliest stages of pre-clinical drug development, rather than at the clinical stage, to propose more effective treatments and reduce the attrition rate of molecules in oncology by avoiding the time-consuming, ineffective, and costly empirical tests still employed by the pharmaceutical industry. 
 
-* The construction of a **consistent multi-omic database** organized as follow (see [README_reports.md](README_reports.md) for the description of each file):
-
-![fateseq_database](GLOW/doc/images/FATESEQNNDatabase.png)
-
+* The construction of a **consistent multi-omic database** organized as follow (see [GLOW/README.md](GLOW/README.md) for the description of the database architecture).
 
 FATE-SEQNN can be used in four modes: 
 
@@ -96,7 +91,7 @@ FATE-SEQNN can be used in four modes:
 * **RNA-seq Analysis and Bioinformatics**. identify differentially expressed genes (Step 7) (Not impremented yet). 
 
 
-The details of these modes are presented in [README_reports.md](README_reports.md) along with their associated reports.
+The details of these modes are presented in [GLOW/README.md](GLOW/README.md) along with their associated reports.
 
 
 
