@@ -35,3 +35,9 @@ volcano plots, and boxplots.
  * [tests](tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
+
+
+## Configuration files
+### Configuration of cell-events-pipeline
+
+### Configuration of fluorescent signal processing during report generation
