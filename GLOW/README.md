@@ -129,6 +129,25 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Use of generate_LCM_interactive_report.py
 #### Input of generate_LCM_interactive_report.py
 #### Output of generate_LCM_interactive_report.py
+
+#### Understand a long-term LCM report
+An LCM report has three different types of tabs:
+* A first tab with Experiment metadata and information on the pipeline parametrization.
+* A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The higher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, to validate a dose-effect and a positive response to TRAIL, we check:
+    * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
+    * Cell count according to phenotype.  **Cell phenotype** can be
+        * **Tolerant** if cell is still alive after phenotyping_time (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)), 
+        * **Sensitive** if cell is dead by phenotyping_time, 
+        * **Discarded** if cells are lost during cell-events-pipeline tracking or if the experimentalist discarded the cell during death-time correction (see Step 6)
+        * **Dividing** if cells have split during experiments. Sister cells have the same trajectories before split. 
+    Each phenotype corresponds to specific death times (Tolerant: Inf, Sensitive: Positive Int indicating frame of death, Discarded: NaN, Dividing: Negative Number indicating dividing frame) attributed to each cell by cell-events pipeline that can be corrected during step 6 using correct_death_time.py GUI.
+    * Cell trajectories colored according to fate and phenotype.
+    * Quantitative features characterizing cell ability to undergo apoptosis in response to TRAIL:
+        * k parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
+        * slope max: maximum of CFP/YFP trajectory derivative.
+        * slope mean: mean derivative of CFP/YFP trajectory computed on the last four frames before time cutoff (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)).
+        * Death time distribution. 
+* A tab per well (or position or drug/cell line according to the layout you chose) summarizing cell counting according to phenotype and fate, cell CFP/YFP trajectories, C8 activation rates (k from C8 phenomenological model and slopes) and death time distribution.
 #### Connexion of generate_LCM_interactive_report.py with ScPARK scripts
 
 
@@ -137,6 +156,19 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Use of generate_LCM2uDIS_outputs.py
 #### Input of generate_LCM2uDIS_outputs.py
 #### Output of generate_LCM2uDIS_outputs.py
+#### Understanding a microdissection_plot html report
+Between Short-Term LCM and microdissection, FateseqNN calculates each position new coordinates after flipping the frame slide and generates a `{date_TimeOfTreatment}_Palm_output.txt` to save and load these coordinates into Palm software to carry out microdissection. FateseqNN also predicts cell future drug response using our CNN or the non-overlapping method and generate a report called `{Date_TimeOfTreatment}_microdissection_plot.html`
+
+This report contains three type of tabs: 
+
+    * Experiment info extracted from metadata.xlsx. 
+
+    * Date-LCMM-Cell Line with each position in the frame slide before and after flip, FRET trajectories (red for predicted S, blue for predicted T, grey unpredicted) with and without unpredicted cells and barplots for each predictive method (3 for non-overlapping: k, slope max, slope mean four last frames and 1 for NN) .
+
+    * Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
+
+**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software 
+
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
 
 
@@ -145,6 +177,7 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Use of generate_LCMM_report.py
 #### Input of generate_LCMM_report.py
 #### Output of generate_LCMM_report.py
+#### Understanding a LCMM report
 #### Connexion of generate_LCMM_report.py with ScPARK scripts
 
 
@@ -160,6 +193,44 @@ corrections, be sure to delete intermediary files and rename the final version s
 ### identify_best_phenotyping_time_and_feature.py
 ---
 #### Use of identify_best_phenotyping_time_and_feature.py
+
+1. Open a terminal in FateseqNN folder and run:
+´´´
+source fateseq_venv/bin/activate
+python GLOW/identify_best_phenotyping_time_and_feature.py
+´´´
+
+This is the first tab you´ll see:
+
+![image_gui_id_best](GLOW/doc/images/glow_id_best_first_tab.png)
+
+2. Choose or create the saving folder for the report.
+
+![image_gui_id_repo](GLOW/doc/images/glow_id_best_create_repo.png).
+
+Once create, you will see the following message appear along with and excel sheet:
+
+![image_gui_id_repo_create](GLOW/doc/images/glow_id_best_msg_repo_created.png).
+
+3. Fill the excel sheet with LCMs dates you want to compare. The algorithm will find the corrected pkl for each corresponding folder. `Date` column is the date the LCMM experiment you want to compare has been carried out, `Well` allows to define which well in this experiment to consider, `Rename` column is optional but is useful to define a shorter name to refer to this experiment in the report, if left empty the experiment will be named like the corresponding folder in `02_Analyzed_data` but this name can be quite long, `Specific Pickle` column is useful if you do not want to use the pickle with the highest number of "_corrected" (coded by default) but another one. Examples are written by default in the excel, delete them and replace them with your own experiment dates. **Don´t forget to save your excel file before clicking ok in the first tab!**
+
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_fill_excel.png)
+
+4. Choose the cutoff times you want to compare.
+
+![image_gui_id_best_excel](GLOW/doc/images/glow_best-id_cutoff.png)
+
+5. Select the selection features you want to compare.
+
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_fourth_tab.png)
+
+6. Launch the analysis. You will see the following message appear:
+
+![image_gui_id_best_excel](GLOW/doc/images/glow_id_best_succes.png)
+
+7. The report is saved in the saving folder defined in step 2.
+
+
 #### Input of identify_best_phenotyping_time_and_feature.py
 #### Output of identify_best_phenotyping_time_and_feature.py
 #### Connexion of identify_best_phenotyping_time_and_feature.py
@@ -176,12 +247,116 @@ ___
 
 ## Use GLOW during FateSeq
 ### For long-term LCM
+The goal of a long-term LCM is to select which cell clone will be used and their best corresponding experimental conditions. 
+
+This validation will indicate if these cell lines are good candidates for Fate-seq NN analysis, and it relies on long term LCM to: (1) Check the C8 activity of the selected clone, (2) Check the existence of a biological threshold by computing the C8 activation rate, (3) Check if the maximum of C8 activation rate is a good predictor of the cell phenotype between 1 and 3 hours. The biological threshold allows, in long term LCM, to separate sensitive and tolerant cells depending on their C8 activation rate. 
+
+In details:
+1. Prepare experiment set-up (see experimental Protocol). Long-term LCMs are usually carried out using 96-well plates. 
+
+2. After a pre-treat period (usually half an hour, to avoid noisy fluorescent trajectories), launch LCM for 10h (or more). Each position is captured every 3 min and the three channels (POL, CFP, YFP) are saved into a .czi (See Input and Output below). 
+
+3. Use **edit_global_metadata.py** GUI on Zeiss computer to store experimental information such as Drug used, time of treatment, etc and create metadata.txt.  
+
+When the LCM is over: 
+
+4. Go to cluster and use **edit_metadata_per_well.py** GUI to create metadata.xlsx, completing each well information. 
+
+5. Use **launch_cell_events_pipeline.py** GUI to run cell-events-pipeline, our image analysis pipeline for automatic cell segmentation and cell events detection. Cell-events-pipeline must be trained before (see corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads)). The parameters for cell-events pipeline must be defined in the second tab of the GUI and will be saved in config.ini.  launch_cell_events_pipeline.py script creates several outputs described below but the most important ones are `{date}_LCM_{CellLine_Clone_Drug}EndFramexx.pkl` - that contains the death time, experimental information and FRET trajectory for each cell tracked during the analysis of LCM images - and the `sequence_annotation.tiff` for each position. Sequence annotation is the segmentation mask superposed with the original id of each cell generated by cell-events-pipeline. Each position has its sequence_annotation.tiff that contains all the frames recorded during the experiment. XX indicates the last frame analyzed by cell-events-pipeline, saved in config.ini.
+
+6. Correct cell death time in .pkl using **correct_death_time.py** GUI. The goal is to correct any tracking mistakes (wrong death time, wrong fate, etc) done by cell-events-pipeline comparing .pkl information with czi and sequence_annotations.tiff. Use our ImageJ script [open_verif_segmentation_mask_vs_channel.ijm](ScPARK\imageJ_helpers\open_verif_segmentation_mask_vs_channel.ijm) to open both czi and .tiff simultaniously for each position. The corrected pkl will be named `{date}_LCM_{CellLine_Clone_Drug}EndFramexx_corrected.pkl`.
+
+7. Create the final html report `{date}_LCM_{CellLine_Clone_DrugEndFrame}xx_corrected.html` by using **generate_LCM_interactive_report.py** GUI. Do not forget to fill the second tab to set the parameters of the report (colors, signal processing methods, cutoff time to calculate important features), see [Understanding Configuration files](#understanding-configurations-files) for more precision. 
+
+8. (Optional) Once, you carried out several LCMs, use **identify_best_phenotyping_time_and_feature.py** GUI  to compare different cutoff times, signal processing methods and experimental set-up across several experiments to find best set-up for prediction. You can also decide to train our CNN for phenotyping prediction (see [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md)). Go to [After several LCMs](#after-several-lcms) when experimental conditions for short-term LCM and microdissection are determined. 
+
+In graphic summary:
+![glowforlcm](GLOW/doc/images/GLOWforLCM.png)
 
 
 ### To identify phenotyping window, train our phenotype prediction mathods and select the prediction method you want to use
+After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL. The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
+
+Indeed, to select cells for isolation by laser-capture microdissection, we use the non-overlapping method presented in *Meyer et al, Cell Systems (2020)*: a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames in the code) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require "training" using lots of long-term LCM to parametrize the models, it is why we need to carry out several long-term LCM experiments first. 
+
+#### Non-overlapping method, Meyer et al., Cell Systems (2020)
+As we explained above, sensitive cells to TRAIL tend to have a higher CFP/YFP slope than their tolerant cousins. Therefore to predict in advance single-cell response to TRAIL without continuing the LCM experiment after one hour we use the non-overlapping method (after two hours, TRAIL impacts the naive molecular state of cells, preventing us to access the naive cell state): We rank cells according to their slope value (obtained by computing the mean derivative value of the CFP/YFP ratio for the last four time points/frames recoded during short-term LCM), cells with highest slope values are predicted sensitive while cells with lowest values are predicted tolerant. The experimentalist can decide how many top cells can be selected as sensitive for isolation  and how many bottom cells as tolerant (see [Understanding Configuration files](#understanding-configurations-files)).  The second important parameter here is the cutoff time that defines how long must be the short-term LCM before making the phenotype prediction and cell selection for the microdissection. As said before, this cutoff time must be lower than two hours to avoid drug impact of cell naive state but must be large enough to enable an accurate prediction of the future cell phenotype using the  non-overlapping method for at least four sensitive and four tolerant cells. 
+
+To identify this cutoff time and the number of sensitive and tolerant cells that are accurately predicted by our method, you can use **identify_best_phenotyping_time_and_feature.py** to compare for several LCMs different cutoff times and selection features (k, slope_max (max of CFP/YFP derivative) or slope_mean_four_last_frames).
+
+#### Training Phenotyping Prediction CNN (PP NN)
+You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
+
+To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
+
+
+To compare the CNN accuracy with the non-overlapping method, at the end of the CNN training, the user can generate a comparative report between the four models (with CNN, with non-overlapping method using k, slope_max and slope_mean_four_last_frames) tested on data from a specific LCM experiment that was not included in the training dataset.
+
+**Important**: As a CNN classify each cell as tolerant or sensitive (we did not implemented a Ambiguous/Unpredicted third class), the method is different from the non-overlapping method. Sensitive cells selected for isolation with this method are cells that have been classified sensitive by the CNN with the highest confidence score (confidence_NN feature), same for cells predicted tolerant. Therefore, cells selected for microdissection as sensitive get the highest confidence score, cells selected as tolerant get confidence_NN close to 0 and Ambiguous/Unpredicted cells have confidence_NN=-1 while sensitive cells selected by the non-overlapping method have the highest values of the feature, selected tolerant cells have the lowest and all cells in between are classified as Ambiguous/Unpredicted. 
+
+Here is the kind of report you can expect. Each column is a selection method, top row represent the corresponding feature value while bottow row represent CFP/YFP cell trajectories according to the predicted phenotype: blue tolerant cells succesfully predicted tolerant (or true tolerant), red for true sensitive, purple for false tolerant (true sensitive cells predicted tolerant) and yellow for false sensitive, grey indicates ambiguous/non predicted cells.
+
+![id_best_p_time](GLOW/doc/images/id_best_phenotyping_time_report.png)
+
+The complete example report is available [here](doc\file_examples\training_phenotype_prediction_NN\predictions_Training_PP_NN_fold_13_17.html).
+ 
+
+
+You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
 
 ### For short-term LCM and microdissection
+A Short-term LCM and microdissection starts as Long-term LCM but is shorter: 
+
+1. Prep experimental set-up (see Protocol). 
+
+2. Live-cell Microscopy for 90 min.  
+
+3. Save experiment set-up with **edit_global_metadata.py** and **edit_metadata_per_well.py** GUIs.
+
+4. Analyse czi images with cell-events-pipeline and set-up parameters in `config.ini` for data analysis with **launch_cell_events_pipeline.py** GUI to create `{date}_LCMM_{CellLine_Clone_Drug}EndFramexx.pkl` and all the folders per positions with the features extracted by cell-events pipeline `sequence_annotation.tiff`. 
+
+5. Correct death_time in pkl with **correct_death_time.py** GUI to create `{date}_LCMM_{CellLine_Clone_Drug}EndFramexx_corrected.pkl`. 
+
+6. Use **generate_LCM2uDIS_outputs.py** GUI that runs ScPARK/post_raw_data_processing/report_generation/LCMM_reports/interactive_LCM2uDIS_outputs.py to:
+
+    * Create `config_uDIS_plot.ini` (copied from ScPARK/post_raw_data_processing/report_generation/LCMM_reports/config_files_template/config_uDIS_plot.ini) and define how many cells you want to predict and which predictive model to use (non_overlapping method or NN), see [Understanding Configuration files](#understanding-configurations-files). 
+
+    * Combine all cells FRET trajectories into `dataset_fret_{last_phenotyping_frame}.pkl` (ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py) and `dataset_{last_phenotyping_frame}.npz` (ScPARK/post_raw_data_processing/data_aggregation/json_features_to_npz.py – only useful when using NN predictions) 
+
+    * Predict cell phenotype (with ScPARK/phenotype_prediction/test_and_predict/model_predict.py) saved in `prediction_{name_predictiveNNModel}_{last_frame}.pkl `
+
+    * Use ScPARK/post_raw_data_processing/report_generation/LCMM_reports/LCM2uDIS_plot.py to: 
+
+        * Save palm coordinates for each position in `{date_TimeOfTreatment}_Palm_output.txt` to find acquired position during LCM after flipping the frame to carry out microdissection: The frame slide filmed during short-LCM is flipped before microdissection to allow laser capture, changing each position coordinates between LCM and microdissection.
+
+        * Generate `{date_TimeOfTreatment}_microdissection_plot.html`, the report necessary to sort selected cells and decide which one should be microdissected.
+
+        * Create `{date_TimeOfTreatment}_microdissection_cell_selection.xlsx` (and its .pdf version) an excel file with only cells selected (predicted tolerant or sensitive o nly) for microdissection to fill after microdissection to save cell information before sequencing.
+
+7. Carry laser microdissection.  
+
+8. Fill in `{date_TimeOfTreatment}_microdissection_cell_selection.xlsx` with capsule numbers, selected cells during microdissection and comments. 
+
+9. Generate `{date_TimeOfTreatment}_microdissection _final_report.pdf` final report of the experiment using **generate_LCMM_report.py** GUI. 
+
+10. Freeze cells in a 96-well plate. 
+
+11. (Optional) Prepare summary excel sheet with information of each cell sent for sequencing with **prepare_cell_info_before_sequencing.py** GUI, see [After several LCMM and before RNAseq](#after-several-lcmm-and-before-rnaseq). 
+
+![glowforlcmm](GLOW/doc/images/GLOWforLCMM.png)
+
+## After several LCMM and before RNAseq
+
+Once you microdissected enough cells for a specific cell line/ clone, generate a .xlsx to prepare order sheet to send cell sample to sequencing and analyze RNAseq data once sequenced using **prepare_cell_info_before_sequencing.py**. 
+
+
+Then fill `/path/to/database/10_scRNAseq/CellLine/Clone/Date_NGS_Order-Sheet.xlsx`, an excel sheet sent by GIGA-Genomics Core Facility, our RNA-seq platform that must contain for each each cell its Sample Name (Unique ID in `Date_TimeOfTreatment_microdissection_cell_selection.xlsx`), the type of sample and its WELL ID OF 96w-PLATE. 
 
 
 ### After RNA sequencing
+Once the cells have been sequenced, we receive the sequencing data. This step is required to analyze the single-cell RNA-seq data to identify genes corresponding to drug-tolerance and drug-sensitivity states in isogenic cancer cells. To do so, we will match the profile of our naive isogenic single-cells with their predicted drug response after treatment by death ligands during ST-LCMM. 
+
+
 Not implemented yet.
+
+### Aditional tool: Total Cell Counter
