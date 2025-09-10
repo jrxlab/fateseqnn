@@ -48,6 +48,9 @@ All files are described in the following document.
 
 ## Usa of each GUI
 ### edit_global_metadata.py and edit_metadata_per_well.py
+---
+
+#### Use of edit_global_metadata.py and edit_matadata_per_well.py
 The  edit global metadata script is installed on the computer connected to the microscope and allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition). A file "metadata.txt" is
 saved; this should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. After acquisition, the metadata.txt file should be copied over along with the czi files (split by scene).
@@ -78,14 +81,19 @@ After all fields are properly filled in, click "Save". If everything is properly
 create a new folder under the directory $Database/02_Analysed_data/Image_analysis/ with the same name as the CZI folder name. Beneath that directory, the file
 metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
 ![Save message with folder](GLOW/doc/images/save_message.png)
-#### Use of edit_global_metadata.py and edit_matadata_per_well.py
+
+
+
+
+
 #### Input of edit_global_metadata.py
 #### Output of edit_global_metadata.py and edit_matadata_per_well.py
 
----
 
 
 ### launch_cell_events_pipeline.py
+---
+
 The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script runs off the previously created metadata.xlsx file. You can also manually create it, or edit a
 previously created one if, for example, you don't want to run on all the czi files.
 
@@ -97,9 +105,10 @@ rename the top folder and then launch the pipeline, rather than launching the pi
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
----
+
 
 ### correct_death_time.py
+---
 This simple user interface loads the data frame stored in a pickle (pkl) file and allows the user to modify the death time of the cell.
 
 A death time of `inf` indicates no death; a death time of `nan` indicates an invalid cell that we no longer want to use. Otherwise the death time
@@ -112,47 +121,53 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Use of correct_death_time.py
 #### Input of correct_death_time.py
 #### Output of correct_death_time.py
----
+
 
 
 ###  generate_LCM_interactive_report.py
+---
 #### Use of generate_LCM_interactive_report.py
 #### Input of generate_LCM_interactive_report.py
 #### Output of generate_LCM_interactive_report.py
 #### Connexion of generate_LCM_interactive_report.py with ScPARK scripts
----
+
 
 ### generate_LCM2uDIS_outputs.py
+---
 #### Use of generate_LCM2uDIS_outputs.py
 #### Input of generate_LCM2uDIS_outputs.py
 #### Output of generate_LCM2uDIS_outputs.py
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
----
+
 
 ### generate_LCMM_report.py
+---
 #### Use of generate_LCMM_report.py
 #### Input of generate_LCMM_report.py
 #### Output of generate_LCMM_report.py
 #### Connexion of generate_LCMM_report.py with ScPARK scripts
----
+
 
 ### launch_read_jsons.py
+---
 #### Use of launch_cell_events_pipeline.py
 #### Input of launch_cell_events_pipeline.py
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
----
+
 
 ### identify_best_phenotyping_time_and_feature.py
+---
 #### Use of identify_best_phenotyping_time_and_feature.py
 #### Input of identify_best_phenotyping_time_and_feature.py
 #### Output of identify_best_phenotyping_time_and_feature.py
 #### Connexion of identify_best_phenotyping_time_and_feature.py
 
-___
+
 
 ### prepare_cell_info_before_sequencing.py
+___
 #### Use of prepare_cell_info_before_sequencing.py
 #### Input of prepare_cell_info_before_sequencing.py
 #### Output of prepare_cell_info_before_sequencing.py
