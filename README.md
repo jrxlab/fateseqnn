@@ -168,7 +168,7 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
  * Open GLOW/config_glow.ini.
  * Fill all the sections to match your computational but also lab set-up.
  
- ![config_glow_annotated](GLOW/doc/annotated_config_files/config_glow_annotated.png){width=600px}
+ ![config_glow_annotated](GLOW/doc/images/config_glow_annotated.png){width=600px}
  
 
 10. **Test the installation:**
