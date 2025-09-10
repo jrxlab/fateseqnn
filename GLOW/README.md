@@ -117,45 +117,58 @@ All files are described in the following document.
 ### edit_global_metadata.py and edit_metadata_per_well.py
 ---
 **Edit_global_metadata.py** should be installed on the computer connected to the microscope. This script allows the scientist to
-enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.p**
+enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.py**  should be run on the cluster to save metadata per experimental well such as drug used, cell line and corresponding clone, control well, etc. The output path structure is assumed to be `path/to/Database/02-Analyzed_data/Image_analysis/YEAR`.
 #### Use of edit_global_metadata.py and edit_matadata_per_well.py
- A file "metadata.txt" is
-saved; this should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. After acquisition, the metadata.txt file should be copied over along with the czi files (split by scene).
+Run the following command on the microscope computer to launch **edit_global_metadata.py**:
+´´´
+python GLOW/edit_global_metadata.py
+´´´
 
-The script "edit_metadata_per_well.py" should be run on the cluster. The output path structure is assumed to be /Database/02-Analyzed_data/Image_analysis/2024.
+Go to cluster, open a terminal in FateseqNN folder and run:
+´´´
+source fateseq_venv/bin/activate
+python GLOW/edit_metadata_per_well.py
+´´´
 
-After launching "edit_metadata_per_well", click "Open Folder" and choose a folder containing the ".czi" files (Probably in Database/01_Raw_data if you follow our database organization). Unix will not normally show the files when you're trying
-to open a folder, so be sure to click far enough down so that you're within the folder. ![Opening folder on Unix](GLOW/doc/images/open_folder_unix.png)
 
-After selecting the folder, it might take a few seconds for the interface to load. This is because it's reading the .czi
-files to obtain the metadata. The text entry fields are then enabled. ![Edit metadata without metadata.txt](GLOW/doc/images/edit_metadata1.png)
+After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
+to open a folder, so be sure to click far enough down so that you're within the folder.
+
+![Opening folder on Unix](GLOW/doc/images/open_folder_unix.png)
+
+After selecting the folder, it might take a few seconds for the interface to load. This is because it's reading the .czi files to obtain the metadata. The text entry fields are then enabled. 
+
+![Edit metadata without metadata.txt](GLOW/doc/images/edit_metadata1.png)
 
 If the metadata.txt file exists in that folder
-(created by the above global metadata script, or manually) the upper fields will be automatically filled with that
-information.  ![Edit metadata with metadata.txt](GLOW/doc/images/edit_metadata2.png) In either case, these can be edited and there's no
-restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
+(created by **edit_global_metadata.py** script, or manually) the upper fields will be automatically filled with that information. 
 
-The user must then fill out all the information per well by double clicking on the row in the table. This will bring up
-a new window. ![Edit well metadata window](GLOW/doc/images/edit_metadata_well.png)
+![Edit metadata with metadata.txt](GLOW/doc/images/edit_metadata2.png)
+
+In either case, these can be edited and there is no restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
+
+The user must then fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
+
+![Edit well metadata window](GLOW/doc/images/edit_metadata_well.png)
 
 
 The "Control Well" should be the well containing the sample you wish to use for normalizing the treatment signal. If there are additional treatments or doses to add, you can do so via the "Add additional treatment..." button.
 For now this will only be stored as metadata in the metadata.xlsx file and not used for plot generation.
+
 ![Edit metadata filled out](GLOW/doc/images/edit_metadata3.png)
 
 
-After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically
-create a new folder under the directory $Database/02_Analysed_data/Image_analysis/ with the same name as the CZI folder name. Beneath that directory, the file
-metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
+After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically create a new folder under the directory `path_to_analyzed_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) with the same name as the CZI folder name. Beneath that directory, the file metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
+
 ![Save message with folder](GLOW/doc/images/save_message.png)
 
+#### Input of edit_global_metadata.py and edit_matadata_per_well.py
+**edit_global_metadata.py** does not ask for any input, only the saving directory that should have created when your set-up LCM on the Zen software.
 
+**edit_metadata_per_well.py** takes as input the metadata.txt generated by **edit_global_metadata.py** that should be saved in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/`.
 
-
-
-#### Input of edit_global_metadata.py
 #### Output of edit_global_metadata.py and edit_matadata_per_well.py
-
+* `metadata.txt`: generated by **edit_global_matadata.py** and saved in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/`. 
 
 
 ### launch_cell_events_pipeline.py

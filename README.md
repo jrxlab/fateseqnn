@@ -8,7 +8,7 @@
 > **[GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN.**  [ScPARK/README.md](ScPARK/README.md) conatins the descriptions of the main algorithms behind FateseqNN and the corresponding configurations files generated before calling the algorithm.
 
 > [!IMPORTANT]
-> In our lab, we use two computers, one attached to our Zeiss microscope where **Zen** (Zeiss software for LCM) and **Palm** (Zeiss software for microdissection) are installed, and a second one more powerful that we call **cluster**, with multiple CPUs and a GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**.
+> In our lab, we use two computers, one attached to our Zeiss microscope where **Zen** (Zeiss software for LCM) and **Palm** (Zeiss software for microdissection) are installed, and a second one more powerful that we call **cluster**, with multiple CPUs and a GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**. This pipeline is installed on our cluster, only  [GLOW/edit_global_metadata.py]( GLOW/edit_global_metadata.py) is installed on the microscope computer.
 
 
 ![fateseqnn_ga](GLOW/doc/images/FateseqNN_GA.png)
