@@ -19,6 +19,75 @@ users to select options both for the signal processing of the FRET ratios and co
 In the following document, you will find how to configurate all these GUI, how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are connected to ScPARK scripts and how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes).
 
 **Table of Content**
+## 📘 Table of Contents
+
+- [GLOW: Graphical User Interface for Live-cell Observation Workflow](#glow-graphical-user-interface-for-live-cell-observation-workflow)
+- [Description](#description)
+- [Configuration](#configuration)
+  - [Global configuration](#global-configuration)
+  - [Configuration of cell-events-pipeline](#configuration-of-cell-events-pipeline)
+    - [Cell Events Detection](#cell-events-detection)
+    - [Cell Events Correction](#cell-events-correction)
+    - [Cell Events Export](#cell-events-export)
+  - [Configuration of fluorescent signal processing during report generation](#configuration-of-fluorescent-signal-processing-during-report-generation)
+    - [Fluorescent Signal Processing](#fluorescent-signal-processing)
+    - [Fluorescent Signal Export](#fluorescent-signal-export)
+- [Database organisation](#database-organisation)
+- [Usa of each GUI](#usa-of-each-gui)
+  - [edit_global_metadata.py and edit_metadata_per_well.py](#edit_global_metadatapy-and-edit_metadata_per_wellpy)
+    - [Use](#use-of-edit_global_metadatapy-and-edit_matadata_per_wellpy)
+    - [Input](#input-of-edit_global_metadatapy)
+    - [Output](#output-of-edit_global_metadatapy-and-edit_matadata_per_wellpy)
+  - [launch_cell_events_pipeline.py](#launch_cell_events_pipelinepy)
+    - [Inputy](#input-of-launch_cell_events_pipelinepy)
+    - [Output](#output-of-launch_cell_events_pipelinepy)
+    - [Connexion with ScPARK scripts](#connexion-of-launch_cell_events_pipelinepy-with-scpark-scripts)
+  - [correct_death_time.py](#correct_death_timepy)
+    - [Use](#use-of-correct_death_timepy)
+    - [Input](#input-of-correct_death_timepy)
+    - [Output](#output-of-correct_death_timepy)
+  - [generate_LCM_interactive_report.py](#generate_lcm_interactive_reportpy)
+    - [Use ](#use-of-generate_lcm_interactive_reportpy)
+    - [Input](#input-of-generate_lcm_interactive_reportpy)
+    - [Output](#output-of-generate_lcm_interactive_reportpy)
+    - [Understand a long-term LCM report](#understand-a-long-term-lcm-report)
+    - [Connexion with ScPARK scripts](#connexion-of-generate_lcm_interactive_reportpy-with-scpark-scripts)
+  - [generate_LCM2uDIS_outputs.py](#generate_lcm2udis_outputspy)
+    - [Use](#use-of-generate-lcm2udis-outputspy)
+    - [Input](#input-of-generate-lcm2udis-outputspy)
+    - [Output](#output-of-generate-lcm2udis-outputspy)
+    - [Understanding a microdissection_plot html report](#understanding-a-microdissection_plot-html-report)
+    - [Connexion with ScPARK scripts](#connexion-of-generate-lcm2udis-outputspy-with-scpark-scripts)
+  - [generate_LCMM_report.py](#generate_lcmm_reportpy)
+    - [Use](#use-of-generate-lcmm-reportpy)
+    - [Inputy](#input-of-generate-lcmm-reportpy)
+    - [Output](#output-of-generate-lcmm-reportpy)
+    - [Understanding a LCMM report](#understanding-a-lcmm-report)
+    - [Connexion with ScPARK scripts](#connexion-of-generate-lcmm-reportpy-with-scpark-scripts)
+  - [launch_read_jsons.py](#launch_read_jsonspy)
+    - [Use](#use-of-launch_read_jsonspy)
+    - [Input](#input-of-launch_read_jsonspy)
+    - [Output](#output-of-launch_read_jsonspy)
+    - [Connexion with ScPARK scripts](#connexion-of-launch_read_jsonspy-with-scpark-scripts)
+  - [identify_best_phenotyping_time_and_feature.py](#identify_best_phenotyping_time_and_featurepy)
+    - [Use](#use-of-identify-best-phenotyping-time-and-featurepy)
+    - [Input](#input-of-identify-best-phenotyping-time-and-featurepy)
+    - [Output](#output-of-identify-best-phenotyping-time-and-featurepy)
+    - [Connexion with ScPARK scripts](#connexion-of-identify-best-phenotyping-time-and-featurepy-with-scpark-scripts)
+  - [prepare_cell_info_before_sequencing.py](#prepare_cell_info_before_sequencingpy)
+    - [Use](#use-of-prepare-cell-info-before-sequencingpy)
+    - [Input](#input-of-prepare-cell-info-before-sequencingpy)
+    - [Outputy](#output-of-prepare-cell-info-before-sequencingpy)
+    - [Connexion with ScPARK scripts](#connexion-of-prepare-cell-info-before-sequencingpyy-with-scpark-scripts)
+- [Use GLOW during FateSeq](#use-glow-during-fateseq)
+  - [For long-term LCM](#for-long-term-lcm)
+  - [To identify phenotyping window, train our phenotype prediction mathods and select the prediction method you want to use](#to-identify-phenotyping-window-train-our-phenotype-prediction-mathods-and-select-the-prediction-method-you-want-to-use)
+    - [Non-overlapping method, Meyer et al., Cell Systems (2020)](#non-overlapping-method-meyer-et-al-cell-systems-2020)
+    - [Training Phenotyping Prediction CNN (PP NN)](#training-phenotyping-prediction-cnn-pp-nn)
+  - [For short-term LCM and microdissection](#for-short-term-lcm-and-microdissection)
+- [After several LCMM and before RNAseq](#after-several-lcmm-and-before-rnaseq)
+  - [After RNA sequencing](#after-rna-sequencing)
+- [Aditional tool: Total Cell Counter](#aditional-tool-total-cell-counter)
 
 
 
@@ -46,7 +115,7 @@ All files are described in the following document.
 
 ![fateseqNN_DATABASE](GLOW/doc/images/FATESEQNNDatabase.png)
 
-## Usa of each GUI
+## Use of each GUI
 ### edit_global_metadata.py and edit_metadata_per_well.py
 ---
 
@@ -183,10 +252,10 @@ This report contains three type of tabs:
 
 ### launch_read_jsons.py
 ---
-#### Use of launch_cell_events_pipeline.py
-#### Input of launch_cell_events_pipeline.py
-#### Output of launch_cell_events_pipeline.py
-#### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
+#### Use of launch_read_jsons.py
+#### Input of launch_read_jsons.py
+#### Output of launch_read_jsons.py
+#### Connexion of launch_read_jsons.py with ScPARK scripts
 
 
 
@@ -233,7 +302,9 @@ Once create, you will see the following message appear along with and excel shee
 
 #### Input of identify_best_phenotyping_time_and_feature.py
 #### Output of identify_best_phenotyping_time_and_feature.py
-#### Connexion of identify_best_phenotyping_time_and_feature.py
+
+#### Understanding a phenotype prediction time and feature comparative html report
+#### Connexion of identify_best_phenotyping_time_and_feature.py with ScPARK scripts
 
 
 
