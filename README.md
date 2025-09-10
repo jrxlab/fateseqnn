@@ -80,38 +80,16 @@ Overall, Fate-seq aimed at:
 
 ![fateseq_database](doc/images/FATESEQNNDatabase.png)
 
- 
 
-To collect this unique type of data, FATE-SEQ combines 3 state-of-the-art single-cell technologies:  
+FATE-SEQNN can be used in four modes: 
 
-* **Live-cell imaging (LCM)** and determination of cellular drug response. 
+* **Long-term LCM (LCM)**: to generate a report after long-term LCM (Step 2).
 
-* Isolation of predicted tolerant cells from predicted sensitive cells by **laser-capture microdissection**.  
+* **Short-term LCM and microdissection (LCMM)**: to predict single-cell response after a short-term LCM (Step 4) and generates a summary report after the microdissection (Step 5).
 
-* **Single-cell RNA sequencing** profiling. 
+* **Training** ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) (Step 3).
 
-And follows 4 experimental steps before target validation: 
-
-1. **Cell culture & clone selection by long-term LCM after drug exposure to death ligands.** 
-
-2. **Drug exposure followed by short-term LCM to observe cell response initiation to death ligands.**
-
-3. **Prediction of single-cell drug-response phenotype and microdissection.** 
-
-4. **RNA-sequencing and data analysis (bioinformatics and gene priorization).** 
-
-Therefore, FATE-SEQNN can be used in four modes: 
-
-* **Long-term LCM (LCM)** - step 1 
-
-* **Short-term LCM and microdissection (LCMM)** - step 2 and 3  
-
-* **Training** ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) -  between step 1 and step 2.
-
-* **RNA-seq Analysis and Bioinformatics** – step 4 (Not impremented yet). 
-
-The following timeline describes all the steps to build a multi-omics database using FateSeq and FateSeqNN:
-![fateseq_pipeline_PROTOCOL](doc/images/Fate-seq_PIPELINE.png)
+* **RNA-seq Analysis and Bioinformatics**. identify differentially expressed genes (Step 7) (Not impremented yet). 
 
 
 The details of these modes are presented in [README_reports.md](README_reports.md) along with their associated reports.
