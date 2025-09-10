@@ -84,6 +84,8 @@ In the following document, you will find how to configurate all these GUI, how t
 
 
 ## Configuration
+In our lab, we use two computers, one attached to the microscope and a powerful second one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. You can use a unique computer with the operatin system of your choice but the entire pipeline is designed for Linux and SLURM.
+
 The entire FATESEQNN pipeline has a global configuration file named [GLOW/config_glow.ini](config_glow.ini) where we define default paths and other parameters to adapt FateseqNN pipeline to your lab set-up. 
 
 To  adapt FateSeqNN to your storage oragnisation and define default parameters, you must fill [config_glow.ini](config_glow.ini)
@@ -108,15 +110,16 @@ All files are described in the following document.
 ![fateseqNN_DATABASE](GLOW/doc/images/FATESEQNNDatabase.png)
 
 ## Use of each GUI
+
 ### edit_global_metadata.py and edit_metadata_per_well.py
 ---
-
+**Edit_global_metadata.py** should be installed on the computer connected to the microscope. This script allows the scientist to
+enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.p**
 #### Use of edit_global_metadata.py and edit_matadata_per_well.py
-The  edit global metadata script is installed on the computer connected to the microscope and allows the scientist to
-enter in data while still fresh (especially Time of Treatment and Time of Acquisition). A file "metadata.txt" is
+ A file "metadata.txt" is
 saved; this should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. After acquisition, the metadata.txt file should be copied over along with the czi files (split by scene).
 
-The script "edit_metadata_per_well" should be run on the cluster. The output path structure is assumed to be /Database/02-Analyzed_data/Image_analysis/2024.
+The script "edit_metadata_per_well.py" should be run on the cluster. The output path structure is assumed to be /Database/02-Analyzed_data/Image_analysis/2024.
 
 After launching "edit_metadata_per_well", click "Open Folder" and choose a folder containing the ".czi" files (Probably in Database/01_Raw_data if you follow our database organization). Unix will not normally show the files when you're trying
 to open a folder, so be sure to click far enough down so that you're within the folder. ![Opening folder on Unix](GLOW/doc/images/open_folder_unix.png)
