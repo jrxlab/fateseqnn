@@ -19,6 +19,8 @@ users to select options both for the signal processing of the FRET ratios and co
 In the following document, you will find how to configurate all these GUI, how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are connected to ScPARK scripts and how they are [used in combination during LCM and LCMM](#lcm-and-lcmm-modes).
 
 
+
+
 ## 📘 Table of Contents
 
 - [GLOW: Graphical User Interface for Live-cell Observation Workflow](#glow-graphical-user-interface-for-live-cell-observation-workflow)
@@ -84,7 +86,8 @@ In the following document, you will find how to configurate all these GUI, how t
 
 
 ## ⚙️ Configuration
-In our lab, we use two computers, one attached to the microscope and a powerful second one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. You can use a unique computer with the operatin system of your choice but the entire pipeline is designed for Linux and SLURM.
+> [!IMPORTANT]
+> In our lab, we use two computers, one attached to our Zeiss microscope where **Zen** (Zeiss software for LCM) and **Palm** (Zeiss software for microdissection) are installed, and a second one more powerful that we call **cluster**, with multiple CPUs and a GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**.
 
 The entire FATESEQNN pipeline has a global configuration file named [GLOW/config_glow.ini](config_glow.ini) where we define default paths and other parameters to adapt FateseqNN pipeline to your lab set-up. 
 
