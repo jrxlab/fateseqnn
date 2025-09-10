@@ -50,11 +50,11 @@ xx add Architecture graphic
 Training procedure is described in [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
 
 ### Produce an LCM report
-### Porduce outputs between short-term LCM and microdissection
+### Produce outputs between short-term LCM and microdissection
 ### Produce an LCMM report
 
 
-## Configuration files
+## ⚙️ Configuration files
 ### Configuration of cell-events-pipeline
 
 ### Configuration of fluorescent signal processing during report generation
