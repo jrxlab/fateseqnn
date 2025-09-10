@@ -4,7 +4,9 @@
 
  **FateSeqNN is FateSeq computational counterpart**: an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. Fateseq is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports. **[GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN.**  
 
- **FateseqNN is designed for Linux and runs on Python 3.10.**
+> [!IMPORTANT]
+> In our lab, we use two computers, one attached to the microscope and a second powerful one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**.
+
 
 ![fateseqnn_ga](GLOW/doc/images/FateseqNN_GA.png)
 
@@ -56,8 +58,6 @@ Overall, the **global objective is to build a homogeneous single-cell multi-omic
 
  **This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
 
-> [!IMPORTANT]
-> In our lab, we use two computers, one attached to the microscope and a powerful second one called **cluster**, with 96 CPUs and 1 GPU using **Linux**  as operating system and **SLURM** for resource management. You can use a unique computer with the operatin system of your choice but the entire pipeline is designed for Linux and SLURM.
 
 **Table of Content:**
 * [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
