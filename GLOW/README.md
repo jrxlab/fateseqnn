@@ -309,8 +309,12 @@ ___
 
 
 ## Use GLOW during FateSeq
+As a reminder, FateSeq is an experimental platform to generate a same-cell multi-omic database.
+
+![FateseqNN_GA](GLOW/doc/images/FateseqNN_GA.png)
+
 ### For long-term LCM
-The goal of a long-term LCM is to select which cell clone will be used and their best corresponding experimental conditions. 
+The goal of a long-term LCM (Step 1 and 2) is to select which cell clone will be used and their best corresponding experimental conditions. 
 
 This validation will indicate if these cell lines are good candidates for Fate-seq NN analysis, and it relies on long term LCM to: (1) Check the C8 activity of the selected clone, (2) Check the existence of a biological threshold by computing the C8 activation rate, (3) Check if the maximum of C8 activation rate is a good predictor of the cell phenotype between 1 and 3 hours. The biological threshold allows, in long term LCM, to separate sensitive and tolerant cells depending on their C8 activation rate. 
 
@@ -338,7 +342,7 @@ In graphic summary:
 
 
 ### To identify phenotyping window, train our phenotype prediction mathods and select the prediction method you want to use
-After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL. The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
+After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL (Step 3). The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
 
 Indeed, to select cells for isolation by laser-capture microdissection, we use the non-overlapping method presented in *Meyer et al, Cell Systems (2020)*: a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames in the code) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require "training" using lots of long-term LCM to parametrize the models, it is why we need to carry out several long-term LCM experiments first. 
 
@@ -368,7 +372,7 @@ The complete example report is available [here](doc\file_examples\training_pheno
 You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
 
 ### For short-term LCM and microdissection
-A Short-term LCM and microdissection starts as Long-term LCM but is shorter: 
+A Short-term LCM (Step 4) and microdissection (Step 5) starts as Long-term LCM but is shorter: 
 
 1. Prep experimental set-up (see Protocol). 
 
@@ -417,7 +421,7 @@ Then fill `/path/to/database/10_scRNAseq/CellLine/Clone/Date_NGS_Order-Sheet.xls
 
 
 ### After RNA sequencing
-Once the cells have been sequenced, we receive the sequencing data. This step is required to analyze the single-cell RNA-seq data to identify genes corresponding to drug-tolerance and drug-sensitivity states in isogenic cancer cells. To do so, we will match the profile of our naive isogenic single-cells with their predicted drug response after treatment by death ligands during ST-LCMM. 
+Once the cells have been sequenced (Step 6), we receive the sequencing data. This step is required to analyze the single-cell RNA-seq data to identify genes corresponding to drug-tolerance and drug-sensitivity states in isogenic cancer cells (Step 7). To do so, we will match the profile of our naive isogenic single-cells with their predicted drug response after treatment by death ligands during ST-LCMM. 
 
 
 Not implemented yet.
