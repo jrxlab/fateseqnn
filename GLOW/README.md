@@ -42,6 +42,8 @@ Our database is organized in three main folders.
     * **Training_PP_NN**, contaning all necessary files to train our Convolutional Neural Network to predict cell phenotype between short-term LCM and microdissection (see corresponding [README](ScPARK/phenotype_prediction/README.md)).
 3. **03_RNAseq_data**, organized per cell batch sent for RNA sequencing, usually one batch correspond to one clone of a specific Cell Line with 96 cells (one cell per cap in a 96-well plate).
 
+All files are described in the following document.
+
 ![fateseqNN_DATABASE](GLOW/doc/images/FATESEQNNDatabase.png)
 
 ## Usa of each GUI
@@ -80,6 +82,7 @@ metadata.xlsx will be created with the metadata. A "Success!" message will show 
 #### Input of edit_global_metadata.py
 #### Output of edit_global_metadata.py and edit_matadata_per_well.py
 
+---
 
 
 ### launch_cell_events_pipeline.py
@@ -94,6 +97,7 @@ rename the top folder and then launch the pipeline, rather than launching the pi
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
+---
 
 ### correct_death_time.py
 This simple user interface loads the data frame stored in a pickle (pkl) file and allows the user to modify the death time of the cell.
@@ -108,6 +112,7 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Use of correct_death_time.py
 #### Input of correct_death_time.py
 #### Output of correct_death_time.py
+---
 
 
 ###  generate_LCM_interactive_report.py
@@ -115,18 +120,21 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Input of generate_LCM_interactive_report.py
 #### Output of generate_LCM_interactive_report.py
 #### Connexion of generate_LCM_interactive_report.py with ScPARK scripts
+---
 
 ### generate_LCM2uDIS_outputs.py
 #### Use of generate_LCM2uDIS_outputs.py
 #### Input of generate_LCM2uDIS_outputs.py
 #### Output of generate_LCM2uDIS_outputs.py
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
+---
 
 ### generate_LCMM_report.py
 #### Use of generate_LCMM_report.py
 #### Input of generate_LCMM_report.py
 #### Output of generate_LCMM_report.py
 #### Connexion of generate_LCMM_report.py with ScPARK scripts
+---
 
 ### launch_read_jsons.py
 #### Use of launch_cell_events_pipeline.py
@@ -134,13 +142,17 @@ corrections, be sure to delete intermediary files and rename the final version s
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
+---
+
 ### identify_best_phenotyping_time_and_feature.py
 #### Use of identify_best_phenotyping_time_and_feature.py
 #### Input of identify_best_phenotyping_time_and_feature.py
 #### Output of identify_best_phenotyping_time_and_feature.py
 #### Connexion of identify_best_phenotyping_time_and_feature.py
 
-### Usage - prepare_cell_info_before_sequencing.py
+___
+
+### prepare_cell_info_before_sequencing.py
 #### Use of prepare_cell_info_before_sequencing.py
 #### Input of prepare_cell_info_before_sequencing.py
 #### Output of prepare_cell_info_before_sequencing.py
