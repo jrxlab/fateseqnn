@@ -209,7 +209,7 @@ BEFORE launching the pipeline (instead of renaming the already run pipeline).
  * Run:
 ```sh
    source fateseq_venv/bin/activate
-   python path/to/.py --options if necessary
+   python ScPARK/path/to/script.py --options if necessary
    ```
 
 
