@@ -63,7 +63,8 @@ Overall, the **global objective is to build a homogeneous single-cell multi-omic
 * [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
 * [Installation Instructions](#installation-instructions)
 
-Most scripts will display their usage when run with the `-h` flag, e.g.:
+> [!TIP]
+> Most scripts will display their usage when run with the `-h` flag, e.g.:
 ```
 source ~path/to/fateseqnn/fateseq_venv/bin/activate
 python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_test.py -h
