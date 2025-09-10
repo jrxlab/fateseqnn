@@ -23,7 +23,7 @@ interactive report in HTML via Plotly and a static PDF report (see [README Repor
  * [Phenotype Prediction](phenotype_prediction/README.md) consists of two separate modules. The
 [neural net](phenotype_prediction/easidrug_nn_model_train.py) software operates on a bevy
 of features extracted from the microscopy images, including FRET ratios,
-flourescence, and morphological characteristics. Earlier scripts predict cell
+fluorescence, and morphological characteristics. Earlier scripts predict cell
 fate based on the model parameters on FRET ratio calculated during post
 processing. Predictions are used as input to produce the microdissection report. This folder is divided into:
      * [training NN part](ScPARK/phenotype_prediction/train_NN/) to retrain our Neural Network.
@@ -35,6 +35,23 @@ volcano plots, and boxplots.
  * [tests](tests) to test [cell-event-pipeline](ScPARK/cell-cell_event_pipeline/run_pipeline.py), 
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
+
+xx add Architecture graphic
+
+## Algorithms
+### U-Net and signal processing for cell tracking and cell-events detection
+### Signal processing for CFP/YFP trajectory analysis
+### CNN for phenotype prediction
+1. Data concatenation
+2. Rescale
+3. CNN
+4. Outlayers identification
+
+Training procedure is described in [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
+
+### Produce an LCM report
+### Porduce outputs between short-term LCM and microdissection
+### Produce an LCMM report
 
 
 ## Configuration files
