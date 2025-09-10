@@ -69,7 +69,7 @@ In the following document, you will find how to configurate all these GUI, how t
   - [prepare_cell_info_before_sequencing.py](#prepare_cell_info_before_sequencingpy)
     - [Use](#use-of-prepare-cell-info-before-sequencingpy)
     - [Input](#input-of-prepare-cell-info-before-sequencingpy)
-    - [Outputy](#output-of-prepare-cell-info-before-sequencingpy)
+    - [Output](#output-of-prepare-cell-info-before-sequencingpy)
     - [Connexion with ScPARK scripts](#connexion-of-prepare-cell-info-before-sequencingpyy-with-scpark-scripts)
 - [Use GLOW during FateSeq](#use-glow-during-fateseq)
   - [For long-term LCM](#for-long-term-lcm)
