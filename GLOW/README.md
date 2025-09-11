@@ -215,15 +215,19 @@ After all fields are properly filled in, click "Save". If everything is properly
 ### launch_cell_events_pipeline.py
 ---
 
-The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script runs off the previously created metadata.xlsx file. You can also manually create it, or edit a
+The [launch_cell_events_pipeline.py](launch_cell_events_pipeline.py) script runs off the previously created `metadata.xlsx` file. You can also manually create it, or edit a
 previously created one if, for example, you don't want to run on all the czi files.
 
-Because `launch_cell_events_pipeline` creates another Excel file that's later used to read the json feature files, it's important to set up your folders the way
+Because **launch_cell_events_pipeline** creates another Excel file that's later used to read the json feature files, it's important to set up your folders the way
 you want to before you run. For example, if you want to run everything with the Division filter and then with the Death filter, you should first
 rename the top folder and then launch the pipeline, rather than launching the pipeline and then renaming the folder.
 
 #### Input of launch_cell_events_pipeline.py
-launch_cell_events_piepl
+**launch_cell_events_pipeline.py** will ask the user to select `metadata.xlsx` in `path_to_analyzed_LCM_folder/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` and fill a second tab to configurate cell-events pipeline (see [ScPARK/README](ScPARK/README.md) for the details of these parameters). These parameters will be saved in a configuration file named `config.ini` similar to this [template](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/config/config.ini?ref_type=heads).
+
+During the run, the script will use `metadata.xlsx` to access the `czi` files.
+
+
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
