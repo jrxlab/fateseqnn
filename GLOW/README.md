@@ -113,6 +113,15 @@ All files are described in the following document.
 ![fateseqNN_DATABASE](GLOW/doc/images/FATESEQNNDatabase.png)
 
 ## Use of each GUI
+> [!IMPORTANT]
+> Our Zeiss microscope have been specifically designed to carry both LCM and laser-capture microdissection. LCM images are saved in a .czi file per acquired position containing all the fluorescent and bright/polarized channels for all frames (there are stacked). Each microscope has it own way to save files and our pipeline is adapted to Zeiss´s. We created Python scripts to reformat raw data from Delta Vision, Cytation and Image Xpress for LCM (see [ScPARK/cell-events-piepline/helpers_others_microscopes/README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/tree/main/helpers_others_microscopes?ref_type=heads)) but these microscopes only enable LCM. 
+
+> [!IMPORTANT]
+> In our experiments, we mostly use three channels: CFP, YFP and POL and record around 30 positions, each position is photographed every three minutes.
+
+> [!IMPORTANT]
+> To carry microdissection after LCM, it is necessary to flip the frame slide (or ring) to catapult each cell in a cap after laser cut.
+
 
 ### edit_global_metadata.py and edit_metadata_per_well.py
 ---
@@ -214,6 +223,7 @@ you want to before you run. For example, if you want to run everything with the 
 rename the top folder and then launch the pipeline, rather than launching the pipeline and then renaming the folder.
 
 #### Input of launch_cell_events_pipeline.py
+launch_cell_events_piepl
 #### Output of launch_cell_events_pipeline.py
 #### Connexion of launch_cell_events_pipeline.py with ScPARK scripts
 
