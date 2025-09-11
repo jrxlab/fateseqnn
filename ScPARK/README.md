@@ -1,6 +1,11 @@
 # ScPARK: Single-cell Phenotyping and Automated Report Kit
 
-ScPARK is a software designed to automate live-cell microscopy image analysis and generate several types of post-experiment report to help experimentalists choose the best experimental set-up for their chosen cell line, identify cell single-cell drug response (phenotype) and more importantly build a consistent single-cell multi-omic database. ScPARK is organized in 6 components:
+ScPARK is a software designed to automate live-cell microscopy image analysis and generate several types of post-experiment report to help experimentalists choose the best experimental set-up for their chosen cell line, identify cell single-cell drug response (phenotype) and more importantly build a consistent single-cell multi-omic database. 
+
+
+xx add graphic of spark architecture
+
+ScPARK is organized in 6 components:
 
  * [Cell-events-pipeline](ScPARK/cell-events-pipeline/README.md) automatically tracks cell division and
 cell death within the same live-cell experiment, operating on time-lapse movies
@@ -36,7 +41,6 @@ volcano plots, and boxplots.
   [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and
   [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py) scripts during installation.
 
-xx add Architecture graphic
 
 ## Algorithms
 ### U-Net and signal processing for cell tracking and cell-events detection
@@ -52,6 +56,10 @@ Training procedure is described in [ScPARK/phenotype_prediction/README.md](ScPAR
 ### Produce an LCM report
 ### Produce outputs between short-term LCM and microdissection
 ### Produce an LCMM report
+
+
+## Data Mining
+
 
 
 ## ⚙️ Configuration files
