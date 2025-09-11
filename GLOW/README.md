@@ -229,6 +229,8 @@ source fateseq_venv/bin/activate
 python GLOW/launch_cell_events_pipeline.py
 ´´´
 
+
+
 #### Input of launch_cell_events_pipeline.py
 **launch_cell_events_pipeline.py** will ask the user to select `metadata.xlsx` in `path_to_analyzed_LCM_folder/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` and fill a second tab to configurate cell-events pipeline (see [ScPARK/README](ScPARK/README.md) for the details of these parameters). These parameters will be saved in a configuration file named `config.ini` similar to this [template](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/config/config.ini?ref_type=heads).
 
@@ -351,7 +353,7 @@ This report contains three type of tabs:
 
     * Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
 
-**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software 
+**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software to choose the container of your choice.
 
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
 
