@@ -241,7 +241,8 @@ The cutoff time tab looks like this:
 
 ![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab.png){width=600px}
 
-The comparative tab like this:
+The comparative tab contains a row per feature, blue bars indicate the number of tolerant cells, red ones the number of sensitive cells, text describes the number of non-overlapping cells:
+
 ![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab.png){width=600px}
 
 ### To compare CNN accuracy with non-overlapping method
