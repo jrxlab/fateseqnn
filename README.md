@@ -237,7 +237,7 @@ In short, sensitive cells to TRAIL tend to have a higher CFP/YFP slope than thei
 
 To identify this cutoff time and the number of sensitive and tolerant cells that are accurately predicted by our method, you can use [GLOW/identify_best_phenotyping_time_and_feature.py](GLOW/identify_best_phenotyping_time_and_feature.py]) to compare for several LCMs different cutoff times and selection features (k, slope_max (max of CFP/YFP derivative) or slope_mean_four_last_frames). It will generate an html report with a tab per cutoff time and a final comparative tab.
 
-The cutoff time tab looks like this:
+The cutoff time tab looks like this (with cell fluorescent trajectories (colored trajectories corresponds to non-overlapping cells for the corresponding feature) and scatter plots described the distribution of the feature value between true tolerant and true sensitive cells):
 
 ![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab.png){width=600px}
 
