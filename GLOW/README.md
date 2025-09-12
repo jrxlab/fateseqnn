@@ -53,9 +53,9 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.py**  should be run on the cluster to save metadata per experimental well such as drug used, cell line and corresponding clone, control well, etc. The output path structure is assumed to be `path/to/Database/02-Analyzed_data/Image_analysis/YEAR`.
 #### Use of edit_global_metadata.py and edit_matadata_per_well.py
 Run the following command on the microscope computer to launch **edit_global_metadata.py**:
-´´´
+```sh
 python GLOW/edit_global_metadata.py
-´´´
+```
 
 Go to cluster, open a terminal in FateseqNN folder and run:
 ´´´
