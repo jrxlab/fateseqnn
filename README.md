@@ -239,10 +239,10 @@ To identify this cutoff time and the number of sensitive and tolerant cells that
 
 The cutoff time tab looks like this:
 
-![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab)
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab.png)
 
 The comparative tab like this:
-![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab)
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab.png)
 
 ### To compare CNN accuracy with non-overlapping method
 You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
