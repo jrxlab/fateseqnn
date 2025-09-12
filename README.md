@@ -3,35 +3,37 @@
 https://www-nature-com.insb.bib.cnrs.fr/articles/s41596-025-01231-y
 -->
 
- **FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. The main goal is to produce a **consistent database consisting in time-resolved single-cell dynamics from long-term live-cell microscopy and multi-omics data coupling short fluorescent dynamics, cell drug response and rna profiles for multi-cancer human cell lines**.
+**FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for Live-Cel Microscopy (LCMM) and before microdissection (uDIS).  The main goal is to produce a **consistent database of single cell profile of isogenic cancer cells in reponse to death ligand, consisting in time-resolved single-cell dynamics from long-term LCM and multi-omics data obtained by coupling short fluorescent dynamics, cell drug response prediction and rna profiles for multi-cancer human cell lines**.
+
+Part of FateseqNN has been design exclusively for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
  
- FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
-
-**Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
- 
-> [!IMPORTANT]
-> **[GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN.**  [ScPARK/README.md](ScPARK/README.md) contains the descriptions of the main algorithms behind FateseqNN and the corresponding configurations files generated before calling the algorithm.
-
-> [!IMPORTANT]
-> In our lab, we use two computers, one attached to our Zeiss microscope where **Zen** (Zeiss software for LCM) and **Palm** (Zeiss software for microdissection) are installed, and a second one more powerful that we call **cluster**, with multiple CPUs and a GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**. This pipeline is installed on our cluster, only  [GLOW/edit_global_metadata.py]( GLOW/edit_global_metadata.py) is installed on the microscope computer.
-
-
-![fateseqnn_ga](GLOW/doc/images/FateseqNN_GA.png)
-
 
 FATE-SEQNN allows: 
 
-* The **automatic detection of cellular events from live cell microscopy videos** using a U-Net and signal filters (using [cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline) algorithm).  
-
 * The **signal processing of the fluorescent time-trajectories** extracted for each single-cell (see [ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py)). 
 
-* The **automated reporting of experiments with live-cell imaging**  during step 1, 2, 3, 4 and 5. 
+* The **automated reporting of experiments with live-cell imaging** to speed up your LCM analysis, identify a phenotyping window or combine single-cell dynamics features with their RNAseq profiles. 
 
 * The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) in step 4. 
 
 * The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)) in step 7. 	 
 
-* The **access to our database with more than 20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers** but also the possibility to build your own database using our Python pipeline. 
+* The possibility to build your own database using both this Python pipeline and our protocols. 
+
+To date, FateseqNN helps us build **our  database composed of >20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers**.
+
+> [!IMPORTANT]
+> FateseqNN also integrates [cell-events pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline), a Python framework for LCM image analysis for automated cell segmentation, cell tracking and cell events detection (death and division). We have built upon the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline) to fit our needs. During installation, you will have to clone this [cell-events pipeline repository] forked from the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline)
+
+
+> [!IMPORTANT]
+> **This README constains installation instructions and the different reports generated by FateseqNN.** [GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN.**  [ScPARK/README.md](ScPARK/README.md) contains the descriptions of the main algorithms behind FateseqNN and the corresponding configurations files generated before calling the algorithm.
+
+
+FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
+
+
+![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png)
 
 
 
@@ -62,14 +64,9 @@ cells are microdissected and sequenced. The input is a cells counts matrix from 
 
 Overall, the **global objective is to build a homogeneous single-cell multi-omic database to discover differentially expressed genes** and potential therepeutic targets. **See [instructions](#use-a-glow-gui-from-a-terminal) on how to launch a GUI from a terminal**  and **[GLOW README.md](GLOW/README.md) for the description of each GUI.**
 
-![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png)
+> [!IMPORTANT]
+> In our lab, we use two computers, one attached to our Zeiss microscope where **Zen** (Zeiss software for LCM) and **Palm** (Zeiss software for microdissection) are installed, and a second one more powerful that we call **cluster**, with multiple CPUs and a GPU using **Linux**  as operating system and **SLURM** for resource management. This entire pipeline is designed for Linux and SLURM, running on **Python 3.10**. This pipeline is installed on our cluster, only  [GLOW/edit_global_metadata.py]( GLOW/edit_global_metadata.py) is installed on the microscope computer.
 
- **This README contains an introduction to FateSeq, its connexions with FateSeqNN and installation instructions**. [GLOW](GLOW/README.md) and [ScPARK](ScPARK/README.md) have their own README in each corresponding folder.
-
-
-**Table of Content:**
-* [Fateseq Pipeline and link with FateseqNN](#fateseq-pipeline-and-link-with-fateseqnn)
-* [Installation Instructions](#installation-instructions)
 
 > [!TIP]
 > Most scripts will display their usage when run with the `-h` flag, e.g.:
@@ -77,36 +74,6 @@ Overall, the **global objective is to build a homogeneous single-cell multi-omic
 source ~path/to/fateseqnn/fateseq_venv/bin/activate
 python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_test.py -h
 ```
-
-# Fateseq Pipeline and link with FateseqNN
-The lack of efficacy of targeted therapies in oncology is often due to molecular mechanisms of non-genetic resistance. Tumor cells initially survive through this adaptive non-genetic resistance, which leads to mutational resistance over time. Despite its significance, this special type of resistance is invisible to the innovative technologies used in drug discovery.  
-
-To better understand these mechanisms, we developed FATE-SEQ, a cutting-edge single-cell platform that, for the first time, enables the detection, isolation, and profiling of cancer cells whose immune response mechanisms are clearly identified and predicted in advance - specifically, before the death of sensitive cells. This prediction allows treatment-sensitive cells, which typically evade other molecular profiling methods, to be preserved, while tolerant cells can be sequenced before they acquire mutations. By standardizing this process, it becomes possible to make unbiased comparisons between the naive transcriptomic profiles of predicted sensitive and tolerant cells before any drug-induced changes occur, thus identifying the key transition genes between resistant and sensitive states. These transition genes, known as drug-response modifiers (DRM), offer potential to re-sensitize drug-resistant cells. Their therapeutic value is then validated through genetic (knock-out and overexpression) and pharmacological tests using inhibitors. If successful, these genes may represent new therapeutic targets.  
-
-Overall, Fate-seq aimed at: 
-
-* A **better assessment of therapeutic efficacy** thanks to single-cell observation of cell populations, considering all the heterogeneity of response (division, quiescence, type of cell death, etc.) to the drug observed, which is not possible with the pharmacological indicators currently used. 
-
-* A **unique molecular profiling of each cell's innate state of sensitivity to the drug**, to characterize the non-genetic tolerance of cells, and not a drug-induced state or a new genetic mutation obtained after thousands of divisions, by comparing treated and untreated populations as practiced by the pharmaceutical industry today. 
-
-* The **rational identification of molecular targets for therapeutic combination strategies** at the earliest stages of pre-clinical drug development, rather than at the clinical stage, to propose more effective treatments and reduce the attrition rate of molecules in oncology by avoiding the time-consuming, ineffective, and costly empirical tests still employed by the pharmaceutical industry. 
-
-* The construction of a **consistent multi-omic database** organized as follow (see [GLOW/README.md](GLOW/README.md) for the description of the database architecture).
-
-FATE-SEQNN can be used in four modes: 
-
-* **Long-term LCM (LCM)**: to generate a report after long-term LCM (Step 2).
-
-* **Short-term LCM and microdissection (LCMM)**: to predict single-cell response after a short-term LCM (Step 4) and generates a summary report after the microdissection (Step 5).
-
-* **Training** ([Cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads) & [Phenotype prediction neural network](#training-phenotyping-prediction-neural-network)) (Step 3).
-
-* **RNA-seq Analysis and Bioinformatics**. identify differentially expressed genes (Step 7) (Not impremented yet). 
-
-
-The details of these modes are presented in [GLOW/README.md](GLOW/README.md) along with their associated reports.
-
-
 
 # Installation Instructions
 
@@ -232,7 +199,101 @@ To test scripts in `GLOW`, run them and verify behavior.
 To test html outputs, use [Diffchecker](https://www.diffchecker.com/text-compare/)
 
 
+## Which type of report you can generate with FateSeqNN
+As a reminder, FateSeq is an experimental platform for generating a database of same-cell profiles in response to death ligands from panels of human cancer cell lines, in the form of single-cell multi-omic data using Fateseq protocol or dynamic features of isogenic single-cells tracked over time during Live-Cell Microscopy (LCM). To execute this goal, FateseqNN provides different scripts to generate summary reports after LCM, html to select phenotyping window, select the best prediction method to determine cell phenotype between LCM and microdissection (LCMM), report after LCMM or plot cell lineage and comparative plot between sister cells.
 
+
+### For long-term LCM
+The goal of a long-term LCM  is to select which cell clone will be used and their best corresponding experimental conditions. 
+
+This validation will indicate if these cell lines are good candidates for Fate-seq NN analysis, and it relies on long term LCM to: (1) Check the C8 activity of the selected clone, (2) Check the existence of a biological threshold by computing the C8 activation rate, (3) Check if the maximum of C8 activation rate is a good predictor of the cell phenotype between 1 and 3 hours. The biological threshold allows, in long term LCM, to separate sensitive and tolerant cells depending on their C8 activation rate. 
+
+You can use [GLOW/generate_LCM_interactive_report.py](GLOW/generate_LCM_interactive_report.py]) to generate an LCM report. An LCM report has three different types of tabs:
+* A first tab with Experiment metadata and information on the pipeline parametrization.
+* A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The higher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, to validate a dose-effect and a positive response to TRAIL, we check:
+    * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
+    * Cell count according to phenotype.  **Cell phenotype** can be
+        * **Tolerant** if cell is still alive after phenotyping_time (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)), 
+        * **Sensitive** if cell is dead by phenotyping_time, 
+        * **Discarded** if cells are lost during cell-events-pipeline tracking or if the experimentalist discarded the cell during death-time correction (see Step 6)
+        * **Dividing** if cells have split during experiments. Sister cells have the same trajectories before split. 
+    Each phenotype corresponds to specific death times (Tolerant: Inf, Sensitive: Positive Int indicating frame of death, Discarded: NaN, Dividing: Negative Number indicating dividing frame) attributed to each cell by cell-events pipeline that can be corrected during step 6 using correct_death_time.py GUI.
+    * Cell trajectories colored according to fate and phenotype.
+    * Quantitative features characterizing cell ability to undergo apoptosis in response to TRAIL:
+        * k parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
+        * slope max: maximum of CFP/YFP trajectory derivative.
+        * slope mean: mean derivative of CFP/YFP trajectory computed on the last four frames before time cutoff (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)).
+        * Death time distribution. 
+* A tab per well (or position or drug/cell line according to the layout you chose) summarizing cell counting according to phenotype and fate, cell CFP/YFP trajectories, C8 activation rates (k from C8 phenomenological model and slopes) and death time distribution.
+
+xx include report
+
+### To identify phenotyping window 
+After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL. The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
+
+Indeed, to select cells for isolation by laser-capture microdissection, we use the ranking method presented in *Meyer et al, Cell Systems (2020)*: a cell ranking is performed on the mean value of CFP/YFP derivative calculated on the last four time points of the trajectory (called slope_mean_four_last_frames in the code) to select higher and lower responders corresponding the predicted sensitive and the predicted tolerant cells respectively. We have also implemented an additional method based on a deep-learning model (NN). The two methods require "training" using lots of long-term LCM to parametrize the models, it is why we need to carry out several long-term LCM experiments first. 
+
+In short, sensitive cells to TRAIL tend to have a higher CFP/YFP slope than their tolerant cousins. Therefore to predict in advance single-cell response to TRAIL without continuing the LCM experiment after one hour we use the non-overlapping method (after two hours, TRAIL impacts the naive molecular state of cells, preventing us to access the naive cell state): We rank cells according to their slope value (obtained by computing the mean derivative value of the CFP/YFP ratio for the last four time points/frames recoded during short-term LCM), cells with highest slope values are predicted sensitive while cells with lowest values are predicted tolerant. The experimentalist can decide how many top cells can be selected as sensitive for isolation  and how many bottom cells as tolerant.  The second important parameter here is the cutoff time that defines how long must be the short-term LCM before making the phenotype prediction and cell selection for the microdissection. As said before, this cutoff time must be lower than two hours to avoid drug impact of cell naive state but must be large enough to enable an accurate prediction of the future cell phenotype using the  non-overlapping method for at least four sensitive and four tolerant cells. 
+
+To identify this cutoff time and the number of sensitive and tolerant cells that are accurately predicted by our method, you can use [GLOW/identify_best_phenotyping_time_and_feature.py](GLOW/identify_best_phenotyping_time_and_feature.py]) to compare for several LCMs different cutoff times and selection features (k, slope_max (max of CFP/YFP derivative) or slope_mean_four_last_frames). It will generate an html report with a tab per cutoff time and a final comparative tab.
+
+The cutoff time tab looks like this:
+
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab)
+
+The comparative tab like this:
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab)
+
+### To compare CNN accuracy with non-overlapping method
+You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
+
+To train our neural network for a new cell line or a new phenotyping time, please refers to [ScPARK/phenotype_prediction/README.md](ScPARK/phenotype_prediction/README.md).
+
+
+To compare the CNN accuracy with the non-overlapping method, at the end of the CNN training, the user can generate a comparative report between the four models (with CNN, with non-overlapping method using k, slope_max and slope_mean_four_last_frames) tested on data from a specific LCM experiment that was not included in the training dataset.
+
+**Important**: As a CNN classify each cell as tolerant or sensitive (we did not implemented a Ambiguous/Unpredicted third class), the method is different from the non-overlapping method. Sensitive cells selected for isolation with this method are cells that have been classified sensitive by the CNN with the highest confidence score (confidence_NN feature), same for cells predicted tolerant. Therefore, cells selected for microdissection as sensitive get the highest confidence score, cells selected as tolerant get confidence_NN close to 0 and Ambiguous/Unpredicted cells have confidence_NN=-1 while sensitive cells selected by the non-overlapping method have the highest values of the feature, selected tolerant cells have the lowest and all cells in between are classified as Ambiguous/Unpredicted. 
+
+Here is the kind of report you can expect. Each column is a selection method, top row represent the corresponding feature value while bottow row represent CFP/YFP cell trajectories according to the predicted phenotype: blue tolerant cells succesfully predicted tolerant (or true tolerant), red for true sensitive, purple for false tolerant (true sensitive cells predicted tolerant) and yellow for false sensitive, grey indicates ambiguous/non predicted cells.
+
+![id_best_best_method](GLOW/doc/images/id_best_phenotyping_time_report.png)
+
+
+You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
+
+Once the cell lines are validated and our models are trained, the next step is to perform short term LCM experiments (< 2h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture. 
+
+### Between LCM and microdissection
+Between Short-Term LCM and microdissection, FateseqNN calculates each position new coordinates after flipping the frame slide and generates a `{date_TimeOfTreatment}_Palm_output.txt` to save and load these coordinates into Palm software to carry out microdissection. FateseqNN also predicts cell future drug response using our CNN or the non-overlapping method and generate a report called `{Date_TimeOfTreatment}_microdissection_plot.html`
+
+This report contains three type of tabs: 
+
+* Experiment info extracted from metadata.xlsx. 
+
+![GLOW/doc/lcmm2udis_report_info_page.png](GLOW/doc/lcmm2udis_report_info_page.png){width=600px}
+
+* Date-LCMM-Cell Line with each position in the frame slide before and after flip, FRET trajectories (red for predicted S, blue for predicted T, grey unpredicted) with and without unpredicted cells and barplots for each predictive method (3 for non-overlapping: k, slope max, slope mean four last frames and 1 for NN).
+![GLOW/doc/lcmm2udis_report_first_page.png](GLOW/doc/lcmm2udis_report_first_page.png){width=600px}
+
+* Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
+![GLOW/doc/lcmm2udis_report_position_page.png](GLOW/doc/lcmm2udis_report_position_page.png){width=600px}
+
+**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software 
+
+### After LCMM
+After the end of the LCMM, you can use [GLOW/generate_LCMM_report.py](GLOW/generate_LCMM_report.py) to generate a final report. It includes all the tabs from `{Date_TimeOfTreatment}_microdissection_plot.html` but also a table with summary information on cells that have been isolated during microdissection. This first page looks like this
+
+xxx
+
+
+### Aditional tool: Total Cell Counter
+Finally, when all the experiments are over, you can count all the cells in your database and create a `cell_count.txt` file in `path_to_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) contains the nuñber of cells analyzed per cell lines and type of experiements (LCM or LCMM). Simply use:
+
+```
+source fateseq_venv/bin/activate
+python ScPARK/post_raw_data_processing/data_mining/cell_count_in_database.py
+
+```
 
 ## Troubleshooting
 * Remember to check that the virtual environment is activated; unusual problems crop up when this is not the case.
