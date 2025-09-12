@@ -265,7 +265,7 @@ You can also decide to retrain the U-Net of cell-events pipeline. To do so, plea
 Once the cell lines are validated and our models are trained, the next step is to perform short term LCM experiments (< 2h), predict the cell fate of each single-cell in the experiment, and stop the reaction to isolate predicted cells before they commit to cell death or induce a survival response. In contrast to long term LCMs, cells on short term LCMs are seeded on Frame Slides to enable laser capture. 
 
 ### Between LCM and microdissection
-Between Short-Term LCM and microdissection, FateseqNN calculates each position new coordinates after flipping the frame slide and generates a `{date_TimeOfTreatment}_Palm_output.txt` to save and load these coordinates into Palm software to carry out microdissection. FateseqNN also predicts cell future drug response using our CNN or the non-overlapping method and generate a report called `{Date_TimeOfTreatment}_microdissection_plot.html`
+Between Short-Term LCM and microdissection, use [GLOW/generate_LCM2uDIS_outputs.py](GLOW/generate_LCM2uDIS_outputs.py)  to calculate each position new coordinates after flipping the frame slide and generate a `{date_TimeOfTreatment}_Palm_output.txt` to save and load these coordinates into Palm software to carry out microdissection. [GLOW/generate_LCM2uDIS_outputs.py](GLOW/generate_LCM2uDIS_outputs.py)  also predicts cell future drug response using our CNN or the non-overlapping method and generate a report called `{Date_TimeOfTreatment}_microdissection_plot.html`
 
 This report contains three type of tabs: 
 
@@ -280,7 +280,7 @@ This report contains three type of tabs:
 * Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
 ![lcmm2udis_report_position_page.png](GLOW/doc/images/lcmm2udis_report_position_page.png){width=600px}
 
-**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software 
+**Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software to these two sets-up in the seocnd tab of [GLOW/generate_LCM2uDIS_outputs.py](GLOW/generate_LCM2uDIS_outputs.py) GUI.
 
 ### After LCMM
 After the end of the LCMM, you can use [GLOW/generate_LCMM_report.py](GLOW/generate_LCMM_report.py) to generate a final report. It includes all the tabs from `{Date_TimeOfTreatment}_microdissection_plot.html` but also a table with summary information on cells that have been isolated during microdissection. This first page looks like this
