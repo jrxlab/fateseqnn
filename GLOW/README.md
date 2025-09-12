@@ -80,7 +80,7 @@ If the metadata.txt file exists in that folder
 
 In either case, these can be edited and there is no restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
 
-The user must then fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
+The user must fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
 
 ![Edit well metadata window](GLOW/doc/images/edit_metadata_well.png)
 
