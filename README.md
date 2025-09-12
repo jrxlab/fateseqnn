@@ -33,7 +33,7 @@ To date, FateseqNN helps us build **our  database composed of >20 000 cell traje
 FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
 
 
-![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png)
+![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png){width=600px}
 
 
 
@@ -239,10 +239,10 @@ To identify this cutoff time and the number of sensitive and tolerant cells that
 
 The cutoff time tab looks like this:
 
-![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab.png)
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_cutoff_tab.png){width=600px}
 
 The comparative tab like this:
-![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab.png)
+![id_best_p_time](GLOW/doc/images/glow_id_best_report_comparison_tab.png){width=600px}
 
 ### To compare CNN accuracy with non-overlapping method
 You can also decide to use a more brut force approach to predict the future cell phenotype between LCM and microdissection. Whether because there is no known biological threshold such as the CFP/YFP threshold for Caspase 8 activity we based our non-overlapping method presented above on, or whether you want to predict more cells, we also implemented a Convolutional Neural Network to predict cell pehenotype after short-term LCM. Similarly to the non-overlapping method, the user can choose how many cells are predicted sensitive or tolerant.
@@ -256,7 +256,7 @@ To compare the CNN accuracy with the non-overlapping method, at the end of the C
 
 Here is the kind of report you can expect. Each column is a selection method, top row represent the corresponding feature value while bottow row represent CFP/YFP cell trajectories according to the predicted phenotype: blue tolerant cells succesfully predicted tolerant (or true tolerant), red for true sensitive, purple for false tolerant (true sensitive cells predicted tolerant) and yellow for false sensitive, grey indicates ambiguous/non predicted cells.
 
-![id_best_best_method](GLOW/doc/images/id_best_phenotyping_time_report.png)
+![id_best_best_method](GLOW/doc/images/id_best_phenotyping_time_report.png){width=600px}
 
 
 You can also decide to retrain the U-Net of cell-events pipeline. To do so, please refers to the corresponding [README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/training_segmentation_model/README.md?ref_type=heads).
