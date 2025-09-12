@@ -10,7 +10,7 @@ opens .json created by cell-events-pipeline and only keeps the FRET trajectories
 the features of interest from the JSONs into an npz for the neural net 
 training/testing. This script is used to create the NN dataset training by flattening the 23 time features into a 2D matrix (f1[t0],f1[t1],f1[t2],...f2[t0],f2[t1], etc).
 
-![Flatten_matrix](doc/images/report_generation_data_flatten.png)
+![Flatten_matrix](GLOW/doc/images/report_generation_data_flatten.png)
 
 * **Traj. Analysis:** the module [analyze_trajectories.py](traj_analysis/analyze_trajectories.py) is
 used by multiple pieces of the software suite to process the FRET trajectories,
@@ -19,7 +19,7 @@ smoothing and then calculating the k of the C8 model and the maximum slope.
 Open the .pkl containing the raw FRET signal for each cell, process the FRET signal according to the parameters of config_plot.ini and compute different features such as C8 model parameters and the FRET slopes.
 Be careful in config_plot.ini as a lot of parameters have an important effect on signal quality.
 
-![Signal_processing_efects](doc/images/jrxlab_signal_processing_comparison.png)
+![Signal_processing_efects](GLOW/doc/images/jrxlab_signal_processing_comparison.png)
 
 
 * **Report generation:** is divising into two folders:
