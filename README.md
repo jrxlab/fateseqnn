@@ -1,6 +1,7 @@
 # FateSeqNN
 
-test
+tests
+lJKSFAHOQUEFPOIujf
 
  **FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. The main goal is to produce a **consistent database consisting in time-resolved single-cell dynamics from long-term live-cell microscopy and multi-omics data coupling short fluorescent dynamics, cell drug response and rna profiles for multi-cancer human cell lines**.
  
