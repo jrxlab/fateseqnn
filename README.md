@@ -271,13 +271,14 @@ This report contains three type of tabs:
 
 * Experiment info extracted from metadata.xlsx. 
 
-![GLOW/doc/lcmm2udis_report_info_page.png](GLOW/doc/lcmm2udis_report_info_page.png){width=600px}
+![lcmm2udis_report_info_page.png](GLOW/doc/images/lcmm2udis_report_info_page.png){width=600px}
 
 * Date-LCMM-Cell Line with each position in the frame slide before and after flip, FRET trajectories (red for predicted S, blue for predicted T, grey unpredicted) with and without unpredicted cells and barplots for each predictive method (3 for non-overlapping: k, slope max, slope mean four last frames and 1 for NN).
-![GLOW/doc/lcmm2udis_report_first_page.png](GLOW/doc/lcmm2udis_report_first_page.png){width=600px}
+
+![lcmm2udis_report_first_page.png](GLOW/doc/images/lcmm2udis_report_first_page.png){width=600px}
 
 * Position tabs: one for each position containing predicted cells with the polarized channel last frame before and after flip with the original cell id of each cell colored according to its predicted phenotype, Segmentation mask last frame with the same labeling than the polarized channel, the FRET trajectories of the cells in this position. 
-![GLOW/doc/lcmm2udis_report_position_page.png](GLOW/doc/lcmm2udis_report_position_page.png){width=600px}
+![lcmm2udis_report_position_page.png](GLOW/doc/images/lcmm2udis_report_position_page.png){width=600px}
 
 **Note:** Short-term LCM and microdissection are often carried out using a membrane ring instead of a FrameSlide. You can parametrize our software 
 
