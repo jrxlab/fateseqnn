@@ -2,8 +2,6 @@
 <!--
 https://www-nature-com.insb.bib.cnrs.fr/articles/s41596-025-01231-y
 -->
-tests
-lJKSFAHOQUEFPOIujf
 
  **FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. The main goal is to produce a **consistent database consisting in time-resolved single-cell dynamics from long-term live-cell microscopy and multi-omics data coupling short fluorescent dynamics, cell drug response and rna profiles for multi-cancer human cell lines**.
  
@@ -191,11 +189,6 @@ git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPA
    trajectories [analyze_trajectories](ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py) and our script to validate microdissection set-up [validation_uDIS_setup.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/validation_uDIS_setup.py).
 
  
-
-11. (Optionnal) **Validate microdissection set-up:**
-
-You can also test your microdissection set-up following our protocol (not implemented yet).
-
 ## Running FateSeqNN
 Please see [GLOW](GLOW/README.md) for how to launch the pipeline.
 
