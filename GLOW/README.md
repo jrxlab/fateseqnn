@@ -1,6 +1,8 @@
 # GLOW: Graphical User Interface for Live-cell Observation Workflow
 GLOW represents half of fateseqNN and contains all the scripts for our graphical user interfaces (GUIs). These GUIs are a user-friendly way to use [ScPARK](ScPARK/README.md), our set of Python scripts to generate interactive reports for LCM and LCMM experiments. The output generated with these GUIs follow the [organisation of our database](#database-organisation).
 
+![GlowPurpose](GLOW/doc/images/GLOWPurposeScripts.png)
+
 ## Description
 This repository contains the GUI scripts for entering metadata and running the pipeline for both long-term Live-Cell Microscopy (LCM) experiments and Live-cell Microscopy and Microdissection (LCMM) set-ups along with a config file to set-up important paths to run our pipeline. 
 - [edit_global_metadata.py](edit_global_metadata.py) is used during all experiments. This script is installed on the computer connected to the microscope and allows the scientist to
