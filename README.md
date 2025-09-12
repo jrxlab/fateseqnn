@@ -1,5 +1,7 @@
 # FateSeqNN
 
+test
+
  **FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. The main goal is to produce a **consistent database consisting in time-resolved single-cell dynamics from long-term live-cell microscopy and multi-omics data coupling short fluorescent dynamics, cell drug response and rna profiles for multi-cancer human cell lines**.
  
  FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
