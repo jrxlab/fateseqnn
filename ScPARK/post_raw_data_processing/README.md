@@ -3,12 +3,12 @@
 Post Raw Data processing contains all script to generate our reports after running cell-events pipeline of each position. This module consists of four major components:
 
 * **Data aggregation:** 
- * [read_jsons.py](data_aggregation/read_jsons.py) script for reading all the JSONs in an experiment and
-extracting the FRET ratio and saving as a pickle (pkl). [read_json.py](data_aggregation/read_json.py)
-opens .json created by cell-events-pipeline and only keeps the FRET trajectories and the centroid coordinates of the last frame of each cell. Save these info into a .pkl in the parent folder.
- * [json_features_to_npz.py](data_aggregation/json_features_to_npz.py) script for gathering
-the features of interest from the JSONs into an npz for the neural net 
-training/testing. This script is used to create the NN dataset training by flattening the 23 time features into a 2D matrix (f1[t0],f1[t1],f1[t2],...f2[t0],f2[t1], etc).
+    * [read_jsons.py](data_aggregation/read_jsons.py) script for reading all the JSONs in an experiment and
+    extracting the FRET ratio and saving as a pickle (pkl). [read_json.py](data_aggregation/read_json.py)
+    opens .json created by cell-events-pipeline and only keeps the FRET trajectories and the centroid coordinates of the last frame of each cell. Save these info into a .pkl in the parent folder.
+    * [json_features_to_npz.py](data_aggregation/json_features_to_npz.py) script for gathering
+    the features of interest from the JSONs into an npz for the neural net 
+    training/testing. This script is used to create the NN dataset training by flattening the 23 time features into a 2D matrix (f1[t0],f1[t1],f1[t2],...f2[t0],f2[t1], etc).
 
 ![Flatten_matrix](GLOW/doc/images/report_generation_data_flatten.png){width=600px}
 
