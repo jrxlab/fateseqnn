@@ -58,10 +58,10 @@ python GLOW/edit_global_metadata.py
 ```
 
 Go to cluster, open a terminal in FateseqNN folder and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/edit_metadata_per_well.py
-´´´
+```
 
 
 After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
@@ -148,10 +148,10 @@ rename the top folder and then launch the pipeline, rather than launching the pi
 
 #### Use of launch_cell_events_pipeline.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/launch_cell_events_pipeline.py
-´´´
+```
 
 
 
@@ -215,10 +215,10 @@ corrections, be sure to delete intermediary files and rename the final version s
 
 #### Use of correct_death_time.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/correct_death_time.py
-´´´
+```
 #### Input of correct_death_time.py
 #### Output of correct_death_time.py
 
@@ -228,10 +228,11 @@ python GLOW/correct_death_time.py
 ---
 #### Use of generate_LCM_interactive_report.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCM_interactive_report.py
-´´´
+```
+
 #### Input of generate_LCM_interactive_report.py
 #### Output of generate_LCM_interactive_report.py
 
@@ -260,10 +261,11 @@ An LCM report has three different types of tabs:
 ---
 #### Use of generate_LCM2uDIS_outputs.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCM2uDIS_outputs.py
-´´´
+```
+
 #### Input of generate_LCM2uDIS_outputs.py
 #### Output of generate_LCM2uDIS_outputs.py
 #### Understanding a microdissection_plot html report
@@ -286,10 +288,12 @@ This report contains three type of tabs:
 ---
 #### Use of generate_LCMM_report.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCMM_report.py
-´´´
+```
+
+
 #### Input of generate_LCMM_report.py
 #### Output of generate_LCMM_report.py
 #### Understanding a LCMM report
@@ -303,10 +307,10 @@ python GLOW/generate_LCMM_report.py
 #### Use of identify_best_phenotyping_time_and_feature.py
 
 1. Open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/identify_best_phenotyping_time_and_feature.py
-´´´
+```
 
 This is the first tab you´ll see:
 
@@ -351,10 +355,11 @@ Once create, you will see the following message appear along with and excel shee
 ___
 #### Use of prepare_cell_info_before_sequencing.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/prepare_cell_info_before_sequencing.py
-´´´
+```
+
 #### Input of prepare_cell_info_before_sequencing.py
 #### Output of prepare_cell_info_before_sequencing.py
 #### Connexion of prepare_cell_info_before_sequencing.pyy with ScPARK scripts
@@ -363,10 +368,12 @@ python GLOW/prepare_cell_info_before_sequencing.py
 ---
 #### Use of launch_read_jsons.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
-´´´
+```sh
 source fateseq_venv/bin/activate
 python GLOW/launch_read_jsons.py
-´´´
+```
+
+
 #### Input of launch_read_jsons.py
 #### Output of launch_read_jsons.py
 #### Connexion of launch_read_jsons.py with ScPARK scripts
