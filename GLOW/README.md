@@ -325,7 +325,7 @@ python GLOW/generate_LCM2uDIS_outputs.py
 
 This window appears:
 
-![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}.
+![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}
 
 Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
 
@@ -335,13 +335,13 @@ xx
 **generate_LCM2uDIS_outputs.py** takes as input `metadata_EndFrame{XX}.xlsx` and ask the user to define the parameters values for signal processing, feature extraction and plot (see [ScPARK/README.md](ScPARK/README.md) for the complete definition). It will then open:
 * the `czi` files to get polarized channel and field center coordinates during LCM, before flipping the frame slide. Each czi path is saved in `metadata_EndFrame{XX}.xlsx` (*Folder* + *File* columns) so if you move your files, think about modifying `metadata_EndFrame{XX}.xlsx` accordingly. 
 * `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` to get cell metadata, CFP/YFP trajectory and centroid coordinated in last frame.
-* `tiff/sequence_annotation.tiff` for each position to have the segmentation mask (like `czi`, tiff paths are saved for each position in the `Result_folder`column of `metadata_EndFrame{XX}.xlsx` so if you move folders, do not forget to modify their path in `metadata_EndFrame{XX}.xlsx`).
+* `tiff/sequence_annotation.tiff` for each position to have the segmentation mask (like `czi`, tiff paths are saved for each position in the *Result_folder* column of `metadata_EndFrame{XX}.xlsx` so if you move folders, do not forget to modify their path in `metadata_EndFrame{XX}.xlsx`).
 
 
 #### Output of generate_LCM2uDIS_outputs.py
 This script generates several outputs:
 * `config_uDIS_plot.ini` where the parameters for signal processing, feature extraction and plotting are saved.
-* `{date}_{time}_microdissection_plot.html/pdf`, the report with the prediction and the display of cell fluorescent dynamics and position at the end of LCM, before and after flip. An example of this report is available in [FateseqNN README](fateseqnn/REAMED.md).
+* `{date}_{time}_microdissection_plot.html/pdf`, the report with the prediction and the display of cell fluorescent dynamics and position at the end of LCM, before and after flip. An example of this report is available in [FateseqNN README](fateseqnn/README.md).
 
 * `{date}_{time}_microdissection_cell_selection.xlsx`, the excel file to be completed at the end of the microdissection. It contains all cell metadata:
     * *Original Cell ID* (Cell ID in the position/field, each filed has a cell number 1, a cell number 2, etc)
@@ -391,28 +391,46 @@ This script generates several outputs:
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
 **generate_LCM2uDIS_outputs.py** runs [ScPARK/post_raw_data_processing/report_generation/LCMM_reports/intercative_LCM2uDIS_outputs.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/intercative_LCM2uDIS_outputs.py). This script follow three steps:
 1. Activate virtual environment *fateseqnn_venv*.
-2. generates phenotype prediction with [ScPARK/phenotype_prediction/test_and_predict/model_predict.py](ScPARK/phenotype_prediction/test_and_predict/model_predict.py)
+2. generates phenotype prediction with [ScPARK/phenotype_prediction/test_and_predict/model_predict.py](ScPARK/phenotype_prediction/test_and_predict/model_predict.py).
 3. generates `{date}_{time}_microdissection_plot.html/pdf`,  `{date}_{time}_microdissection_cell_selection.xlsx` and  `{date}_{time}_Palm_output.txt` with [ScPARK/post_raw_data_processing/report_generation/LCMM_reports/LCM2uDIS_plot.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/LCM2uDIS_plot.py).
 
 ### generate_LCMM_report.py
 ---
+
+This script is used to generate a pdf report of the LCM and microdissection expriment that contains a pdf copy of `{date}_{time}_microdissection_plot.html/pdf` and a pdf version of  `{date}_{time}_microdissection_cell_selection.xlsx` with information on all cells microdissected.
+
 #### Use of generate_LCMM_report.py
+First, `{date}_{time}_microdissection_cell_selection.xlsx` must be filled.
+
 Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCMM_report.py
 ```
+The window on the left image below appears. Click on "Browse" to select `metadata_EndFrame{XX}.xlsx`. The message on the right appear. Click on "OK".
 
+![glow_generate_lcmm_report](GLOW/doc/images/glow_generate_lcmm_report_first_tab.png){width=600px}
+
+Enter additional text to introduce your report. This text will appear on the first page of the report. Click on "Generate LCMM Report". The following message should appear.
+
+![glow_generate_lcmm_report_success](GLOW/doc/images/glow-generate_lcmm_report_succes.png){width=600px}
 
 #### Input of generate_LCMM_report.py
-#### Output of generate_LCMM_report.py
-#### Connexion of generate_LCMM_report.py with ScPARK scripts
+The script ask the user to select `metadata_EndFrame{XX}.xlsx` and will automatically read `{date}_{time}_microdissection_plot.pdf` and `{date}_{time}_microdissection_cell_selection.xlsx` in the same folder.
 
+#### Output of generate_LCMM_report.py
+It will generate first `{date}_{time}_microdissection_cell_selection.pdf`, the pdf equivqlent of `{date}_{time}_microdissection_cell_selection.xlsx`and will concatenate it with `{date}_{time}_microdissection_plot.pdf` to generate `{date}_{time}_microdissection_final_report.pdf`.
+
+
+#### Connexion of generate_LCMM_report.py with ScPARK scripts
+**generate_LCMM_report.py** simply runs [ScPARK/post_raw_data_processing/report_generation/LCMM_reports/pdf_LCMM_final_report.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/pdf_LCMM_final_report.py).
 
 
 
 ### identify_best_phenotyping_time_and_feature.py
 ---
+This script generates an html report to compare the number of outlayer cells using the ranking method developped in *Meyer et al., Cell Systems (2020)* for selected quantitative features (among  *slope_max*, *slope_mean_four_last_frames* and *k* from C8 phenomelogical model) computed for different long-term LCM experiments and different cutoff times selected by the user in the interface. The user can select which experiment he/she wishes to used by filling a `{DateOfComparison}_{TimeOfComparison}_LCM_experiments.xlsx` which is automatically generated and open by the GUI in a folder defined by the user. The final report named `phenotype_prediction_time_and_feature_comparative_report_{DateOfComparison}_{TimeOfComparison}.html` will be saved in the same folder. An example of this report is given in [FateseqNN README](fateseqnn/README.md) in section [**To identify phenotyping window**](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main?ref_type=heads#to-identify-phenotyping-window).
+
 #### Use of identify_best_phenotyping_time_and_feature.py
 
 1. Open a terminal **in FateseqNN folder** and run:
@@ -453,9 +471,13 @@ Once create, you will see the following message appear along with and excel shee
 
 
 #### Input of identify_best_phenotyping_time_and_feature.py
-#### Output of identify_best_phenotyping_time_and_feature.py
-#### Connexion of identify_best_phenotyping_time_and_feature.py with ScPARK scripts
+Ths script simply ask the user to fill and save `{DateOfComparison}_{TimeOfComparison}_LCM_experiments.xlsx`, an xlsx automatically generated by the GUI and save in a folder chosen by the user.
 
+#### Output of identify_best_phenotyping_time_and_feature.py
+If the saving folder does not exist, it will be created along with `{DateOfComparison}_{TimeOfComparison}_LCM_experiments.xlsx` and the html report `phenotype_prediction_time_and_feature_comparative_report_{DateOfComparison}_{TimeOfComparison}.html`.
+
+#### Connexion of identify_best_phenotyping_time_and_feature.py with ScPARK scripts
+In addition to generate the .xlsx, this script calls [ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/compare_LCM_conditions_plot.py](ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/compare_LCM_conditions_plot.py) to generate the html report.
 
 
 ### prepare_cell_info_before_sequencing.py
