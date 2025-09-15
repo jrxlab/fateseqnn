@@ -272,6 +272,32 @@ Go to cluster, open a terminal **in FateseqNN folder** and run:
 source fateseq_venv/bin/activate
 python GLOW/generate_LCM_interactive_report.py
 ```
+The following window will appear.
+
+![glow_glir_first_tab](GLOW/doc/images/glow_GLIR_first_tab.png){width=400px}
+
+Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](ScPARK/README.md). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Please ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
+
+![glow_glir_error_msg](GLOW/doc/images/glow_GLIR_msg_delete_config.png){width=400px}
+
+Rename the existing file or delete it if you do not want to keep it. Once, you have check all parameters, click on "Choose your .pkl to create LCM report".
+
+Select `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` in the analyzed data folder of the experiment.
+
+Several progress bar will appear one after the other following the algorithm. 
+
+Step 1: signal proceesing for C8 phenomenological model calibration, slopes calculation and trajectories plot in the report as defined in the GUI. You can choose between smoothing and filtering for each feature.
+
+![glow_glir_progresstab1](GLOW/doc/images/glow_GLIR_progress_bar1){width=400px}![glow_glir_progresstab2](GLOW/doc/images/glow_GLIR_progress_bar2){width=400px}![glow_glir_progresstab3](GLOW/doc/images/glow_GLIR_progress_bar3){width=400px}
+
+ Step 2: feature extraction from processed CFP/YFP trajectories.
+
+[glow_glir_progresstab4](GLOW/doc/images/glow_GLIR_progress_bar4){width=400px}
+
+Step 3: report generation.
+
+[glow_glir_progresstab5](GLOW/doc/images/glow_GLIR_progress_bar5){width=400px}[glow_glir_progresstab6](GLOW/doc/images/glow_GLIR_progress_bar6){width=400px}
+
 
 #### Input of generate_LCM_interactive_report.py
 **generate_LCM_interactive_report.py** open `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` (you can use also the not corrected one).
