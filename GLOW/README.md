@@ -313,7 +313,10 @@ To generate these reports, **generate_LCM_interactive_report.py** calls [ScPARK/
 
 ### generate_LCM2uDIS_outputs.py
 ---
-#### Use of generate_LCM2uDIS_outputs.py
+
+**generate_LCM2uDIS_outputs.py** is used between short-term LCM and microdissection. After image analysis with **launch_cell_events_pipeline.py** and death time correction with **correct_death_time.py**,  **generate_LCM2uDIS_outputs.py** will predict cell phenotype using CFP/YFP trajectories and other time-resolved features depending of the prediction method your choose at launch. This GUI will generate an html report named `{date}_{time}_microdissection_plot.html` containing the cell phenotype predictions (predicted tolerant, predicted sensitive or Ambiguous/Unpredicted) along with the polarized channel of the last frame acquired during LCM  before and after the flip of the Frame Slide for each position containing selected cells for microdissection (those cells are whether predicted tolerant or sensitive). This script also generates an equivalent file named `{date}_{time}_microdissection_cell_selection.xlsx` to fill after cells have been microdissected with their corresponding well number. Finally, the position of each field post-flip will be saved in `{date}_{time}_Palm_output.txt` so they can be uploaded in Palm software to quickly find all positions for microdissection after flipping the Frame Slide to enables laser capture.
+
+### Use of generate_LCM2uDIS_outputs.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
@@ -321,10 +324,64 @@ python GLOW/generate_LCM2uDIS_outputs.py
 ```
 
 #### Input of generate_LCM2uDIS_outputs.py
+**generate_LCM2uDIS_outputs.py** takes as input:
+* 
+
 #### Output of generate_LCM2uDIS_outputs.py
+This script generates several outputs:
+* `config_uDIS_plot.ini` where the parameters for signal processing, feature extraction and plotting are saved.
+* `{date}_{time}_microdissection_plot.html/pdf`, the report with the prediction and the display of cell fluorescent dynamics and position at the end of LCM, before and after flip. An example of this report is available in [FateseqNN README](fateseqnn/REAMED.md).
+
+* `{date}_{time}_microdissection_cell_selection.xlsx`, the excel file to be completed at the end of the microdissection. It contains all cell metadata:
+    * *Original Cell ID* (Cell ID in the position/field, each filed has a cell number 1, a cell number 2, etc)
+    * *Position*,
+    * *Centroid Last Frame*,
+    * *Date*
+    * *Time of Treatment*
+    * *Time of Treatment*
+    * *Centroid Last Frame*
+    * *Cutoff Time*
+    * *Cell Line*
+    * *Unique ID*: a unique identifiant for each cell in the database (= `{date_of_experiment}_{TimeOfTreatment}_{Position}_{Original Cell ID}`)
+
+    Along with the value of quantitative features for cell apoptosis initiation and the rank during phenotype prediction:
+
+    * CFP/YFP raw signal
+    * *k*
+    * *t0*
+    * *slope_max*,
+    * *slope_mean_four_last_frames*
+    * *successfully_optimized* (from the fit of k and t0 with C8 phenomenological model)
+    * *goodness_of_fit_r2*, (from the fit of k and t0 with C8 phenomenological model)
+    * *Predicted Phenotype*
+    * *phenotype*
+    * *Rank*
+    * *Ranking_feature*
+    * *Cell response phenotype (hi, lo)*: *hi* if predicted "Sensitive", *lo* if predicted "Tolerant"
+
+    and finally columns to be filled after microdissection:
+
+    * *Selected (True/False)*, if you microdissected the cell, it should be True.
+    * *Cell Specific Notes (LCMM)*, to add a comment on the shape of the cell, if a problem happened during microdissection, etc
+    * *WELL ID of Sequencing 96w-PLATE*, well in 96-well plate that the cell cap was stocked in.
+    * *Overall experiment quality (good, ok)*], the user can choose between "poor", "fair" and "perfect"
+    * *Notes of the Overall Experiment*, to add a comment on the quality of the experiment.
+    
+* `{date}_{time}_Palm_output.txt`, a txt file with the coordinates of each acquired field´s center after flipping the Frame Slide.
+
+![glow_lcm2udis_palm_txt](GLOW/doc/images/glow_lcm2udis_palm_txt.png){width=600px}
+
+* all the files generated for phenotype prediction:
+    *  `dataset_fret_{phenotyping_frame_during_training}.pkl` only with the metadata and CFP/YFP trajectory for each cell.
+    * `dataset_{phenotyping_frame_during_training}.npz` : all the dynamics feature for each cell.
+    *  `predictions_{name_PP_CNN_model}.pkl` that contains *Original cell ID*, along with each cell value for *slope_max*, *slope_mean_four_last_frames*, *k* from C8 phenomelogical model and the confidence obtained during cell classification by our CNN (*NN_confidence*). It has also the predicted phenotype (Sensitive, Tolerant or Ambiguous) obtained using the ranking method with each of the three apoptosis initiation quantitative features (*slope_max*, *slope_mean_four_last_frames*, *k*) and the CNN method.
+
 
 #### Connexion of generate_LCM2uDIS_outputs.py with ScPARK scripts
-
+**generate_LCM2uDIS_outputs.py** runs [ScPARK/post_raw_data_processing/report_generation/LCMM_reports/intercative_LCM2uDIS_outputs.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/intercative_LCM2uDIS_outputs.py). This script follow three steps:
+1. Activate virtual environment *fateseqnn_venv*.
+2. generates phenotype prediction with [ScPARK/phenotype_prediction/test_and_predict/model_predict.py](ScPARK/phenotype_prediction/test_and_predict/model_predict.py)
+3. generates `{date}_{time}_microdissection_plot.html/pdf`,  `{date}_{time}_microdissection_cell_selection.xlsx` and  `{date}_{time}_Palm_output.txt` with [ScPARK/post_raw_data_processing/report_generation/LCMM_reports/LCM2uDIS_plot.py](ScPARK/post_raw_data_processing/report_generation/LCMM_reports/LCM2uDIS_plot.py).
 
 ### generate_LCMM_report.py
 ---
