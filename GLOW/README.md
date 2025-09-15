@@ -288,9 +288,9 @@ Several progress bar will appear one after the other following the algorithm.
 
 Step 1: signal proceesing for C8 phenomenological model calibration, slopes calculation and trajectories plot in the report as defined in the GUI. You can choose between smoothing and filtering for each feature.
 
-![glow_glir_progresstab1](GLOW/doc/images/glow_GLIR_progress_bar1.png){width=200px}
-![glow_glir_progresstab2](GLOW/doc/images/glow_GLIR_progress_bar2.png){width=200px}
-![glow_glir_progresstab3](GLOW/doc/images/glow_GLIR_progress_bar3.png){width=200px}
+![glow_glir_progresstab1](GLOW/doc/images/glow_GLIR_progress_bar1.png){width=300px}
+![glow_glir_progresstab2](GLOW/doc/images/glow_GLIR_progress_bar2.png){width=300px}
+![glow_glir_progresstab3](GLOW/doc/images/glow_GLIR_progress_bar3.png){width=300px}
 
  Step 2: feature extraction from processed CFP/YFP trajectories.
 
@@ -303,7 +303,7 @@ Step 3: report generation.
 
 
 #### Input of generate_LCM_interactive_report.py
-**generate_LCM_interactive_report.py** open `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` (you can use also the not corrected one).
+**generate_LCM_interactive_report.py** opens `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` (you can use also the not corrected one).
 
 #### Output of generate_LCM_interactive_report.py
 **generate_LCM_interactive_report.py** saves the configuration parameters in `config_LCM_plot.ini` and generates  `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.html/pdf` (same name as the pkl), all in the same folder than the pkl.
