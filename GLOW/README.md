@@ -323,9 +323,20 @@ source fateseq_venv/bin/activate
 python GLOW/generate_LCM2uDIS_outputs.py
 ```
 
+This window appears:
+
+![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}.
+
+Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the expriment folder you want to analyzed.
+
+xx
+
 #### Input of generate_LCM2uDIS_outputs.py
-**generate_LCM2uDIS_outputs.py** takes as input:
-* 
+**generate_LCM2uDIS_outputs.py** takes as input `metadata_EndFrame{XX}.xlsx` and ask the user to define the parameters values for signal processing, feature extrcation and plot (see [ScPARK/README.md](ScPARK/README.md) for the complete definition). It will then open:
+* the `czi` files to get polarized channel and field center coordinates during LCM, before flipping the frame slide. Each czi path is saved in `metadata_EndFrame{XX}.xlsx` (*Folder* + *File* columns) so if you move your files, think about modifying `metadata_EndFrame{XX}.xlsx` accordingly. 
+* `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` to get cell metadata, CFP/YFP trajectory and centroid coordinated in last frame.
+* `tiff/sequence_annotation.tiff` for each position to have the segmentation mask (like `czi`, tiff paths are saved for each position in the `Result_folder`column of `metadata_EndFrame{XX}.xlsx` so if you move folders, do not forget to modify their path in `metadata_EndFrame{XX}.xlsx`).
+
 
 #### Output of generate_LCM2uDIS_outputs.py
 This script generates several outputs:
