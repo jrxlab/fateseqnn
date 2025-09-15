@@ -3,9 +3,9 @@
 https://www-nature-com.insb.bib.cnrs.fr/articles/s41596-025-01231-y
 -->
 
-**FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for Live-Cell Microscopy (LCM) and before microdissection (uDIS).  The main goal is to produce a **consistent database of single cell profile of isogenic cancer cells in reponse to death ligand, consisting in time-resolved single-cell dynamics from long-term LCM and multi-omics data obtained by coupling short fluorescent dynamics, cell drug response prediction and rna profiles for multi-cancer human cell lines**.
+**FateSeqNN** is an advanced suite of software tools designed to automate cell fate prediction and report generation for Live-Cell Microscopy (LCM) and microdissection (uDIS).  The main goal is to produce a **consistent database of single cell profiles of isogenic cancer cells in reponse to death ligands, consisting in time-resolved cell dynamics from long-term LCM (area, entropy, fluorescent, etc) and multi-omics data obtained by coupling short fluorescent dynamics, predicted drug response and RNA sequencing for multi-cancer human cell lines**.
 
-Part of FateseqNN has been design exclusively for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
+Part of FateseqNN has been designed exclusively for [Fate-Seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6), in order to increase the throughput of the platform and for better reproducibility. **Fate-Seq** is a Live-Cell Microscopy (LCM) pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) designed to identify, isolate and sequence predicted sensitive and predicted tolerant isogenic cancer cells to TRAIL (tumor-necrosis-factor related apoptosis inducing ligand), building an unique single-cell multi-omic database. Using this data, we are able to identify differentially expressed genes and potential therapeutic co-targets to rationally design drug combinations with TRAIL, improving its efficacy.
  
 
 FATE-SEQNN allows: 
@@ -14,23 +14,23 @@ FATE-SEQNN allows:
 
 * The **automated reporting of experiments with live-cell imaging** to speed up your LCM analysis, identify a phenotyping window or combine single-cell dynamics features with their RNAseq profiles. 
 
-* The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (prediction) in step 4. 
+* The **early prediction of cellular drug response from single-cell fluorescence trajectories** by a convolutional neural network and cell ranking (phenotype prediction (PP)). 
 
-* The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)) in step 7. 	 
+* The **identification of differentially expressed genes between predicted tolerant & sensitive cells** and potential therapeutic targets after genes priorization (see [rna-seq-analysis](ScPARK/rna_seq_analysis/README.md)). 	 
 
-* The possibility to build your own database using both this Python pipeline and our protocols. 
+* The possibility to build your own database using both out Python pipeline and our protocols. 
 
-To date, FateseqNN helps us build **our  database composed of >20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers**.
-
-> [!IMPORTANT]
-> FateseqNN also integrates [cell-events pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline), a Python framework for LCM image analysis for automated cell segmentation, cell tracking and cell events detection (death and division). We have built upon the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline) to fit our needs. During installation, you will have to clone this [cell-events pipeline repository] forked from the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline)
-
+To date, FateseqNN helped us build **our  database composed of >20 000 cell trajectories analyzed from pancreatic, colorectal & cervical cancers**.
 
 > [!IMPORTANT]
-> **This README only contains installation instructions and the different reports generated by FateseqNN.** [GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN GUIs.**  [ScPARK/README.md](ScPARK/README.md) contains the descriptions of the main algorithms behind FateseqNN and the configuration of our signal processing and quantitative features of cell death initiation algorithm.
+> FateseqNN also integrates [cell-events pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline), a Python framework for LCM image analysis for automated cell segmentation, cell tracking and cell events detection (death and division). We have built upon the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline) to fit our needs. During installation, you will have to clone this [cell-events pipeline repository](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline), our modified pipeline forked from the [original pipeline](https://gitlab.inria.fr/edebreuv/cell-events-pipeline)
 
 
 FateseqNN is organized in two folders: **GLOW** (Graphical user interfaces for Live-cell Observation Workflow) that provides a user-friendly way to use our computational pipeline and organize our database, and **ScPARK** (Single-cell Phenotyping and Automated Report Kit) that contains all the scripts to analyze raw data from live-cell microscopy, predict cell future drug response and automatically generate experiment reports.
+
+> [!IMPORTANT]
+> **This README only contains installation instructions and the different reports generated by FateseqNN.** [GLOW/README.md](GLOW/README.md) contains all the procedures to use FateSeqNN GUIs. [ScPARK/README.md](ScPARK/README.md) contains  the configuration of our signal processing and quantitative features of cell death initiation algorithm.
+
 
 
 ![FateseqNNArchitecture.png](GLOW/doc/images/FateseqNNArchitecture.png){width=600px}
