@@ -215,21 +215,41 @@ You can use [GLOW/generate_LCM_interactive_report.py](GLOW/generate_LCM_interact
 
 * A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The higher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, to validate a dose-effect and a positive response to TRAIL, we check:
     * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
+
+    ![LCMreportfate](GLOW/doc/images/LCMreport_fate_page.png){width=400px}
+
     * Cell count according to phenotype.  **Cell phenotype** can be
         * **Tolerant** if cell is still alive after phenotyping_time (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)), 
         * **Sensitive** if cell is dead by phenotyping_time, 
         * **Discarded** if cells are lost during cell-events-pipeline tracking or if the experimentalist discarded the cell during death-time correction (see Step 6)
         * **Dividing** if cells have split during experiments. Sister cells have the same trajectories before split. 
     Each phenotype corresponds to specific death times (Tolerant: Inf, Sensitive: Positive Int indicating frame of death, Discarded: NaN, Dividing: Negative Number indicating dividing frame) attributed to each cell by cell-events pipeline that can be corrected during step 6 using correct_death_time.py GUI.
+    
+    ![LCMreportphe](GLOW/doc/images/LCMreport_phenotype_page.png){width=400px}
+
     * Cell trajectories colored according to fate and phenotype.
+
+    ![LCMreportphetraj](GLOW/doc/images/LCMreport_phen_traj_page.png){width=400px}
+
+
     * Quantitative features characterizing cell ability to undergo apoptosis in response to TRAIL:
         * k parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
+
+      ![LCMreportkvstau](GLOW/doc/images/LCMreport_kvstau_page.png){width=400px}
+
         * slope max: maximum of CFP/YFP trajectory derivative.
+
+      ![LCMreportslope](GLOW/doc/images/LCMreport_slope_page.png){width=400px}
+
         * slope mean: mean derivative of CFP/YFP trajectory computed on the last four frames before time cutoff (defined in generate_LCM_interactive_plot.py GUI second tab, see [Understanding Configuration files](#understanding-configurations-files)).
+
         * Death time distribution. 
+
+      ![death](GLOW/doc/images/LCMreport_death_page.png){width=400px}
+
 * A tab per well (or position or drug/cell line according to the layout you chose) summarizing cell counting according to phenotype and fate, cell CFP/YFP trajectories, C8 activation rates (k from C8 phenomenological model and slopes) and death time distribution.
 
-xx include report
+![LCMreportwell](GLOW/doc/images/LCMreport_well_page.png){width=600px}
 
 ### To identify phenotyping window 
 After several LCMs you are ready to identify the best phenotyping time and feature to predict the future drug response of single-cells treated with TRAIL. The best time is the soonest as possible (to avoid TRAIL impacting the naive cell state before sequencing) but also a time when several sensitive cells and tolerant cells can be identified by the non-overlapping method presented in our first study.
