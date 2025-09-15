@@ -152,8 +152,19 @@ Go to cluster, open a terminal **in FateseqNN folder** and run:
 source fateseq_venv/bin/activate
 python GLOW/launch_cell_events_pipeline.py
 ```
+You will see this interface appears
 
+![glow_lcep1tab](GLOW/doc/images/glow_LCEP_first_tab.png){width=400px}
 
+Click on "Metadata.xlsx" to select the `metadata.xlsx` of the experiment you want to analyze (should be saved in `path_to_analyzed_LCM_folder`). Once loaded, the interface looks like this
+
+![glow_lcep1tab_filled](GLOW/doc/images/glow_LCEP_first_tab_filled.png){width=400px}
+
+Go to the second tab to define cell-events pipeline parameters. They will be saved in `config.ini` in the same folder as `metadata.xlsx`.
+
+![glow_lcep2tabd](GLOW/doc/images/glow_LCEP_second_tab.png){width=400px}
+
+Click on Laucnh Cell Events Pipeline" to launch your analysis.
 
 #### Input of launch_cell_events_pipeline.py
 **launch_cell_events_pipeline.py** will ask the user to select `metadata.xlsx` in `path_to_analyzed_LCM_folder/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` and fill a second tab to configurate cell-events pipeline (see [ScPARK/README](ScPARK/README.md) for the details of these parameters). These parameters will be saved in a configuration file named `config.ini` similar to this [template](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/config/config.ini?ref_type=heads).
