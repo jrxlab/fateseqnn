@@ -200,7 +200,7 @@ To test html outputs, use [Diffchecker](https://www.diffchecker.com/text-compare
 
 
 ## Which type of report you can generate with FateSeqNN
-As a reminder, FateSeq is an experimental platform for generating a database of same-cell profiles in response to death ligands from panels of human cancer cell lines, in the form of single-cell multi-omic data using Fateseq protocol or dynamic features of isogenic single-cells tracked over time during Live-Cell Microscopy (LCM). To execute this goal, FateseqNN provides different scripts to generate summary reports after LCM, html to select phenotyping window, select the best prediction method to determine cell phenotype between LCM and microdissection (LCMM), report after LCMM or plot cell lineage and comparative plot between sister cells.
+As a reminder, FateSeq is an experimental platform for generating a database of same-cell profiles in response to death ligands from panels of human cancer cell lines, in the form of single-cell multi-omic data using Fateseq protocol or dynamic features of isogenic single-cells tracked over time during Live-Cell Microscopy (LCM). To execute this goal, FateseqNN provides different scripts to generate summary reports after LCM, html to select phenotyping window, select the best prediction method to determine cell phenotype between LCM and microdissection (LCMM), report after LCMM or plot cell lineage and comparative plot between sister cells. Here, we present the report you can generate with our platform. See [GLOW README](GLOW/README.md) to learn how to generate them.
 
 
 ### For long-term LCM
