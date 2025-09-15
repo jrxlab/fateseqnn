@@ -288,15 +288,18 @@ Several progress bar will appear one after the other following the algorithm.
 
 Step 1: signal proceesing for C8 phenomenological model calibration, slopes calculation and trajectories plot in the report as defined in the GUI. You can choose between smoothing and filtering for each feature.
 
-![glow_glir_progresstab1](GLOW/doc/images/glow_GLIR_progress_bar1){width=400px}![glow_glir_progresstab2](GLOW/doc/images/glow_GLIR_progress_bar2){width=400px}![glow_glir_progresstab3](GLOW/doc/images/glow_GLIR_progress_bar3){width=400px}
+![glow_glir_progresstab1](GLOW/doc/images/glow_GLIR_progress_bar1){width=400px}
+![glow_glir_progresstab2](GLOW/doc/images/glow_GLIR_progress_bar2){width=400px}
+![glow_glir_progresstab3](GLOW/doc/images/glow_GLIR_progress_bar3){width=400px}
 
  Step 2: feature extraction from processed CFP/YFP trajectories.
 
-[glow_glir_progresstab4](GLOW/doc/images/glow_GLIR_progress_bar4){width=400px}
+![glow_glir_progresstab4](GLOW/doc/images/glow_GLIR_progress_bar4){width=400px}
 
 Step 3: report generation.
 
-[glow_glir_progresstab5](GLOW/doc/images/glow_GLIR_progress_bar5){width=400px}[glow_glir_progresstab6](GLOW/doc/images/glow_GLIR_progress_bar6){width=400px}
+![glow_glir_progresstab5](GLOW/doc/images/glow_GLIR_progress_bar5){width=400px}
+![glow_glir_progresstab6](GLOW/doc/images/glow_GLIR_progress_bar6){width=400px}
 
 
 #### Input of generate_LCM_interactive_report.py
