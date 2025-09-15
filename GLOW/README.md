@@ -160,11 +160,11 @@ Click on "Metadata.xlsx" to select the `metadata.xlsx` of the experiment you wan
 
 ![glow_lcep1tab_filled](GLOW/doc/images/glow_LCEP_first_tab_filled.png){width=400px}
 
-Go to the second tab to define cell-events pipeline parameters. They will be saved in `config.ini` in the same folder as `metadata.xlsx`.
+Go to the second tab to define cell-events pipeline parameters. A definition of each parameters is provided in[cell-events pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/). They will be saved in `config.ini` in the same folder as `metadata.xlsx`.
 
 ![glow_lcep2tabd](GLOW/doc/images/glow_LCEP_second_tab.png){width=400px}
 
-Click on Laucnh Cell Events Pipeline" to launch your analysis.
+Click on Launch Cell Events Pipeline" to launch your analysis.
 
 #### Input of launch_cell_events_pipeline.py
 **launch_cell_events_pipeline.py** will ask the user to select `metadata.xlsx` in `path_to_analyzed_LCM_folder/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` and fill a second tab to configurate cell-events pipeline (see [ScPARK/README](ScPARK/README.md) for the details of these parameters). These parameters will be saved in a configuration file named `config.ini` similar to this [template](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/config/config.ini?ref_type=heads).
@@ -278,7 +278,6 @@ python GLOW/generate_LCMM_report.py
 
 #### Input of generate_LCMM_report.py
 #### Output of generate_LCMM_report.py
-#### Understanding a LCMM report
 #### Connexion of generate_LCMM_report.py with ScPARK scripts
 
 
@@ -327,8 +326,6 @@ Once create, you will see the following message appear along with and excel shee
 
 #### Input of identify_best_phenotyping_time_and_feature.py
 #### Output of identify_best_phenotyping_time_and_feature.py
-
-#### Understanding a phenotype prediction time and feature comparative html report
 #### Connexion of identify_best_phenotyping_time_and_feature.py with ScPARK scripts
 
 
@@ -344,7 +341,7 @@ python GLOW/prepare_cell_info_before_sequencing.py
 
 #### Input of prepare_cell_info_before_sequencing.py
 #### Output of prepare_cell_info_before_sequencing.py
-#### Connexion of prepare_cell_info_before_sequencing.pyy with ScPARK scripts
+#### Connexion of prepare_cell_info_before_sequencing.py with ScPARK scripts
 
 ### launch_read_jsons.py
 ---
