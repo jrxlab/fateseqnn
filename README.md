@@ -229,11 +229,11 @@ You can use [GLOW/generate_LCM_interactive_report.py](GLOW/generate_LCM_interact
 
     * Cell trajectories colored according to fate and phenotype.
 
-    ![LCMreportphetraj](GLOW/doc/images/LCMreport_phen_traj_page.png){width=400px}
+    ![LCMreportphetraj](GLOW/doc/images/LCMreport_phe_traj_page.png){width=400px}
 
 
     * Quantitative features characterizing cell ability to undergo apoptosis in response to TRAIL:
-        * k parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
+        * k and tau parameters from Roux C8 phenomenological model (*Roux J. et al, MSB (2015)*).
 
       ![LCMreportkvstau](GLOW/doc/images/LCMreport_kvstau_page.png){width=400px}
 
