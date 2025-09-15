@@ -209,7 +209,10 @@ The goal of a long-term LCM  is to select which cell clone will be used and thei
 This validation will indicate if these cell lines are good candidates for Fate-seq NN analysis, and it relies on long term LCM to: (1) Check the C8 activity of the selected clone, (2) Check the existence of a biological threshold by computing the C8 activation rate, (3) Check if the maximum of C8 activation rate is a good predictor of the cell phenotype between 1 and 3 hours. The biological threshold allows, in long term LCM, to separate sensitive and tolerant cells depending on their C8 activation rate. 
 
 You can use [GLOW/generate_LCM_interactive_report.py](GLOW/generate_LCM_interactive_report.py]) to generate an LCM report. An LCM report has three different types of tabs:
-* A first tab with Experiment metadata and information on the pipeline parametrization.
+* A first tab with Experiment metadata and information on the pipeline parametrization.        
+
+ ![LCMreport1tab](GLOW/doc/images/LCMreport_first_page.png){width=600px}
+
 * A tab per important feature characterizing cells ability to undergo apoptosis. Usually, cells dying from apoptosis die between one and 6 hours after treatment, showing a higher slope in CFP/YFP trajectory than their tolerant counterparts (see *Roux J. et al, MSB (2015)*). The higher the dose, the faster sensitive cells are dying and the steeper their slope become. Therefore, to validate a dose-effect and a positive response to TRAIL, we check:
     * Cell count according to fate. **Cell fate** can be **Surviving** if cell is still alive at the end of the LCM experiment or **Dead** if cell is dead, whether the experiment is 2 hours or 12 hours long.
     * Cell count according to phenotype.  **Cell phenotype** can be
