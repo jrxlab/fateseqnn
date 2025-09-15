@@ -50,7 +50,7 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 > Most of these script read automatically files according to their name and overwrite the existing ones so be careful to rename your files before re-running a GUI script. Only the existence of `config_{xx}.ini` in an anlyzed folder will raise a warning. 
 
 > [!IMPORTANT]
-> This scripts allow the creation of a database  with a specific architecture, organized in three main folders:
+> These scripts allow the creation of a database  with a specific architecture, organized in three main folders:
 1. **01_Raw_data**, organized per year and date of experiment that contains all .czi saved during LCM by Zeiss microscope (path defined by `default_raw_data_folder` in [GLOW/config_glow.ini](GLOW/config_glow.ini)).
 2. 02_Analyzed_data, split into:
     * **Image_Analysis**, organized per year and date of experiment that contains all the output from FateSeqNN pipeline (path defined by `default_saving_folder` in [GLOW/config_glow.ini](GLOW/config_glow.ini)).
@@ -64,6 +64,8 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 * The folder containing all the training datasets for the training and testing of our CNN for phenotype prediction should be **Training_PP_NN**.
 * **prepare-cell_info_before_sequencing.py** ask the user to create or use and existing folder that could be anywhere. We recommend to create a folder per Cell Line clone in **03_RNAseq_data** where you will also save RNAseq data after profiling.
 
+> [!IMPORTANT]
+> By default `{Date}` refers to the date of the analyzed LCM experiment, `{Time}` to its "Time of Acquisition" (starting time of LCM) and `{XX}`to the last frame used during image analysis.
 
 
 ### edit_global_metadata.py and edit_metadata_per_well.py
@@ -373,35 +375,34 @@ This script generates several outputs:
 * `{date}_{time}_microdissection_plot.html/pdf`, the report with the prediction and the display of cell fluorescent dynamics and position at the end of LCM, before and after flip. An example of this report is available in [FateseqNN README](fateseqnn/README.md).
 
 * `{date}_{time}_microdissection_cell_selection.xlsx`, the excel file to be completed at the end of the microdissection. It contains all cell metadata:
-    * *Original Cell ID* (Cell ID in the position/field, each filed has a cell number 1, a cell number 2, etc)
-    * *Position*,
-    * *Centroid Last Frame*,
-    * *Date*
-    * *Time of Treatment*
-    * *Time of Treatment*
-    * *Centroid Last Frame*
-    * *Cutoff Time*
-    * *Cell Line*
+    * *Original Cell ID*: Cell ID in the position/field, each filed has a cell number 1, a cell number 2, etc.
+    * *Position*: Position/field of the cell.
+    * *Centroid Last Frame*: Cell coordinates **with respect to the Position**.
+    * *Date*: Date of experiment.
+    * *Time of Treatment*: Time of drug input.
+    * *Time of Acquisition*: Starting time of LCM after drug input.
+    * *Cutoff Time*: Time in minutes at which the quantitatives features have been calculated, usually end time of LCM for LCMM.
+    * *Cell Line*.
     * *Unique ID*: a unique identifiant for each cell in the database (= `{date_of_experiment}_{TimeOfTreatment}_{Position}_{Original Cell ID}`)
 
     Along with the value of quantitative features for cell apoptosis initiation and the rank during phenotype prediction:
 
-    * CFP/YFP raw signal
-    * *k*
-    * *t0*
-    * *slope_max*,
-    * *slope_mean_four_last_frames*
-    * *successfully_optimized* (from the fit of k and t0 with C8 phenomenological model)
+    * CFP/YFP raw signal.
+    * *k* from C8 phenomelogical model defined in *Roux et al., MSB (2015)*.
+    * *t0* from C8 phenomelogical model defined in *Roux et al., MSB (2015)*
+    * *slope_max*: maximum of the CFP/YFP derivative  AFTER signal processing and cut at *cutoff* time.
+    * *slope_mean_four_last_frames*: mean of the four last frames of the CFP/YFP derivative AFTER signal processing and cut at *cutoff* time.
+    * *successfully_optimized* (from the fit of k and t0 with C8 phenomenological model, True if the algorithme found a minimum before running out of iteration)
     * *goodness_of_fit_r2*, (from the fit of k and t0 with C8 phenomenological model)
-    * *Predicted Phenotype*
-    * *phenotype*
-    * *Rank*
-    * *Ranking_feature*
+    * *phenotype*: phenotype identified during signal processing, all will be tolerant during LCMM since all cells selected are still alive at the end of the short-term LCM. 
+    * *Ranking_feature*: feature used to predict cell phenotype using the ranking method or the CNN (must be *slope_max*, *slope_mean_four_last_frames*, *k* (from C8 phenomelogical model) or *NN_confidence*  (confidence obtained during cell classification by our CNN)). This feature must be defined in the first tab of the GUI. By default, it is *slope_mean_four_last_frames*.
+    * *Rank*: cell rank during phenotype prediction using *ranking_feature*. Cells ranked first are predicted "Sensitive", cells ranked last are predicted "Tolerant", the rest is predicted "Ambiguous" but do not appear in this excel file since they have not been selected for microdissection.
+    * *Predicted Phenotype*: "S" for "Sensitive" or "T" for "Tolerant"
     * *Cell response phenotype (hi, lo)*: *hi* if predicted "Sensitive", *lo* if predicted "Tolerant"
 
     and finally columns to be filled after microdissection:
 
-    * *Selected (True/False)*, if you microdissected the cell, it should be True.
+    * *Selected (True/False)*, if cell have been microdissected, it should be **True**.
     * *Cell Specific Notes (LCMM)*, to add a comment on the shape of the cell, if a problem happened during microdissection, etc
     * *WELL ID of Sequencing 96w-PLATE*, well in 96-well plate that the cell cap was stocked in.
     * *Overall experiment quality (good, ok)*], the user can choose between "poor", "fair" and "perfect"
@@ -511,6 +512,9 @@ In addition to generate the .xlsx, this script calls [ScPARK/post_raw_data_proce
 
 ### prepare_cell_info_before_sequencing.py
 ___
+
+This script is used before sending our microdissected cell samples to sequencing. The user will fill in an excel file automatically generated by the script called `{folder_name}_{date of code run}_{time of code run}_LCMM_experiments.xlsx` with the LCMM dates of each cell sample. Then, the script will read the corresponding `{date}_{time}_microdissection_cell_selection.xlsx`, keep only microdissected cells and generate an unique `{folder_name}_{date of code run}_{time of code run}_cell_info.xlsx` file with all columns from `{date}_{time}_microdissection_cell_selection.xlsx`. This file will be used later to process RNAseq data and identify differentially expressed genes.
+
 #### Use of prepare_cell_info_before_sequencing.py
 Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
