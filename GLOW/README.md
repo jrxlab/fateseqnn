@@ -18,7 +18,7 @@ users to select options both for the signal processing of the FRET ratios and co
 - The [identify_best_phenotyping_time_and_feature.py](identify_best_phenotyping_time_and_feature.py) script is used to compare different Long-term LCMs to identify for each cell line, good experiment set-up (coating, phenotyping time, phenotyping features).
 - The [launch_read_jsons.py](launch_read_jsons.py) script is used to generate the pkl combining all cell trajectories from each position with their death time and metadata for one experiment. By default, it combines FRET (CFP/YFP) trajectories but you can choose any available feature by adding them first in config_glow.ini and then selected then in the GUI.
 
-In the following document, you will find how to configurate all these GUI, how to [use each GUI](#use-of-each-gui) alone, what their input/outputs are and how they are connected to ScPARK scripts.
+In the following document, you will find how to configurate all these GUI, how to [use each GUI](#use-of-each-gui) alone, what their input/outputs are how they are connected to ScPARK scripts.
 
 
 ## ⚙️ Configuration
@@ -78,19 +78,19 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 **Edit_global_metadata.py** should be installed on the computer connected to the microscope. This script allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.py**  should be run on the cluster to save metadata per experimental well such as drug used, cell line and corresponding clone, control well, etc. The output path structure is assumed to be `path/to/Database/02-Analyzed_data/Image_analysis/YEAR`.
 #### Use of edit_global_metadata.py and edit_matadata_per_well.py
-Run the following command on the microscope computer to launch **edit_global_metadata.py**:
+1. Run the following command on the microscope computer to launch **edit_global_metadata.py**:
 ```sh
 python GLOW/edit_global_metadata.py
 ```
 
-Go to cluster, open a terminal in FateseqNN folder and run:
+2. Go to cluster, open a terminal in FateseqNN folder and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/edit_metadata_per_well.py
 ```
 
 
-After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
+3. After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
 to open a folder, so be sure to click far enough down so that you're within the folder.
 
 ![Opening folder on Unix](GLOW/doc/images/open_folder_unix.png){width=400px}
@@ -106,7 +106,7 @@ If the metadata.txt file exists in that folder
 
 In either case, these can be edited and there is no restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
 
-The user must fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
+4. Fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
 
 ![Edit well metadata window](GLOW/doc/images/edit_metadata_well.png){width=400px}
 
@@ -117,7 +117,7 @@ For now this will only be stored as metadata in the metadata.xlsx file and not u
 ![Edit metadata filled out](GLOW/doc/images/edit_metadata3.png){width=400px}
 
 
-After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically create a new folder under the directory `path_to_analyzed_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) with the same name as the CZI folder name. Beneath that directory, the file metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
+5. After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically create a new folder under the directory `path_to_analyzed_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) with the same name as the CZI folder name. Beneath that directory, the file metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
 
 ![Save message with folder](GLOW/doc/images/save_message.png){width=400px}
 
@@ -173,7 +173,7 @@ you want to before you run. For example, if you want to run everything with the 
 rename the top folder and then launch the pipeline, rather than launching the pipeline and then renaming the folder.
 
 #### Use of launch_cell_events_pipeline.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/launch_cell_events_pipeline.py
@@ -182,15 +182,15 @@ You will see this interface appears
 
 ![glow_lcep1tab](GLOW/doc/images/glow_LCEP_first_tab.png){width=400px}
 
-Click on "Metadata.xlsx" to select the `metadata.xlsx` of the experiment you want to analyze (should be saved in `path_to_analyzed_LCM_folder`). Once loaded, the interface looks like this
+2. Click on "Metadata.xlsx" to select the `metadata.xlsx` of the experiment you want to analyze (should be saved in `path_to_analyzed_LCM_folder`). Once loaded, the interface looks like this
 
 ![glow_lcep1tab_filled](GLOW/doc/images/glow_LCEP_first_tab_filled.png){width=400px}
 
-Go to the second tab to define cell-events pipeline parameters. A definition of each parameters is provided in[cell-events pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/). They will be saved in `config.ini` in the same folder as `metadata.xlsx`.
+3. Go to the second tab to define cell-events pipeline parameters. A definition of each parameters is provided in[cell-events pipeline README](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/). They will be saved in `config.ini` in the same folder as `metadata.xlsx`.
 
 ![glow_lcep2tabd](GLOW/doc/images/glow_LCEP_second_tab.png){width=400px}
 
-Click on Launch Cell Events Pipeline" to launch your analysis.
+4. Click on Launch Cell Events Pipeline" to launch your analysis. The analysis can take some time. It is ready when the pickle is generated in the analyzed data folder.
 
 #### Input of launch_cell_events_pipeline.py
 **launch_cell_events_pipeline.py** will ask the user to select `metadata.xlsx` in `path_to_analyzed_LCM_folder/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` and fill a second tab to configurate cell-events pipeline (see [ScPARK/README](ScPARK/README.md) for the details of these parameters). These parameters will be saved in a configuration file named `config.ini` similar to this [template](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline/-/blob/main/config/config.ini?ref_type=heads).
@@ -253,7 +253,7 @@ corrections, be sure to delete intermediary files and rename the final version s
 This script does not call any script from ScPARK.
 
 #### Use of correct_death_time.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/correct_death_time.py
@@ -263,18 +263,18 @@ This window will open:
 
 ![glow_cdt_firsttab](GLOW/doc/images/glow_CDT_first_tab.png){width=400px}
 
-Select the pickle file `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}.pkl` to correct. It will be loaded and you will see the three columns filled.
+2. Select the pickle file `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}.pkl` to correct. It will be loaded and you will see the three columns filled.
 
 ![glow_cdt_firsttab_filled](GLOW/doc/images/glow_CDT_first_tab_filled.png){width=400px}
 
-To check the accuracy of the detection for one cell, you can manually open both `czi` and `tiff/sequence-annotation.tiff` corresponding to the cell position with Fiji/ImageJ. The `tiff` file will help you locate the cell in the `czi` using its "original cell ID". To speed up the process, you can use our imageJ script in [ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm](ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm) and drag it in imageJ.  You simply have to modify the first lines to enter path to raw and analyzed data folders and the position/well number you want to open.
+3. To check the accuracy of the detection for one cell, you can manually open both `czi` and `tiff/sequence-annotation.tiff` corresponding to the cell position with Fiji/ImageJ. The `tiff` file will help you locate the cell in the `czi` using its "original cell ID". To speed up the process, you can use our imageJ script in [ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm](ScPARK/imageJ_helpers/open_verif_segmentation_mask_vs_channel.ijm) and drag it in imageJ.  You simply have to modify the first lines to enter path to raw and analyzed data folders and the position/well number you want to open.
 
 If the death time in the interface do not match what you see on the czi (wrong time of death, lost cell, weird shape), double-click on the death time you want to correct and edit its death time, validate it by clicking "enter".
 
 
 ![glow_cdt_firsttab_edit](GLOW/doc/images/glow_CDT_first_tab_editing.png){width=400px}
 
-Once you have finished, click on "Save Changes".
+4. Once you have finished, click on "Save Changes".
 
 A "Success message" will appear.
 
@@ -299,7 +299,7 @@ This script is used to generate a report after long-term LCM using the .
 `{date}_{time}_microdissection_cell_selection.xlsx`, the excel file containing informations on each microdissected cell, it will overwrite it! If you want to re-run the script, renamed `{date}_{time}_microdissection_cell_selection.xlsx` before. 
 
 #### Use of generate_LCM_interactive_report.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCM_interactive_report.py
@@ -308,13 +308,13 @@ The following window will appear.
 
 ![glow_glir_first_tab](GLOW/doc/images/glow_GLIR_first_tab.png){width=400px}
 
-Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](ScPARK/README.md). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
+2. Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](ScPARK/README.md). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
 
 ![glow_glir_error_msg](GLOW/doc/images/glow_GLIR_msg_delete_config.png){width=400px}
 
 Rename the existing file or delete it if you do not want to keep it. Once, you have check all parameters, click on "Choose your .pkl to create LCM report".
 
-Select `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` in the analyzed data folder of the experiment.
+3. Select `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` in the analyzed data folder of the experiment.
 
 Several progress bar will appear one after the other following the algorithm. 
 
@@ -333,7 +333,7 @@ Step 3: report generation.
 ![glow_glir_progresstab5](GLOW/doc/images/glow_GLIR_progress_bar5.png){width=300px}
 ![glow_glir_progresstab6](GLOW/doc/images/glow_GLIR_progress_bar6.png){width=300px}
 
-
+The program has succesfully run if `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.html` appear in the result folder.
 #### Input of generate_LCM_interactive_report.py
 **generate_LCM_interactive_report.py** opens `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl` (you can use also the not corrected one).
 
@@ -353,7 +353,7 @@ To generate these reports, **generate_LCM_interactive_report.py** calls [ScPARK/
 `{date}_{time}_microdissection_cell_selection.xlsx`, the excel file containing informations on each microdissected cell, it will overwrite it! If you want to re-run the script, renamed `{date}_{time}_microdissection_cell_selection.xlsx`,  `predictions_{name_PP_CNN_model}.pkl` and  `{date}_{time}_microdissection_plot.html` before. 
 
 ### Use of generate_LCM2uDIS_outputs.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCM2uDIS_outputs.py
@@ -363,7 +363,9 @@ This window appears:
 
 ![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}
 
-Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+2. Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+
+3. Click on "Generate LCM2UDIS outputs".
 
 xx
 
@@ -435,18 +437,18 @@ This script generates several outputs:
 This script is used to generate a pdf report of the LCM and microdissection expriment that contains a pdf copy of `{date}_{time}_microdissection_plot.html/pdf` and a pdf version of  `{date}_{time}_microdissection_cell_selection.xlsx` with information on all cells microdissected.
 
 #### Use of generate_LCMM_report.py
-First, `{date}_{time}_microdissection_cell_selection.xlsx` must be filled.
+1. Fill `{date}_{time}_microdissection_cell_selection.xlsx`.
 
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+2. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/generate_LCMM_report.py
 ```
-The window on the left image below appears. Click on "Browse" to select `metadata_EndFrame{XX}.xlsx`. The message on the right appear. Click on "OK".
+3. The window on the left image below appears. Click on "Browse" to select `metadata_EndFrame{XX}.xlsx`. The message on the right appear. Click on "OK".
 
 ![glow_generate_lcmm_report](GLOW/doc/images/glow_generate_lcmm_report_first_tab.png){width=600px}
 
-Enter additional text to introduce your report. This text will appear on the first page of the report. Click on "Generate LCMM Report". The following message should appear.
+4. Enter additional text to introduce your report. This text will appear on the first page of the report. Click on "Generate LCMM Report". The following message should appear.
 
 ![glow_generate_lcmm_report_success](GLOW/doc/images/glow-generate_lcmm_report_succes.png){width=300px}
 
@@ -521,16 +523,18 @@ ___
 This script is used before sending our microdissected cell samples to sequencing. The user will fill in an excel file automatically generated by the script called `{folder_name}_{date of code run}_{time of code run}_LCMM_experiments.xlsx` within the folder of his choice named "folder_name" in the following. This excel file must contain the LCMM dates of each cell sample to be sent. Then, the script will read the corresponding `{date}_{time}_microdissection_cell_selection.xlsx`, keep only microdissected cells and generate an unique `{folder_name}_{date of code run}_{time of code run}_cell_info.xlsx` file with all columns from `{date}_{time}_microdissection_cell_selection.xlsx`. This file will be used later to process RNAseq data and identify differentially expressed genes.
 
 #### Use of prepare_cell_info_before_sequencing.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Ensure that `{date}_{time}_microdissection_cell_selection.xlsx` have been filled out.
+
+2. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/prepare_cell_info_before_sequencing.py
 ```
-This window will appear
+This window will appear.
 
 ![GLOW/doc/images/glow_prep_cell_info_first_tab](GLOW/doc/images/glow_prep_cell_info_first_tab.png){width=400px}
 
-Click on "Start Process". You will be asked to select an existing repository or create one. We recommend to create a new one in **03_RNAseq_data** folder named by the name of your clone and cell line you carried out LCMM on.
+3. Click on "Start Process". You will be asked to select an existing repository or create one. We recommend to create a new one in **03_RNAseq_data** folder named by the name of your clone and cell line you carried out LCMM on.
 
 ![GLOW/doc/images/glow_prep_cell_info_second_tab](GLOW/doc/images/glow_prep_cell_seq_CREATE_repo.png){width=400px}
 
@@ -538,11 +542,11 @@ If you created a new folder, you will see the following window appear. Click on 
 
 ![GLOW/doc/images/glow_prep_cell_info_sucess_creation_tab](GLOW/doc/images/glow_prep_cell_seq_repo_success.png){width=400px}
 
-Once the folder is selected/created, you see an excel file open with example rows. Delete the rows and fill them with the date of experiments of each sample you want to send to sequencing.
+4. Once the folder is selected/created, you see an excel file open with example rows. Delete the rows and fill them with the date of experiments of each sample you want to send to sequencing.
 
 ![GLOW/doc/images/glow_prep_cell_info_third_tab](GLOW/doc/images/glow_prep_cell_seq_excel_file.png){width=400px}
 
-Save your excel file and Click on "OK".
+5. Save your excel file and Click on "OK".
 
 On the terminal, a message for each file open will be printed. If the date you put in the excel does not match any experiment in the database, you wil read "No corresponding folder to + {date}". The algorithm will simply ignore this date and continue.
 
@@ -582,7 +586,7 @@ If the feature does not exist for the LCM to analyze, an error message will appe
 
 
 #### Use of launch_read_jsons.py
-Go to cluster, open a terminal **in FateseqNN folder** and run:
+1. Go to cluster, open a terminal **in FateseqNN folder** and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/launch_read_jsons.py
@@ -591,11 +595,11 @@ This window will appear.
 
 ![GLOW/doc/images/glow_lrj1](GLOW/doc/images/glow_LRJ_first_tab.png){width=400px}
 
-Click on "Choose" to open `metadataEndFrame{XX}.xlsx`. Then select the feature to extract.
+2. Click on "Choose" to open `metadataEndFrame{XX}.xlsx`. Then select the feature to extract.
 
 ![GLOW/doc/images/glow_lrj2](GLOW/doc/images/glow_LRJ_first_tab_hover.png){width=400px}
 
-Click on "Launch Read Jsons". If the feature does not exist in the `json`, this message will appear.
+3. Click on "Launch Read Jsons". If the feature does not exist in the `json`, this message will appear.
 
 xx.
 
