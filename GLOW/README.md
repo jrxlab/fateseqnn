@@ -587,6 +587,17 @@ Go to cluster, open a terminal **in FateseqNN folder** and run:
 source fateseq_venv/bin/activate
 python GLOW/launch_read_jsons.py
 ```
+This window will appear.
+
+![GLOW/doc/images/glow_lrj1](GLOW/doc/images/glow_LRJ_first_tab.png){width=400px}
+
+Click on "Choose" to open `metadataEndFrame{XX}.xlsx`. Then select the feature to extract.
+
+![GLOW/doc/images/glow_lrj2](GLOW/doc/images/glow_LRJ_first_tab_hover.png){width=400px}
+
+Click on "Launch Read Jsons". If the feature does not exist in the `json`, this message will appear.
+
+xx.
 
 
 #### Input of launch_read_jsons.py
