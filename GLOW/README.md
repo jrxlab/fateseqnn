@@ -590,7 +590,12 @@ python GLOW/launch_read_jsons.py
 
 
 #### Input of launch_read_jsons.py
-#### Output of launch_read_jsons.py
-#### Connexion of launch_read_jsons.py with ScPARK scripts
+This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extrcat a specific feature from.
 
+#### Output of launch_read_jsons.py
+This script generates a new `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}.pkl` with the
+specific time-resolved feature along with cell metadata and deah time.
+
+#### Connexion of launch_read_jsons.py with ScPARK scripts
+This GUI calls [ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py](ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py).
 
