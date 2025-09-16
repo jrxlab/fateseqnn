@@ -18,7 +18,7 @@ users to select options both for the signal processing of the FRET ratios and co
 - The [identify_best_phenotyping_time_and_feature.py](identify_best_phenotyping_time_and_feature.py) script is used to compare different Long-term LCMs to identify for each cell line, good experiment set-up (coating, phenotyping time, phenotyping features).
 - The [launch_read_jsons.py](launch_read_jsons.py) script is used to generate the pkl combining all cell trajectories from each position with their death time and metadata for one experiment. By default, it combines FRET (CFP/YFP) trajectories but you can choose any available feature by adding them first in config_glow.ini and then selected then in the GUI.
 
-In the following document, you will find how to configurate all these GUI, how to [use each GUI][#usage-of-gui] alone, what their input/outputs are, how they are connected to ScPARK scripts.
+In the following document, you will find how to configurate all these GUI, how to [use each GUI](#use-of-each-gui) alone, what their input/outputs are and how they are connected to ScPARK scripts.
 
 
 ## ⚙️ Configuration
