@@ -48,7 +48,7 @@ class LaunchCellEventsPipeline(tk.Tk):
             ("registration__show_registered_channels", "bool", False),
             ("channels__channels_for_background", "list[str]", "['CFP', 'YFP']"),
             ("channels__background_suffix", "string", "\u2296bckgnd"),
-            ("channels__ratio_channels", "list[tuple]", "[('CFP', 'YFP')]"),
+            ("channels__ratio_channels", "list[tuple]", "[('CFP', 'YFP'), ('CFP⊖bckgnd', 'YFP⊖bckgnd')]"),
             ("channels__ratio_symbol", "string", "\u00F7"),
             ("channels__show_computed_channels", "bool", False),
             ("segmentation__channels", "list[tuple]", "[('cells','YFP')]"),
