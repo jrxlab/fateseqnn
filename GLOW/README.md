@@ -365,9 +365,9 @@ This window appears:
 
 2. Fill all the sections (for a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation).) 
 
-3. Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+3. Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed. The interface window will close automatically.
 
-
+4. Check your terminal window. Ths run is over when "End of Predictions." appears.
 
 #### Input of generate_LCM2uDIS_outputs.py
 **generate_LCM2uDIS_outputs.py** takes as input `metadata_EndFrame{XX}.xlsx` and ask the user to define the parameters values for signal processing, feature extraction and plot (see [ScPARK/README.md](ScPARK/README.md) for the complete definition). It will then open:
