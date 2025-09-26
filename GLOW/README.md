@@ -308,7 +308,7 @@ The following window will appear.
 
 ![glow_glir_first_tab](GLOW/doc/images/glow_GLIR_first_tab.png){width=400px}
 
-2. Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](ScPARK/README.md). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
+2. Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
 
 ![glow_glir_error_msg](GLOW/doc/images/glow_GLIR_msg_delete_config.png){width=400px}
 
@@ -363,7 +363,7 @@ This window appears:
 
 ![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}
 
-2. Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+2. Fill all the sections (for a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation).) .Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
 
 3. Click on "Generate LCM2UDIS outputs".
 
