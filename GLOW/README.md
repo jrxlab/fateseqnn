@@ -363,11 +363,11 @@ This window appears:
 
 ![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}
 
-2. Fill all the sections (for a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation).) .Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+2. Fill all the sections (for a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation).) 
 
-3. Click on "Generate LCM2UDIS outputs".
+3. Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
 
-xx
+
 
 #### Input of generate_LCM2uDIS_outputs.py
 **generate_LCM2uDIS_outputs.py** takes as input `metadata_EndFrame{XX}.xlsx` and ask the user to define the parameters values for signal processing, feature extraction and plot (see [ScPARK/README.md](ScPARK/README.md) for the complete definition). It will then open:
