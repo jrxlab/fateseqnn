@@ -1277,7 +1277,7 @@ def create_first_page(df, time_step, time_limit_minutes_phenotyping,
     
     
     signature_dict = get_report_signature()
-    c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] + signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
+    c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] +", "+ signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
     # Save the PDF
     # c.showPage()
     c.save()

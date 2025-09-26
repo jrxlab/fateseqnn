@@ -245,7 +245,7 @@ def create_pdf_from_xlsx(xlsx_path, pdf_file,additionnal_text):
                 
         c.setFont("Helvetica", 8)
         signature_dict = get_report_signature()
-        c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] + signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
+        c.drawString(10, A4[1] - A4[1]*0.99, signature_dict['report_signature_first_line'] + ", " +  signature_dict['report_signature_second_line'] + f', report generated the {day} {month} {year}')
         c.showPage()  # Finalize the second page
     # Save the PDF document
     c.save()

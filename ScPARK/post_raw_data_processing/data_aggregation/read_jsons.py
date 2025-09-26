@@ -5,8 +5,10 @@ import sys
 from tqdm import tqdm
 from json_any.task.storage import LoadFromJSON
 import argparse
+import configparser
 
 def parse_arguments():
+    
     parser = argparse.ArgumentParser(description='Read result JSON files, get FRET, and save to pickle')
     parser.add_argument('path_to_excel', help='Path to the Excel metadata file')
     parser.add_argument('--feature', help='Feature to use for trajectories', default="avg(CFP⊖bckgnd÷YFP⊖bckgnd)")
@@ -49,7 +51,12 @@ if __name__ == "__main__":
     treat_index = result_path.find('_treat')
     # Extract from "EndFrame" to the end
     endframe_index = result_path.find('EndFrame')
-    output_file_path = result_path[:treat_index] + result_path[endframe_index:] + '.pkl'
+    
+
+    if args.feature != "avg(CFP⊖bckgnd÷YFP⊖bckgnd)":
+        output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'_' + args.feature +'.pkl'
+    else:
+        output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'.pkl'
 
     for _, row in tqdm(metadata_df.iterrows(), total=metadata_df.shape[0], desc="Processing"):
         # Construct the feature_file_path

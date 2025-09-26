@@ -157,16 +157,17 @@ class LaunchReadJsons(tk.Tk):
         html_file = os.path.join(dir_name, prefix + '.html')
         log_path = os.path.join(dir_name, 'log')
         config_plot_file = os.path.join(dir_name, "config_plot.ini")
+        if feature != "avg(CFP⊖bckgnd÷YFP⊖bckgnd)":
+            pickle_file =  os.path.join(dir_name, prefix+"_"+feature + '.pkl')
+            html_file = os.path.join(dir_name, prefix +"_"+feature +  '.html')
 
-
-        if os.path.exists(pickle_file) or os.path.exists(html_file):
-            messagebox.showwarning("Warning", f"Pickle {pickle_file} or HTML file {html_file} already exists. Rename them to proceed.")
+        if os.path.exists(pickle_file) :
+            messagebox.showwarning("Warning", f"Pickle {pickle_file} already exists. Rename them to proceed.")
             return
 
         # Prepare and launch SLURM jobs
         read_jsons_cmd = f"source {fateseq_venv_path} && python3.10 {script_path1} {self.filepath} --feature '{feature}'"
-        interactive_LCM_plot_cmd = f"source {fateseq_venv_path} && python3.10 {script_path2} {pickle_file} {config_plot_file}"
-
+       
         read_jsons_script = f"""#!/bin/bash
 #SBATCH --job-name=readJsons
 #SBATCH --output={log_path}/readJsons-%j.out

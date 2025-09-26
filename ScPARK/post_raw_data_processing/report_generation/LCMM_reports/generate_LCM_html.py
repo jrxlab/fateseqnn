@@ -301,6 +301,7 @@ def generate_html_report(html_strings, wells_df, time_phenotyping_in_min,
     signature_dict = get_report_signature()
     dataframe_html += """</table><br>""" 
     dataframe_html +=  signature_dict['report_signature_first_line']
+    dataframe_html +=  """, """
     dataframe_html += signature_dict['report_signature_second_line']
     dataframe_html += f""", report generated the {day} {month} {year}"""
     

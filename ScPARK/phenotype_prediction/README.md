@@ -163,8 +163,8 @@ The vast majority of these are calculated by scikit-image. See
 of how they are calculated.
 
 The features are flattened into a matrix. All the features at frame 0 are flattened (certain features such as
-Edginess are actually matrices), followed by the flattened features for frame 1, frame 2, etc. There are 23 
-flattened features per frame; so for instance, if the first column is CFP at frame 0, the 24th column is CFP at frame 1, and the 47th column is CFP at frame 2.
+Edginess are actually matrices), followed by the flattened features for frame 1, frame 2, etc. There are 13
+flattened features per frame (so 23 at the end since edginess is  a vector of 8); so for instance, if the first column is CFP at frame 0, the 24th column is CFP at frame 1, and the 47th column is CFP at frame 2.
 
 ![Features as matrix](doc/images/features.png)
 
