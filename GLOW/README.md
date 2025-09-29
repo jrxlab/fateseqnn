@@ -648,12 +648,11 @@ Select an existing feature or rerun **launch_cell_event_pipeline.py** to extract
 The possible channels that appear in **laucnh_read_jsons.py** are defined in [config_glow.ini](GLOW/config_glow.ini).
 
 #### Input of launch_read_jsons.py
-This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extrcat a specific feature from.
+This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extract a specific feature from.
 
 #### Output of launch_read_jsons.py
-This script generates a new `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}.pkl` with the
-specific time-resolved feature along with cell metadata and deah time.
-
+This script generates a new `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}_{time resolved feature_name}.pkl` with the
+specific time-resolved feature along with cell metadata and deah time. 
 #### Connexion of launch_read_jsons.py with ScPARK scripts
 This GUI calls [ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py](ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py).
 
