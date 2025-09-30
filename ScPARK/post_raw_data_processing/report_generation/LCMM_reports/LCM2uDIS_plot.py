@@ -2468,6 +2468,7 @@ Returns:
     df_csv['Rank'] = df_csv.index
     df_csv['Date'] = date
     df_csv['Time of Treatment']= df_pkl_info['Time of Treatment'].drop_duplicates()[0]
+    df_csv['Feature']= df_pkl_info['Feature'].drop_duplicates()[0]
     df_csv['Centroid Last Frame'] = df_csv['Centroid Last Frame'].astype(str)
     # Analyze traj
     
