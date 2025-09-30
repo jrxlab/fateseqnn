@@ -75,22 +75,44 @@ To  adapt FateSeqNN to your storage oragnisation and define default parameters, 
 
 ### edit_global_metadata.py and edit_metadata_per_well.py
 ---
+
+**edit_global_metadata**  and **edit_metadata_per_well.py** have been programmed to record essential experimental details. This editable section allows the user to document the treatment time, experiment start time, the experimenter's name, and the objective of the experiment and saving it in a metadata.txt file in the same folder than the .czi raw data. Maintaining accurate metadata is critical for proper data interpretation and traceability across experiments.  
+
 **Edit_global_metadata.py** should be installed on the computer connected to the microscope. This script allows the scientist to
 enter in data while still fresh (especially Time of Treatment and Time of Acquisition) and save it into a metadata.txt that should be saved in the same folder where the "czi" files will be written to in Database/01_Raw_data. **edit_metadata_per_well.py**  should be run on the cluster to save metadata per experimental well such as drug used, cell line and corresponding clone, control well, etc. The output path structure is assumed to be `path/to/Database/02-Analyzed_data/Image_analysis/YEAR`.
-#### Use of edit_global_metadata.py and edit_matadata_per_well.py
+
+#### Use of edit_global_metadata.py 
+
 1. Run the following command on the microscope computer to launch **edit_global_metadata.py**:
 ```sh
+source fateseq_venv/bin/activate
 python GLOW/edit_global_metadata.py
 ```
 
-2. Go to cluster, open a terminal in FateseqNN folder and run:
+2. Fill all the sections. Scientist names are pre-defined in GLOW/config_glow.ini.  
+
+ ![glow_edit_metadata_global](GLOW/doc/images/edit_metadata_global.png){width=400px}
+
+For Time of Treatment and Time of Acquisition, click on ‘Now’ to set the value to current time. Click on “Save” once all metadata are defined and select the folder you have created to save the .czi. If it is successful, the following message appears. Click on “ok” to close the GUI. A file metadata.txt will appear in the folder with the czi. 
+
+ ![glow_edit_metadata_global_success](GLOW/doc/images/success_edit_global_metadata.png){width=400px}
+
+**Note:** Time of Acquisition must be after Time of Treatment as the image acquisition should start after treating the cells, if it is not the case, this error message will appear. Click on “ok”, modify Time of Acquisition and save your metadata. 
+
+![glow_edit_metadata_global_error](GLOW/doc/images/error_edit_global_metadata.png){width=400px}
+
+**Note:** You can save your metadata at any time, but we recommend using it right after the start of the LCM to record Time of Treatment and Time of Acquisition right away. 
+
+#### Use of edit_matadata_per_well.py
+
+1. Go to cluster, open a terminal in FateseqNN folder and run:
 ```sh
 source fateseq_venv/bin/activate
 python GLOW/edit_metadata_per_well.py
 ```
 
 
-3. After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
+2. After launching **edit_metadata_per_well.py**, click "Open Folder" and choose a folder containing the ".czi" files (Probably in `path/to/Database/01_Raw_data/CurrentYear/{Date}_{LCM/M}_{CellLine}_{Clone}_{Drug}/` if you follow our database organization). Unix will not normally show the files when you're trying
 to open a folder, so be sure to click far enough down so that you're within the folder.
 
 ![Opening folder on Unix](GLOW/doc/images/open_folder_unix.png){width=400px}
@@ -106,7 +128,7 @@ If the metadata.txt file exists in that folder
 
 In either case, these can be edited and there is no restriction on the information that can be entered, e.g. Hypothesis can be as long as you like, with any characters.
 
-4. Fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
+3. Fill out all the information per well by double clicking on the row in the table. This will bring up a new window. 
 
 ![Edit well metadata window](GLOW/doc/images/edit_metadata_well.png){width=400px}
 
@@ -117,7 +139,7 @@ For now this will only be stored as metadata in the metadata.xlsx file and not u
 ![Edit metadata filled out](GLOW/doc/images/edit_metadata3.png){width=400px}
 
 
-5. After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically create a new folder under the directory `path_to_analyzed_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) with the same name as the CZI folder name. Beneath that directory, the file metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
+4. After all fields are properly filled in, click "Save". If everything is properly filled out, the software will automatically create a new folder under the directory `path_to_analyzed_LCM_folder` defined in [GLOW/config_glow.ini](GLOW/config_glow.ini) with the same name as the CZI folder name. Beneath that directory, the file metadata.xlsx will be created with the metadata. A "Success!" message will show the user where the data is saved.
 
 ![Save message with folder](GLOW/doc/images/save_message.png){width=400px}
 
@@ -308,7 +330,7 @@ The following window will appear.
 
 ![glow_glir_first_tab](GLOW/doc/images/glow_GLIR_first_tab.png){width=400px}
 
-2. Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](ScPARK/README.md). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
+2. Modify the sections to parametrize signal processing and feature extraction parameters. For a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation). The GUI will save these parameters in `config_LCM_plot.ini`in the analyzed_data folder. Ensure that there is not a previous `config_LCM_plot.ini`in this folder or you will see the following error message:
 
 ![glow_glir_error_msg](GLOW/doc/images/glow_GLIR_msg_delete_config.png){width=400px}
 
@@ -363,11 +385,11 @@ This window appears:
 
 ![glow_lcm2udis_first_tab](GLOW/doc/images/glow_lcm2udis_first_tab.png){width=600px}
 
-2. Fill all the sections and click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed.
+2. Fill all the sections (for a detailed explanation of each parameters, please go to [ScPARK README](https://gitlab.inria.fr/jrxlab/fateseqnn/-/tree/main/ScPARK?ref_type=heads#%EF%B8%8F-configuration-of-signal-processing-and-report-generation).) 
 
-3. Click on "Generate LCM2UDIS outputs".
+3. Click on "Create LCM2uDIS .html report and Palm .txt to select `metadata_EndFrame{XX}.xlsx` in the experiment folder you want to analyzed. The interface window will close automatically.
 
-xx
+4. Check your terminal window. Ths run is over when "End of Predictions." appears.
 
 #### Input of generate_LCM2uDIS_outputs.py
 **generate_LCM2uDIS_outputs.py** takes as input `metadata_EndFrame{XX}.xlsx` and ask the user to define the parameters values for signal processing, feature extraction and plot (see [ScPARK/README.md](ScPARK/README.md) for the complete definition). It will then open:
@@ -626,12 +648,11 @@ Select an existing feature or rerun **launch_cell_event_pipeline.py** to extract
 The possible channels that appear in **laucnh_read_jsons.py** are defined in [config_glow.ini](GLOW/config_glow.ini).
 
 #### Input of launch_read_jsons.py
-This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extrcat a specific feature from.
+This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extract a specific feature from.
 
 #### Output of launch_read_jsons.py
-This script generates a new `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}.pkl` with the
-specific time-resolved feature along with cell metadata and deah time.
-
+This script generates a new `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}_{time resolved feature_name}.pkl` with the
+specific time-resolved feature along with cell metadata and deah time. 
 #### Connexion of launch_read_jsons.py with ScPARK scripts
 This GUI calls [ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py](ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py).
 

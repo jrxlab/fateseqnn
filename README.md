@@ -85,8 +85,6 @@ python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_tes
    ```
    If Python 3.10 is not installed, download and install it from the official [Python website](https://www.python.org/downloads/release/python-3100/).
 
-   **If you are on Windows, ensure Git Bash is installed.**
-
    We are using plotly to generate our interactive reports that relies on Kaleido and Google Chrome. **Make sure Google Chrome is up-to-date**.
 
 2. **Clone the repository:**
@@ -96,54 +94,48 @@ python ~path/to/fateseqnn/ScPARK/phenotype_prediction/test_and_predict/model_tes
    cd fateseqnn
    ```
 
-3. **Download database from Zenodo into fateseqnn/Database**
-
-4. **Create a virtual environment and activate it:**
+3. **Create a virtual environment and activate it:**
 
    Linux and MacOSX:
    ```sh
-   python -m venv fateseqnn_venv
-   source fateseqnn_venv/bin/activate
+   python -m venv fateseq_venv
+   source fateseq_venv/bin/activate
    ```
 
-   Windows:
-   ```sh
-   python -m venv fateseqnn_venv
-   source fateseqnn_venv/Scripts/activate
-   ```
+  
 
-5. **Upgrade pip:**
+4. **Upgrade pip:**
    ```sh
    pip install --upgrade pip
    ```
 
-6. **Install cell-event-pipeline in ScPARK folder:**
+5. **Install cell-event-pipeline in ScPARK folder:**
 ```sh
 git clone https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline.git ScPARK/cell-events-pipeline
 ```
 
-7. ** Install cell-events-pipeline requirements:**
+6. **Install cell-events-pipeline requirements:**
    The cell-events-pipeline pipeline requires tensorrt, which is not supported on MacOSX or Windows.
    cell-events-pipeline has more specific requirements, so it should be installed first if using.
    ```sh
    pip install -r ScPARK/cell-events-pipeline/requirements.txt   
    ```
    Another option for cell-events-pipeline is to use the Docker, see the [README](cell-events-pipeline/README.md)  
-
-8. **Install the requirements:**
+   
+7. **Install the requirements:**
    ```sh
    pip install -r ScPARK/requirements.txt
    ```
 
 
-9. **Configurate our pipeline:**
+8. **Configurate our pipeline:**
  * Open GLOW/config_glow.ini.
  * Fill all the sections to match your computational but also lab set-up.
  
  ![config_glow_annotated](GLOW/doc/images/config_glow_annotated.png){width=600px}
  
 
-10. **Test the installation:**
+9. **Test the installation:**
    ```sh
    pytest ScPARK/tests -v --gpu
    # Uncomment the below to test cell-events-pipeline

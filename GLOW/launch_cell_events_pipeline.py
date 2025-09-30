@@ -728,6 +728,8 @@ source {fateseq_venv_path}
         config_glow.read( config_glow_file)
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
         fateseq_path = config_glow.get('Paths','path_to_fateseq_code')
+        fluorescent_ratio_to_use = config_glow.get('LCMM_reports','fluorescent_ratio_to_use')
+     
         fateseq_venv_path = os.path.join(fateseq_path, 'fateseq_venv', 'bin', 'activate')
         script_path_base = os.path.join(fateseq_path,"ScPARK",'post_raw_data_processing')
 
@@ -746,7 +748,7 @@ source {fateseq_venv_path}
 
         # Update the subsequent steps to use the new Excel file
         read_jsons_cmd = (f"source {fateseq_venv_path} && "
-                          f"python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file}")
+                          f"python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file} --feature '{fluorescent_ratio_to_use}'")
        
 
 
