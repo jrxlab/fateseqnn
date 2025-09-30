@@ -53,7 +53,17 @@ if __name__ == "__main__":
     endframe_index = result_path.find('EndFrame')
     
 
-    if args.feature != "avg(CFP⊖bckgnd÷YFP⊖bckgnd)":
+    config_glow_file = "config_glow.ini"
+    current_folder = os.getcwd()
+    if not os.path.isfile(os.path.join(current_folder, config_glow_file)):
+        config_glow_file = "GLOW/config_glow.ini"
+    # Get configuration for processing trajectories
+    config_glow = configparser.ConfigParser()
+    # print(config_file)
+    config_glow.read( config_glow_file)
+    fluorescent_ratio_to_use = config_glow.get('LCMM_reports','fluorescent_ratio_to_use')
+
+    if args.feature != fluorescent_ratio_to_use:
         output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'_' + args.feature +'.pkl'
     else:
         output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'.pkl'
