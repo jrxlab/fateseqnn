@@ -84,16 +84,18 @@ def launch_lcmm_post_cell_event_pipeline(new_excel_file,config_plot_file, progre
 
     
     
-    command0 = f"""python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file} --feature 'avg(CFP⊖bckgnd÷YFP⊖bckgnd)'"""
-    execute_command(command0)
-    if progress_callback:
-        progress_callback(20, 'Data Aggregation from jsons and database')
-    print('Data Aggregation from jsons and database')
+    # command0 = f"""python3.10 {script_path_base}/data_aggregation/read_jsons.py {new_excel_file} --feature 'avg(CFP⊖bckgnd÷YFP⊖bckgnd)'"""
+    # execute_command(command0)
+
    
 
     # Exécution du premier script
     command1 = f"python3.10 {os.path.join(script_path_base, 'data_aggregation/json_features_to_npz.py')} {result_path}"
     execute_command(command1)
+    
+    if progress_callback:
+        progress_callback(20, 'Data Aggregation from jsons and database')
+    print('Data Aggregation from jsons and database')
 
     # Exécution du deuxième script
     if progress_callback:
