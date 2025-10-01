@@ -314,7 +314,7 @@ Click on "Accept" to close the window.
 
 ###  generate_LCM_interactive_report.py
 ---
-This script is used to generate a report after long-term LCM using the .
+This script is used to generate a report after long-term LCM using `{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrameXX_corrected.pkl`.
 
 > [!IMPORTANT]
 > This script overwrite files! If you have already carried microdissection and filled in 
