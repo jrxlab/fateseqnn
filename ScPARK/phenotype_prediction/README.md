@@ -15,44 +15,27 @@ of possibilities for the other class.
 
 The FRET trajectories are usually taken as the trajectory of the feature
 `avg(CFP⊖bckgnd÷YFP⊖bckgnd)`. This is the feature that is read and saved to
-a pickle data frame in the function [read_jsons.py](../post_processing/data_aggregation/read_jsons.py). 
+a pickle data frame in the function [read_jsons.py](../ScPARK/post_raw_data_processing/data_aggregation/read_jsons.py). 
 
-This pickle file is then processed via [analyze_trajectories.py](../post_processing/analysis/analyze_trajectories.py). The
+This pickle file is then processed via [analyze_trajectories.py](../ScPARK/post_raw_data_processing/traj_analysis/analyze_trajectories.py). The
 trajectories are smoothed and certain ranking features are calculated, 
 such as the mean slope on the last four frames, the maximum slope achieved, or the k for the fit of the
 C8 model. 
 
 Having determined from the previous experiments what the number of "top outliers"
 and "bottom outliers" ought to be, and which ranking feature to use, the
-user can run [microdissection_plot](../post_processing/report_generation/interactive_plot.py) 
+user can run [generate_LCM2uDIS_outputs.py](../GLOW/generate_LCM2uDIS_outputs.py) 
 on the experiment meant for microdissection,
 sending in the outlier parameters and the ranking feature. The software will
 show the user which cells to microdissect based on their FRET trajectory (i.e.
-which cells are the outliers in the current experiment). The parameters are set
-via the `config_plot.ini` file, which is an input to script; the other input
-is the metadata.xlsx file indicating where to find the results of the pipeline.
+which cells are the outliers in the current experiment). The parameters are set in the first tab of the GUI and saved in `config_uDIS_plot.ini` file.
 
 In practice, these values are added as columns in the data frame alongside the 
 neural net confidence score, explained below, and the ranking feature can be any of these.
 The code that adds these to the data frame is in [model_test](test/model_test.py); the 
 pipeline will automatically call this method when asked to produce the microdissection report.
 
-## Neural Net method
-Training the neural net requires a number of steps:
-
-1. Create the dataset you wish to train on. 
-2. Using crossfold validation, choose the hyperparameters that are best for this dataset.
-3. Train the model with the chosen parameters and store in `/Database/training_phenotype_prediction_NN`
-
-Testing (in [model_test](test/model_test.py)) uses a saved model and writes the neural net confidence rankings to 
-a pkl file that is read by [microdissection_plot](../post_processing/report_generation/interactive_plot.py).
-As explained above, [model_test](test/model_test.py) will also write the other ranking features into
-the pkl file.
-
-There are a number of pretrained models in `/mnt/nas/02_Analyzed_data/Image_analysis/datasets`
-See the README in that folder for details.
-
-### Training a new model
+## Neural Net method, training a new model
 To train a new model, first be sure that cell-events pipeline has been run on all the dates you want to include.
  1. Create your training folder, where you want your training datasets to be saved. In the following, we will call it **Training_PP_NN_folder** in the following document but you can name it as you wish.
  2. Define `final_time_frame` in section **PhenotypePrediction** in [config_glow.ini](../GLOW/config_glow.ini), `path_to_training_PP_folder` in **Paths** with the path of the folder you just have created and **TrainingNNFolds** section with the dates of the Long-term LCM you want to use as testing during cross-validation by leave-one-out. *final_time_frame* is the biggest
@@ -133,22 +116,7 @@ and generate your final model in `Training_PP_NN_folder/final_model/model_{Train
 
 **You are now ready to start LCM&M!!**
 
-
- If you wish to train and test a specific model outside the cross-validation: 
- 
- After training each fold model with [train_and_evaluate_model.py](train_NN/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
- Be sure you have specified the model you want to use in the input `.ini` file.
- This will write out pkl files saved with the model name. To visualize the results, run
- [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py).
-
-If you wish to add controls augmented at 1h, 2h, etc, run the pipeline that way as well. First copy over the `metadata.xlsx` 
-to an appropriately named folder in `/mnt/nas/02_Analyzed_data/Image_analysis/augmented`, e.g. `20240719_1h`.
-Then edit the file to only include the control wells (delete the other rows). Then launch the pipeline, with
-the start frame and end frame set appropriately (20 for 1h, stopping at 140, 40 for 2h stopping at 160 etc).
-
-Whether a regular pipeline run or augmented run, once the pipeline is finished, run the script [json_features_to_npz](../post_processing/data_aggregation/json_features_to_npz.py)
-within the date's folder (and any augmentation folders) so that the files `dataset.npz` and `dataset_fret.pkl` exist. 
-Because this step takes some time, usually the last frame here is set to 40, so we can subset from it. 
+### Input of CNN: the npz file
 
 The npz file consists of 3 keys: `features`, `labels`, and `uids`. 
 
@@ -186,7 +154,31 @@ hour augmented data can also be time augmented; an example is `20240228_P22_13_6
 taken from date `2024-02-28`, position `P22`, cell id `13`, where the pipeline was run starting 6 hours later,
 and then the time step artifically advanced by +2 frames.
 
-### Preparing the data
+
+### Understand the step-by-step
+
+#### Training and testing outside cross-validation
+
+ If you wish to train and test a specific model outside the cross-validation: 
+ 
+ After training each fold model with [train_and_evaluate_model.py](train_NN/train_and_evaluate_model.py) with the architecture you want, test your final model and compare it to our previous method with [model_test.py](test/model_test.py) code. 
+ Be sure you have specified the model you want to use in the input `.ini` file.
+ This will write out pkl files saved with the model name. To visualize the results, run
+ [nn_results.py](../ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py).
+
+#### Augment datasets using control trajectories
+
+If you wish to add controls augmented at 1h, 2h, etc, run the pipeline that way as well. First copy over the `metadata.xlsx` 
+to an appropriately named folder in `/mnt/nas/02_Analyzed_data/Image_analysis/augmented`, e.g. `20240719_1h`.
+Then edit the file to only include the control wells (delete the other rows). Then launch the pipeline, with
+the start frame and end frame set appropriately (20 for 1h, stopping at 140, 40 for 2h stopping at 160 etc).
+
+Whether a regular pipeline run or augmented run, once the pipeline is finished, run the script [json_features_to_npz](../post_processing/data_aggregation/json_features_to_npz.py)
+within the date's folder (and any augmentation folders) so that the files `dataset.npz` and `dataset_fret.pkl` exist. 
+Because this step takes some time, usually the last frame here is set to 40, so we can subset from it. 
+
+
+### Training dataset creation
 Specify the data you want to use for training with an Excel file, listing the
 date in the first column and the wells to use in the second column (example in [doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx](doc/file_examples/training_phenotype_prediction_NN/filter_criteria_HeLa_PANC_DLD_SW_HPAF.xlsx))
 The script [filter_remove_duplicates.py](ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py)
@@ -212,7 +204,7 @@ and via artificial augmentation taking time step 1,2,3,4,5. If the time steps ar
 last frame is already 40 from the individual npz and you are training this at last_frame 40) then this augmentation
 won't happen.
 
-### Choose hyperparameters
+### Understanding hyperparameter selection
 After creating the desired training dataset, the next step is to choose the hyperparameters
 via [train_and_evaluate_model.py](ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py)
 
@@ -240,49 +232,3 @@ After training each five fold model, test using the [model_test.py](ScPARK/pheno
 Be sure you have specified the model you want to use in the input `.ini` file.
 This will write out pkl files saved with the model name. To visualize the results, run
 [nn_results.py](ScPARK/post_raw_data_processing/report_generation/comparison_across_experiments/nn_results.py).
-
-### Example
-Here is an example of all the steps, terminal is open in fateseqNN folder. Here we're creating an augmented dataset of all the PANC experiments, at one hour:
-```shell
-source fateseq_venv/bin/activate
-
-python ScPARK/phenotype_prediction/train_NN/filter_remove_duplicates.py path/to/Training_PP_NN_folder/filter_criteria_PANC.xlsx 1h_PANC_augment 20 --augment_data
-
-# Once completed, two new files have been created in Training_PP_NN_folder: 
-# dataset_train_1h_PANC_augment_20.pkl and dataset_train_1h_PANC_augment_20.npz
-
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment
-
-# This randomly scrambles the data to evaluate different layer configurations. It reports Fold results;
-# these are NOT the same folds as for the final testing!
-# Write down the best layer configuration and split for final testing
-
-python ScPARK/phenotype_prediction/train_NN/create_folds.py 1h_PANC_augment
-
-# This creates the _fold_1, _fold_2 etc npz files in the datasets folder
-
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_1 --layers "1024,1024" 
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_2 --layers "1024,1024"
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_3 --layers "1024,1024"
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_4 --layers "1024,1024"
-python ScPARK/phenotype_prediction/train_NN/train_and_evaluate_model.py --name 1h_PANC_augment_fold_5 --layers "1024,1024"
-
-# In this case 1024,1024 was the best layer configuration. We need to train all the five folds (remember 
-# these are DIFFERENT from the other folds - these are the leave one July experiment out folds.
-
-# To test, we need to modify the input config ini file so that the model name is correct. In this case
-# we go into each folder and modify the line `model_name` to be 1h_PANC_augment_fold_1 for the Jul 9, 
-# 1h_PANC_augment_fold_2 for July 11, 1h_PANC_augment_fold_3 for July 17, 1h_PANC_augment_fold_4 for July 19, 
-# and 1h_PANC_augment_fold_5 for July 24. This needs to be done in a text editor and saved to a file.
-# Here I've called in config_plot_train.ini 
-
-python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240709_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240709_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
-
-python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240711_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240711_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini 
-
-python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240717_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240717_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
-
-python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240719_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240719_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
-
-python ScPARK/phenotype_prediction/test_and_predict/model_test.py path_to_analyzed_LCM_folder/2024/20240724_LCM_PANC_KC8_TRAIL path_to_analyzed_LCM_folder/2024/20240724_LCM_PANC_KC8_TRAIL/config_uDIS_train.ini
-```
