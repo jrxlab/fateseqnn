@@ -300,7 +300,7 @@ This report contains three type of tabs:
 ### After LCMM
 After the end of the LCMM, you can use [GLOW/generate_LCMM_report.py](GLOW/generate_LCMM_report.py) to generate a final report. It includes all the tabs from `{Date_TimeOfTreatment}_microdissection_plot.html` but also a table with summary information on cells that have been isolated during microdissection. This first page looks like this
 
-xxx
+
 
 
 ### Aditional tool: Total Cell Counter
