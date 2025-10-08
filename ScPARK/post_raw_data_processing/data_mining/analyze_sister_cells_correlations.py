@@ -645,13 +645,13 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                               
                             
                             # comparison thre hours post division
-                              division_frame_3h = int(division_frame) + 40
-                              if division_frame_3h> frames_number[-1]:
-                                  division_frame_3h = frames_number[-1]
-                              axs[i_dose].scatter(np.max(ratio_cell_1.iloc[int(division_frame_3h):int(division_frame_3h)+4]),
-                                                  np.max(ratio_cell_2.iloc[int(division_frame_3h):int(division_frame_3h)+4]),
+                              division_frame_2h = int(division_frame) + 40
+                              if division_frame_2h> frames_number[-1]:
+                                  division_frame_2h = frames_number[-1]
+                              axs[i_dose].scatter(np.max(ratio_cell_1.iloc[int(division_frame_2h):int(division_frame_2h)+4]),
+                                                  np.max(ratio_cell_2.iloc[int(division_frame_2h):int(division_frame_2h)+4]),
                                                   color = 'orange',
-                                                  marker = 's', label = reveal_leg+'sisters 3h aft. div.')
+                                                  marker = 's', label = reveal_leg+'sisters 2h aft. div.')
                               
                               
                               
@@ -660,21 +660,21 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                              
                         
                               if ind_sis in divergent_cells[dose] and ind_sis_2 in divergent_cells[dose]:
-                                  diverging_c8_cell_ref_2h_post_div_comp_sis.append(np.max(ratio_cell_1.iloc[int(division_frame_3h):int(division_frame_3h)+4]))
-                                  diverging_c8_cell_comp_2h_post_div_comp_sis.append( np.max(ratio_cell_2.iloc[int(division_frame_3h):int(division_frame_3h)+4]))
+                                  diverging_c8_cell_ref_2h_post_div_comp_sis.append(np.max(ratio_cell_1.iloc[int(division_frame_2h):int(division_frame_2h)+4]))
+                                  diverging_c8_cell_comp_2h_post_div_comp_sis.append( np.max(ratio_cell_2.iloc[int(division_frame_2h):int(division_frame_2h)+4]))
                               else:
-                                  c8_cell_ref_2h_post_div_comp_sis.append(np.max(ratio_cell_1.iloc[int(division_frame_3h):int(division_frame_3h)+4]))
-                                  c8_cell_comp_2h_post_div_comp_sis.append( np.max(ratio_cell_2.iloc[int(division_frame_3h):int(division_frame_3h)+4]))
+                                  c8_cell_ref_2h_post_div_comp_sis.append(np.max(ratio_cell_1.iloc[int(division_frame_2h):int(division_frame_2h)+4]))
+                                  c8_cell_comp_2h_post_div_comp_sis.append( np.max(ratio_cell_2.iloc[int(division_frame_2h):int(division_frame_2h)+4]))
                                    
     
                             # comparison same cell
                               axs[i_dose].scatter(np.max(ratio_cell_1.iloc[int(division_frame):int(division_frame)+4]),
-                                                  np.max(ratio_cell_1.iloc[int(division_frame_3h):int(division_frame_3h)+4]),
+                                                  np.max(ratio_cell_1.iloc[int(division_frame_2h):int(division_frame_2h)+4]),
                                                   color = 'purple',
-                                                  marker = '^', label = reveal_leg+'same cell 3h aft. div.')
+                                                  marker = '^', label = reveal_leg+'same cell 2h aft. div.')
                               
                               c8_cell_ref_post_div_same_sis.append(np.max(ratio_cell_1.iloc[int(division_frame):int(division_frame)+4]))
-                              c8_cell_ref_2h_post_div_same_sis.append( np.max(ratio_cell_1.iloc[int(division_frame_3h):int(division_frame_3h)+4]))
+                              c8_cell_ref_2h_post_div_same_sis.append( np.max(ratio_cell_1.iloc[int(division_frame_2h):int(division_frame_2h)+4]))
     
                             
                             # random
@@ -688,7 +688,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                               axs[i_dose].scatter(np.max(ratio_cell_1.iloc[int(division_frame):int(division_frame)+4]),
                                                   np.max(ratio_cell_rd.iloc[int(division_frame):int(division_frame)+4]),
                                                   color = 'gray',
-                                                  marker = '^', label = reveal_leg+ 'rd cell 3h aft. div.')
+                                                  marker = '^', label = reveal_leg+ 'rd cell 2h aft. div.')
                               
                               
                               
@@ -1361,7 +1361,7 @@ def parse_arguments():
     """
     script_dir = Path(__file__).parent.resolve()
     parser = argparse.ArgumentParser(
-        description='Take a .pkl as input, retrace cell lineage for each well and compare C8 activity between sister cells right after division or 3h after')
+        description='Take a .pkl as input, retrace cell lineage for each well and compare C8 activity between sister cells right after division or 2h after')
     parser.add_argument('pkl_path', help='Path to .pkl')
     parser.add_argument('--load_data', help = 'True ONLY if you have already run the code at least once and you want to anlyze another well',default = False)
     parser.add_argument('--drug_dose', help = 'Int, dose you want to analyze',default = 25, type = int)
