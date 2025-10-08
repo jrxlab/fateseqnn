@@ -1019,6 +1019,243 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
            fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.pdf'))
            with open(os.path.join(figure_folder,f'C8_{int(dose)}.pkl'), 'wb') as f:
                pickle.dump(fig_c8, f)
+       else:
+           all_doses = list(ratio_df['Dose'].drop_duplicates())
+           for dose in all_doses:
+               
+                 fig_c8, ax_c8 = plt.subplots(1,2, figsize = (12,6))
+                 fig_sc, ax_sc = plt.subplots(1,1, figsize = (6,6))
+                 ax_sc.scatter(c8_cell_ref_2h_post_division_same_cell_same_phen,
+                                  c8_cell_ref_end_of_exp_post_division_same_cell_same_phen,
+                                  color = 'blue', label = 'Same phenotype')
+                 ax_sc.scatter(c8_cell_ref_2h_post_division_same_cell_diverging,
+                                  c8_cell_ref_end_of_exp_post_division_same_cell_diverging,
+                                  color = 'red', label = 'Diverging phenotype')
+                 
+                
+                 
+                 # diverging sisters
+                 a=ma.masked_invalid(c8_cell_ref_2h_post_division_same_cell_same_phen+c8_cell_ref_2h_post_division_same_cell_diverging)
+                 b=ma.masked_invalid(c8_cell_ref_end_of_exp_post_division_same_cell_same_phen+c8_cell_ref_end_of_exp_post_division_same_cell_diverging)
+                 msk = (~a.mask & ~b.mask)
+                
+                 # Ajustement linéaire : y = m*x + b
+                 slope, intercept = np.polyfit(
+                      a[msk], 
+                      b[msk], 
+                      1
+                  )
+                  # Génère une gamme de x pour tracer la droite
+                 x_vals = np.linspace(
+                      min(a[msk]), 
+                      max(a[msk]), 
+                      100
+                  )
+                 y_vals = slope * x_vals + intercept
+                 
+                 
+                 
+                  # Trace la courbe de régression
+                 ax_sc.plot(x_vals, y_vals, color='k', linestyle='--', 
+                                  label=f'Linear fit - Both phenotypes\ncorr = {ma.corrcoef(a[msk], b[msk])[0, 1]:.3f}')
+                 formatter = FormatStrFormatter('%.2f')
+                 ax_sc.xaxis.set_major_formatter(formatter)
+                 ax_sc.tick_params(axis='x', labelsize=6)
+                 ax_sc.yaxis.set_major_formatter(formatter)
+                 ax_sc.tick_params(axis='y', labelsize=6)
+                 ax_sc.set_xlabel('Reference cell 2h after division')
+                 ax_sc.set_ylabel('Reference cell end of experiment')
+                 ax_sc.legend(fontsize = 8)
+                 ax_sc.set_title(f'Same cell comparison - C8 - {int(dose)} ng/mL of TRAIL', fontweight='bold')
+                 
+                 
+                 
+                 fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.png'))
+                 fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pdf'))
+                 with open(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pkl'), 'wb') as f:
+                     pickle.dump(fig_sc, f)
+                 
+                 # ax_c8[0].scatter(c8_cell_ref_post_div_comp_sis,
+                 #                     c8_cell_comp_post_div_comp_sis, 
+                 #                     label = 'Sister cells - post-division')4
+                 # classic sisters
+                 a=ma.masked_invalid(c8_cell_ref_2h_post_div_comp_sis)
+                 b=ma.masked_invalid(c8_cell_comp_2h_post_div_comp_sis)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 ax_c8[0].scatter(c8_cell_ref_2h_post_div_comp_sis,
+                                     c8_cell_comp_2h_post_div_comp_sis, 
+                                     color = 'blue',
+                                     label = f'Same phenotype')
+                 
+                 dict_correlation[f'correlation_sisters_2h_c8_same_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 
+                 
+                 # Ajustement linéaire : y = m*x + b
+                # Convertis en arrays (si ce ne sont pas déjà des np.array)
+                 x = np.array(c8_cell_ref_2h_post_div_comp_sis)
+                 y = np.array(c8_cell_comp_2h_post_div_comp_sis)
+              
+                 # Masque les NaN
+                 mask = ~np.isnan(x) & ~np.isnan(y)
+                 x_clean = x[mask]
+                 y_clean = y[mask]
+              
+
+                 # diverging sisters
+                 a=ma.masked_invalid(diverging_c8_cell_ref_2h_post_div_comp_sis)
+                 b=ma.masked_invalid(diverging_c8_cell_comp_2h_post_div_comp_sis)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 ax_c8[0].scatter(diverging_c8_cell_ref_2h_post_div_comp_sis,
+                                  diverging_c8_cell_comp_2h_post_div_comp_sis,
+                                  color = 'red',
+                                     label = f'Diverging phenotype')
+                 dict_correlation[f'correlation_sisters_2h_c8_diverging_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 
+              
+                 
+                 ax_c8[0].xaxis.set_major_formatter(formatter)
+                 ax_c8[0].tick_params(axis='x', labelsize=6)
+                  
+                  # Axe y
+                 ax_c8[0].yaxis.set_major_formatter(formatter)
+                 ax_c8[0].tick_params(axis='y', labelsize=6)
+                 
+                 # both
+                 # diverging sisters
+                 a=ma.masked_invalid(diverging_c8_cell_ref_2h_post_div_comp_sis+c8_cell_ref_2h_post_div_comp_sis)
+                 b=ma.masked_invalid(diverging_c8_cell_comp_2h_post_div_comp_sis+c8_cell_comp_2h_post_div_comp_sis)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 dict_correlation[f'correlation_sisters_2h_c8_both_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 
+                 # Ajustement linéaire : y = m*x + b
+                 slope, intercept = np.polyfit(
+                      a[msk], 
+                      b[msk], 
+                      1
+                  )
+                  # Génère une gamme de x pour tracer la droite
+                 x_vals = np.linspace(
+                      min(a[msk]), 
+                      max(a[msk]), 
+                      100
+                  )
+                 y_vals = slope * x_vals + intercept
+                 
+                 
+                 
+                  # Trace la courbe de régression
+                 ax_c8[0].plot(x_vals, y_vals, color='k', linestyle='--', 
+                                  label=f'Linear fit - Both phenotypes\ncorr = {ma.corrcoef(a[msk], b[msk])[0, 1]:.3f}')
+                 
+                 
+                 
+                 
+                 # ax_c8[2].scatter(c8_cell_ref_post_div_same_sis,
+                 #                     c8_cell_ref_2h_post_div_same_sis, 
+                 #                     label = 'Same cell - post-division/2h aft. division')
+                 # classic random
+                 a=ma.masked_invalid(c8_cell_ref_post_div_comp_rd)
+                 b=ma.masked_invalid( c8_cell_comp_post_div_comp_rd)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 fig_c8.suptitle('C8 expression level')
+                 
+                 ax_c8[1].scatter(c8_cell_ref_post_div_comp_rd,
+                                     c8_cell_comp_post_div_comp_rd, 
+                                     color = 'grey',
+                                     label = f'_Same phenotype')
+                 
+                 dict_correlation[f'correlation_random_2h_c8_same_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 
+                 
+                 x = np.array(c8_cell_ref_post_div_comp_rd)
+                 y = np.array(c8_cell_comp_post_div_comp_rd)
+              
+                 # Masque les NaN
+                 mask = ~np.isnan(x) & ~np.isnan(y)
+                 x_clean = x[mask]
+                 y_clean = y[mask]
+              
+          
+                 # diverging random
+                 a=ma.masked_invalid(diverging_c8_cell_ref_post_div_comp_rd)
+                 b=ma.masked_invalid( diverging_c8_cell_comp_post_div_comp_rd)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 
+                 ax_c8[1].scatter(diverging_c8_cell_ref_post_div_comp_rd,
+                                     diverging_c8_cell_comp_post_div_comp_rd, 
+                                     color = 'grey',
+                                     label = f'_Diverging phenotype')
+                 
+                 dict_correlation[f'correlation_random_2h_c8_diverging_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 
+                 
+                 
+                 x = np.array(diverging_c8_cell_ref_post_div_comp_rd)
+                 y = np.array(diverging_c8_cell_comp_post_div_comp_rd)
+              
+                 # Masque les NaN
+                 mask = ~np.isnan(x) & ~np.isnan(y)
+                 x_clean = x[mask]
+                 y_clean = y[mask]
+              
+                 
+                 ax_c8[0].set_title(f'{int(dose)} ng/mL of TRAIL\nSister cells - 2h after division',
+                                       fontweight = 'bold')
+                 ax_c8[1].set_title(f'{int(dose)} ng/mL of TRAIL\nRandom cells - 2h after division',
+                                       fontweight = 'bold')
+                 
+                 
+                 ax_c8[1].xaxis.set_major_formatter(formatter)
+                 ax_c8[1].tick_params(axis='x', labelsize=6)
+                  
+                  # Axe y
+                 ax_c8[1].yaxis.set_major_formatter(formatter)
+                 ax_c8[1].tick_params(axis='y', labelsize=6)
+                 
+                 
+                 # diverging sisters
+                 a=ma.masked_invalid(diverging_c8_cell_ref_post_div_comp_rd+c8_cell_ref_post_div_comp_rd)
+                 b=ma.masked_invalid(diverging_c8_cell_comp_post_div_comp_rd+c8_cell_comp_post_div_comp_rd)
+                 msk = (~a.mask & ~b.mask)
+                 # print(ma.corrcoef(a[msk],b[msk]))
+                 dict_correlation[f'correlation_rd_post_div_c8_both_phenotype_{int(dose)}'] = ma.corrcoef(a[msk], b[msk])[0, 1]
+                 # Ajustement linéaire : y = m*x + b
+                 slope, intercept = np.polyfit(
+                      a[msk], 
+                      b[msk], 
+                      1
+                  )
+                  # Génère une gamme de x pour tracer la droite
+                 x_vals = np.linspace(
+                      min(a[msk]), 
+                      max(a[msk]), 
+                      100
+                  )
+                 y_vals = slope * x_vals + intercept
+                 
+                 
+                 
+                  # Trace la courbe de régression
+                 ax_c8[1].plot(x_vals, y_vals, color='k', linestyle='--', 
+                                  label=f'Linear fit - Both phenotypes\ncorr = {ma.corrcoef(a[msk], b[msk])[0, 1]:.3f}')
+                 
+                 # for i in range(3):
+                 #      ax_c8[i].set_xlabel('Reference cell C8 value')
+                 for i in range(2):
+                     ax_c8[i].legend(fontsize = 8, loc = 'upper right') 
+                 ax_c8[0].set_xlabel('of sister cell 1')
+                 ax_c8[0].set_ylabel('of sister cell 2')
+                 ax_c8[1].set_xlabel('of randomly chosen cell 1\n(among dividing cells)')
+                 ax_c8[1].set_ylabel('of randomly chosen cell 2')
+                 fig_c8.tight_layout()
+                 fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.pdf'))
+                 with open(os.path.join(figure_folder,f'C8_{int(dose)}.pkl'), 'wb') as f:
+                     pickle.dump(fig_c8, f)
                
                
        # compute correlation
