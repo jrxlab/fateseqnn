@@ -388,6 +388,8 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
     
     ratio_df = pd.read_pickle(path_to_pkl)
     
+    if specific_dose not in list(ratio_df['Dose']):
+        raise ValueError(f'The selected drug dose ({specific_dose}) was not used during LCM in {path_to_pkl}')
     
     
     # Correct death time in ratio df too
@@ -452,7 +454,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
     
    
     if not load_data:
-        fig, axs = plt.subplots(1,len(doses), figsize = (18,12))
+        fig, axs = plt.subplots(1,len(doses), figsize = (18,6))
         axs[0].set_ylabel('Compared cell value\nDerivative')
      
     
@@ -776,6 +778,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
            
            
            axs[0].legend(fontsize = 8)
+           fig.savefig(os.path.join(figure_folder,'Slope_comparison_across_drug_doses.png'))
        
        # Create comaprative figure
        data_folder = data_folder
@@ -1094,8 +1097,8 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
      
            
            
-         
-    plt.show()
+   
+    # plt.show()
        
        
 def parse_arguments():
@@ -1122,10 +1125,9 @@ def parse_arguments():
     script_dir = Path(__file__).parent.resolve()
     parser = argparse.ArgumentParser(
         description='Take a .pkl as input, retrace cell lineage for each well and compare C8 activity between sister cells right after division or 3h after')
-    parser.add_argument('--main_directory', help='Path to saving directory', default = 'Database/compare_C8_activity_between_sister_cells')
-    parser.add_argument('--pkl_path', help='Path to .pkl', default = 'Database/02_Analyzed_data/Image_analysis/2024/20241113_LCM_PANC1_KC7_TRAIL/20241113_LCM_PANC1_KC7_TRAILEndFrame237_corrected.pkl')
-    parser.add_argument('--load_data', help = 'True if you have already run the code at least once and you want to anlyze another well',default = False)
-    parser.add_argument('--specific_dose', help = 'Int, dose you want to anlyze',default = 25)
+    parser.add_argument('pkl_path', help='Path to .pkl')
+    parser.add_argument('--load_data', help = 'True ONLY if you have already run the code at least once and you want to anlyze another well',default = False)
+    parser.add_argument('--drug_dose', help = 'Int, dose you want to analyze',default = 25, type = int)
     return parser.parse_args()
 
     
@@ -1137,19 +1139,22 @@ if __name__=='__main__':
     args = parse_arguments()
     
     
-    main_dir = args.main_directory
-    path_to_pkl = args.pkl_path
    
+    path_to_pkl = args.pkl_path
     
-    data_folder = os.path.join( main_dir ,'Data')
-    figure_folder = os.path.join( main_dir ,'Figures')
+    # Get absolute path and its parent directory
+    abs_path = os.path.abspath(args.pkl_path)
+    main_dir = os.path.dirname(abs_path)
+
+    data_folder = os.path.join( main_dir ,'sister_cell_correlation_study','Data')
+    figure_folder = os.path.join( main_dir, 'sister_cell_correlation_study' ,'Figures')
     
     ensure_directory_exists(data_folder)
     ensure_directory_exists(figure_folder)
     
     compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                                   load_data = args.load_data,
-                                  specific_dose = 25)
+                                  specific_dose = args.drug_dose)
     
     
 
