@@ -267,7 +267,7 @@ def plot_lineage(df, figure_folder):
             # print(df_dose.loc[sisters_ind,frames_number])
             group_per_dose [group] = dict_per_group
         group_total[dose] = group_per_dose
-    fig.savefig(os.path.join(figure_folder,'Figure_lineage.pdf'))
+    fig.savefig(os.path.join(figure_folder,'Figure_lineage.png'))
 
     return fig, axs, dict_lineage_cell
 
@@ -834,7 +834,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
            
            
            fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.png'))
-           fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pdf'))
+           fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.png'))
            with open(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pkl'), 'wb') as f:
                pickle.dump(fig_sc, f)
            
@@ -1016,7 +1016,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
            ax_c8[1].set_xlabel('of randomly chosen cell 1\n(among dividing cells)')
            ax_c8[1].set_ylabel('of randomly chosen cell 2')
            fig_c8.tight_layout()
-           fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.pdf'))
+           fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.png'))
            with open(os.path.join(figure_folder,f'C8_{int(dose)}.pkl'), 'wb') as f:
                pickle.dump(fig_c8, f)
        else:
@@ -1071,7 +1071,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                  
                  
                  fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.png'))
-                 fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pdf'))
+                 fig_sc.savefig(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.png'))
                  with open(os.path.join(figure_folder,f'Same_cell_comparison_c8_{int(dose)}.pkl'), 'wb') as f:
                      pickle.dump(fig_sc, f)
                  
@@ -1253,7 +1253,7 @@ def compare_sister_cells_material(path_to_pkl,figure_folder,data_folder,
                  ax_c8[1].set_xlabel('of randomly chosen cell 1\n(among dividing cells)')
                  ax_c8[1].set_ylabel('of randomly chosen cell 2')
                  fig_c8.tight_layout()
-                 fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.pdf'))
+                 fig_c8.savefig(os.path.join(figure_folder,f'C8_{int(dose)}.png'))
                  with open(os.path.join(figure_folder,f'C8_{int(dose)}.pkl'), 'wb') as f:
                      pickle.dump(fig_c8, f)
                
