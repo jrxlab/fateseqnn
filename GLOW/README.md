@@ -647,6 +647,21 @@ Select an existing feature or rerun **launch_cell_event_pipeline.py** to extract
 
 The possible channels that appear in **laucnh_read_jsons.py** are defined in [config_glow.ini](GLOW/config_glow.ini).
 
+4. (Optionnal)`{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}_{time resolved feature_name}.pkl` is not corrected (death time directly determined by cell-events pipeline). If a corrected pickle already exists 
+
+(`{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}_corrected.pkl`), you can run the following code in the same terminal to copy/paste death time from corrected pickle to the new pickle. It will generate 
+
+`{Date}_{LCM/M}_{CellLine_Clone_Drug}_EndFrame{XX}_{time resolved feature_name}_corrected.pkl`. 
+
+ 
+```sh
+python ScPARK/post_raw_data_processing/data_aggregation/attribute_death_time_from_other_pickle.py Absolute/path/to/DateOfExperiment_LCM_CellLine_CloneName_Drug_EndFrameXX_corrected.pkl) absolute/path/to DateOfExperiment_LCM_CellLine_CloneName_Drug_EndFrameXX_SelectedFeatureName.pkl. 
+```
+
+Ensure that the two pickles are from the same experiment or you will see the following ValueError 
+
+![attributedeathtime](GLOW/doc/images/attribute_death_time_from_other_pickle_error.png)
+
 #### Input of launch_read_jsons.py
 This script takes as input `metadataEndFrame{XX}.xlsx` of the experiment you want to extract a specific feature from.
 
