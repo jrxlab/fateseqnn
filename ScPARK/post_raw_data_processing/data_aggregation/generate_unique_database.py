@@ -65,6 +65,8 @@ def standardize_cell_line_name(cell_line):
         return 'SW837'
     elif cell_line_lower.startswith('hpaf'):
         return 'HPAFII'
+    elif cell_line_lower.startswith('mi'):
+        return 'MiaPACA'
     else:
         return cell_line  # Return the original
 
@@ -366,7 +368,7 @@ def _remove_duplicates(feats, lbls, uids, md, last_frame):
     return updated_features, updated_labels, updated_uids, updated_metadata
 
 
-def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name, last_frame, augment_data,last_frame_during_dataset_construction,
+def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name, last_frame, last_frame_during_dataset_construction,
                              C8_activity_phenotyping_features = ['slope_mean_four_last_frames','slope_max']):
     """
     Loads, filters, and preprocesses data from npz files and metadata, then splits into training and test datasets.
@@ -421,10 +423,7 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
     updated_features, updated_labels, updated_uids, updated_metadata = _remove_duplicates(filtered_features, filtered_labels,
                                                                            filtered_uids, filtered_metadata, last_frame)
 
-    if augment_data:
-        updated_features, updated_labels, updated_uids, updated_metadata = augment_training_data(updated_features, updated_labels,
-                                                                                                updated_uids, updated_metadata,
-                                                                                                last_frame)
+
     updated_features = updated_features[:, :last_frame * 23]
     updated_features = updated_features[:, :last_frame * 23]
 
@@ -497,6 +496,6 @@ if __name__ == "__main__":
     print('filter sheet: ',args.filter_criteria_xlsx_file)
     filter_criteria = read_filter_criteria(args.filter_criteria_xlsx_file)
     load_and_preprocess_data(path_to_analyzed_LCM_folder,root_directory, filter_criteria, args.name, last_frame=args.last_frame,
-                             augment_data=args.augment_data, last_frame_during_dataset_construction = last_frame_dataset,
+                              last_frame_during_dataset_construction = last_frame_dataset,
                              C8_activity_phenotyping_features = ['slope_max'])
 
