@@ -97,7 +97,7 @@ def write_cutoff_to_config_plot(config_path, last_frame):
     with open(config_path, 'w') as configfile:
         config.write(configfile)
 
-def _load_data(root_directory,last_frame_during_dataset_construction , existing_metadata=None, augment_data=False):
+def _load_data(root_directory,last_frame_during_dataset_construction , existing_metadata=None):
     """
     Loads all npz files that exist beneath the root directory, extracting features, labels, uids, and metadata
     and concatenating. Additionally, loads the most recent pkl file in each directory to get the phenotype
@@ -129,11 +129,7 @@ def _load_data(root_directory,last_frame_during_dataset_construction , existing_
                 elif file == f'dataset_fret_{last_frame_during_dataset_construction}.pkl':
                     pkl_path = os.path.join(subdir, file)
                     print('PKL path: ',pkl_path )
-            if augment_data:
-                load_data = npz_path and pkl_path
-            else:
-                # ignore everything under augmented directory when augment_data is false
-                load_data = npz_path and pkl_path and "augmented" not in subdir
+            load_data = npz_path and pkl_path and "augmented" not in subdir
     
             if load_data:
                 pkl_df = pd.read_pickle(pkl_path)
@@ -400,7 +396,6 @@ def load_and_preprocess_data(LCM_directory,root_directory, filter_criteria, name
         existing_uids = existing_data['uids']
         existing_metadata = pd.read_pickle(dataset_pkl_path)
     features, labels, uids, metadata = _load_data(LCM_directory, existing_metadata=existing_metadata,
-                                                  augment_data=augment_data,
                                                   last_frame_during_dataset_construction  = last_frame_during_dataset_construction )
     
        
