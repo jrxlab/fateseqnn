@@ -314,7 +314,7 @@ def _remove_duplicates(feats, lbls, uids, md, last_frame):
     #uids = uids[death_time_condition.values]
 
     # Remove entries with NaN in death time (discarded cells)
-    nan_mask = np.isnan(md['Death Time']).any(axis=1)
+    nan_mask = np.isnan(md['Death Time'])
     feats = feats[~nan_mask, :]
     lbls = lbls[~nan_mask]
     uids = uids[~nan_mask]
