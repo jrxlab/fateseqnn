@@ -348,11 +348,11 @@ navigate to the scripts directory, find the script you want to run (e.g. `readJs
 
 ## Authors and contributions
 
-- **[Marielle Pere](https://gitlab.inria.fr/mpere)** developed the reporting and microdissection modules, contributed to the automated tests, and wrote most of the repository documentation. She also developed the remaining image-processing and analysis workflow from scratch, in collaboration with Benjamin Bian and Marina Moureau-Barbato, starting from the microscope-generated data.
+- **[Marielle Pere](https://gitlab.inria.fr/mpere)** developed the reporting and microdissection modules, including the remaining image-processing steps required for microdissection. She contributed to the automated tests and wrote most of the repository documentation. She developed this workflow from scratch, in collaboration Benjamin Bian and Marina Moureau-Barbato, starting from the microscope-generated data.
 
 - **[Neva Cherniavsky](https://gitlab.inria.fr/neva.cherniavsky)** designed the software architecture, developed the graphical user interfaces, integrated the modified cell-events-pipeline, and developed the data_aggregation module. She also trained the convolutional neural network used to classify cells as sensitive or tolerant and established the automated test suite.
 
-- **Kelian Bonhomme(https://gitlab.inria.fr/kbonhomm)** developed the RNA-sequencing analysis workflow.
+- **[Kelian Bonhomme](https://gitlab.inria.fr/kbonhomm)** developed the RNA-sequencing analysis workflow.
 
 - **Benjamin Bian** and **Marina Moureau-Barbato** contributed to the generation of the datasets used for testing and validating the pipeline.
 
