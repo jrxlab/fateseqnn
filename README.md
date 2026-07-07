@@ -344,3 +344,28 @@ navigate to the scripts directory, find the script you want to run (e.g. `readJs
   Then look at the output of the failed job (remember, the failed job is 9102)
 
   `cat *9102*`
+
+
+## Authors and contributions
+
+- **[Marielle Pere](https://gitlab.inria.fr/mpere)** developed the reporting and microdissection modules, contributed to the automated tests, and wrote most of the repository documentation. She also developed the remaining image-processing and analysis workflow from scratch, in collaboration with Benjamin Bian and Marina Moureau-Barbato, starting from the microscope-generated data.
+
+- **[Neva Cherniavsky](https://gitlab.inria.fr/neva.cherniavsky)** designed the software architecture, developed the graphical user interfaces, integrated the modified cell-events-pipeline, and developed the data_aggregation module. She also trained the convolutional neural network used to classify cells as sensitive or tolerant and established the automated test suite.
+
+- **Kelian Bonhomme(https://gitlab.inria.fr/kbonhomm)** developed the RNA-sequencing analysis workflow.
+
+- **Benjamin Bian** and **Marina Moureau-Barbato** contributed to the generation of the datasets used for testing and validating the pipeline.
+
+- **[Jeremie Roux](https://gitlab.inria.fr/jroux)** supervised the work and serves as laboratory director and code maintainer.
+
+### Integrated cell-events pipeline
+
+FateSeqNN integrates a [modified version of the cell-events-pipeline](https://gitlab.inria.fr/neva.cherniavsky/cell-events-pipeline).
+
+- **Asma Chalabi** prepared and curated the training dataset used by the cell-events-pipeline, trained the U-Net model used for image segmentation, and parameterized the filters used for cell phenotyping. A detailed description is available in her [PhD thesis](https://theses.fr/279971583).
+
+- The modified repository was adapted from Eric Debreuve’s [original cell-events-pipeline](https://src.koda.cnrs.fr/eric.debreuve/cell-events-pipeline/-/blob/main/), which was forked in April 2024. The overall architecture of the original pipeline was retained.
+
+- The image-processing approach was originally inspired by the work of [Roux et al.](https://doi.org/10.15252/msb.20145584).
+
+--
