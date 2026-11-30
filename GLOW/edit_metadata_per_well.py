@@ -1,11 +1,58 @@
 from datetime import datetime
-from aicsimageio import AICSImage
 import tkinter as tk
 from tkinter import filedialog, ttk, messagebox
 import pandas as pd
 import os
 import re
 import configparser
+
+# TIFF files produced by organise_imagexpress.py, e.g.
+#   20261126_LCM_CDDP-01-Scene-3-P3-E05.tif
+# base = 20261126_LCM_CDDP, scene = 3, position = P3, well = E05
+TIF_NAME_RE = re.compile(
+    r'^(?P<base>.+?)-\d+-Scene-(?P<scene>\d+)-(?P<position>P\d+)-(?P<well>[A-Za-z]\d{1,2})\.tiff?$',
+    re.IGNORECASE,
+)
+
+
+def detect_file_type(folder_path):
+    """
+    Look at the selected folder and decide which kind of data it holds.
+    Returns (file_type, files) with file_type in 'czi', 'tif', 'subdir' or None.
+    """
+    entries = os.listdir(folder_path)
+
+    czi_files = sorted(f for f in entries if f.lower().endswith('.czi'))
+    if czi_files:
+        return 'czi', czi_files
+
+    all_tifs = [f for f in entries if f.lower().endswith(('.tif', '.tiff'))]
+    tif_files = [f for f in all_tifs if TIF_NAME_RE.match(f)]
+    if tif_files:
+        # sort by scene number so positions appear as 1, 2, 3, ... 10 (not 1, 10, 2)
+        tif_files.sort(key=lambda f: int(TIF_NAME_RE.match(f).group('scene')))
+        ignored = sorted(set(all_tifs) - set(tif_files))
+        if ignored:
+            print(f'{len(ignored)} .tif ignored (name does not match '
+                  f'{{name}}-01-Scene-N-PN-{{Well}}.tif): {ignored[:5]}')
+        return 'tif', tif_files
+    if all_tifs:
+        messagebox.showerror(
+            "Error",
+            f"{len(all_tifs)} .tif files found but none is named like "
+            "'{date}_{exp}_{drug}-01-Scene-N-PN-{Well}.tif'.\n"
+            "Run organise_imagexpress.py on the raw folder first.")
+        return None, []
+
+    subdirectories = sorted(d for d in entries
+                            if os.path.isdir(os.path.join(folder_path, d))
+                            and '_treat' in d)
+    if subdirectories:
+        return 'subdir', subdirectories
+
+    return None, []
+
+
 def clear_all():
     # Clear the dataframes and UI widgets
     global df
@@ -61,6 +108,21 @@ def disable_elements():
     save_button.config(state=tk.DISABLED)
     save_entry.config(state=tk.DISABLED)
 
+
+def add_position(filename, folder_path, well, position):
+    """Add one image (one position) to df, and its well to well_df if new."""
+    metadata = {
+        "Filename": filename,
+        "Folder": folder_path,
+        "Well": well,
+        "Position": position
+    }
+    df.loc[len(df)] = metadata
+
+    if well not in well_df["Well"].values:
+        well_df.loc[len(well_df)] = [well, "", "", "", "", "", "", "", "", "", ""]
+
+
 def open_folder():
     clear_all()
     # Directory for default file selection
@@ -78,61 +140,48 @@ def open_folder():
     
     
     if folder_path:
-        czi_files = [f for f in os.listdir(folder_path) if f.lower().endswith('.czi')]
-        use_sub_dirs = False
-        if not czi_files:
-            # Updated to check for subdirectories
-            subdirectories = [d for d in os.listdir(folder_path)
-                              if os.path.isdir(os.path.join(folder_path, d))
-                              and '_treat' in d]
+        # 1. Find out whether the folder holds .czi, .tif or "_treat" subfolders
+        file_type, files = detect_file_type(folder_path)
+        if file_type is None:
+            if not files:
+                messagebox.showerror("Error", "No .czi, no .tif and no suitable subdirectories found in the selected folder!")
+            return
+        print(f'Detected file type: {file_type} ({len(files)} files)')
 
-            if not subdirectories:
-                messagebox.showerror("Error", "No .czi files and no suitable subdirectories found in the selected folder!")
-                return
-            else:
-                czi_files = subdirectories
-                use_sub_dirs = True
-
-        index = czi_files[0].lower().find('_treat')
-        save_folder_path = czi_files[0][:index]
+        # 2. Default save folder name
+        if file_type == 'tif':
+            # 20261126_LCM_CDDP-01-Scene-3-P3-E05.tif -> 20261126_LCM_CDDP
+            save_folder_path = TIF_NAME_RE.match(files[0]).group('base')
+        else:
+            index = files[0].lower().find('_treat')
+            save_folder_path = files[0][:index]
         save_entry.config(state=tk.NORMAL)
         save_entry.insert(0, save_folder_path)
-        if use_sub_dirs:
-            for subdir in czi_files:
+
+        # 3. Read well and position of every file
+        if file_type == 'tif':
+            for tif_file in files:
+                m = TIF_NAME_RE.match(tif_file)
+                well = m.group('well').upper()
+                position = m.group('position')  # e.g. "P3", same format as for .czi
+                add_position(tif_file, folder_path, well, position)
+
+        elif file_type == 'subdir':
+            for subdir in files:
                 # Extracting metadata from the subdirectory name
                 parts = subdir.split('-')
                 position = parts[4]  # Assuming position is the third part
                 well = parts[5][:-4]  # Assuming well is the second part
                 index2 = subdir.find('.czi')
-              
-                metadata = {
-                    "Filename": subdir[:index2+4],
-                    "Folder": folder_path,
-                    "Well": well,
-                    "Position": position
-                }
-                df.loc[len(df)] = metadata
+                add_position(subdir[:index2+4], folder_path, well, position)
 
-                # Check if the well is already in well_df
-                if well not in well_df["Well"].values:
-                    well_df.loc[len(well_df)] = [well, "", "", "", "", "", "", "", "", "", ""]
-        else:
-            for czi_file in czi_files:
+        else:  # czi
+            # Imported only here so the GUI also works for .tif without aicsimageio
+            from aicsimageio import AICSImage
+            for czi_file in files:
                 img = AICSImage(os.path.join(folder_path, czi_file))
                 position, well = img.current_scene.split("-")
-
-                # Initialize the metadata dictionary
-                metadata = {
-                    "Filename": czi_file,
-                    "Folder": folder_path,
-                    "Well": well,
-                    "Position": position
-                }
-                df.loc[len(df)] = metadata
-
-                # Check if the well is already in well_df
-                if well not in well_df["Well"].values:
-                    well_df.loc[len(well_df)] = [well, "", "", "", "", "", "", "", "", "", ""]
+                add_position(czi_file, folder_path, well, position)
 
         # Check for metadata.txt
         metadata_path = os.path.join(folder_path, "metadata.txt")
