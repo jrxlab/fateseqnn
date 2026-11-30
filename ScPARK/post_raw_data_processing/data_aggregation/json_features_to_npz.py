@@ -85,7 +85,7 @@ def get_corrected_pkl_path(metadata_path):
                 list_end_frame = [int(f.split('EndFrame')[1]) for f in sorted(os.listdir(result_path)) if f.startswith('20') and '.' not in f and 'EndFrame' in f]
                 end_frame = np.max(list_end_frame)
                 if end_frame:
-                    return [p for p in list_pkl if str(end_frame) in p][0]
+                    return [p for p in list_pkl if f'EndFrame{end_frame}' in os.path.basename(p)][0]
                 else:
                     return None
         else:
@@ -101,6 +101,7 @@ def find_metadata_file(folder_path):
     search_pattern = os.path.join(folder_path, 'metadata_EndFrame*.xlsx')
     
     metadata_files = glob.glob(search_pattern)
+    print('Folder : ',folder_path)
 
     if len(metadata_files) == 0:
         raise FileNotFoundError("No metadata file matching 'metadata_EndFrameXXX.xlsx' found.")
@@ -113,13 +114,13 @@ def find_metadata_file(folder_path):
         
         # get cell-events-pipelines position folder
         print(folder_path)
-        print('list : ',[f.split('EndFrame')[1] for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f])
-        list_end_frame = [int(f.split('EndFrame')[1]) for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f]
+        print('list : ',[f.split('EndFrame')[1] for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f and 'EndFrame' in f])
+        list_end_frame = [int(f.split('EndFrame')[1]) for f in sorted(os.listdir(folder_path)) if f.startswith('20') and '.' not in f and 'EndFrame' in f]
         print('list end frame',list_end_frame)
         end_frame = np.max(list_end_frame)
         if end_frame:
             
-            corresponding_metadata =   [m for m in metadata_files if str(end_frame) in m]
+            corresponding_metadata =   [m for m in metadata_files if os.path.basename(m) == f'metadata_EndFrame{end_frame}.xlsx']
             print(f'{corresponding_metadata[0]} returned.')
             return  corresponding_metadata[0]
         else:
@@ -285,8 +286,8 @@ def get_final_time_frame_for_phenotype_prediction():
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     # print( config_glow_file)
-    config_glow.read(os.path.join(current_folder, config_glow_file))
-    config_glow.read(config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file), encoding='utf-8')
+    config_glow.read(config_glow_file, encoding='utf-8')
     final_time_frame = config_glow.getint('PhenotypePrediction','final_time_frame')
   
     return final_time_frame
@@ -312,6 +313,3 @@ if __name__ == "__main__":
     np.savez_compressed(os.path.join(folder_path, f'dataset_{final_time_frame}.npz'),
                         features=np.vstack(features), labels=np.array(labels), uids=np.array(uids))
     metadata.to_pickle(os.path.join(folder_path, f'dataset_fret_{final_time_frame}.pkl'))
-
-
-

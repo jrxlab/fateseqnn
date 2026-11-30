@@ -72,6 +72,7 @@ def open_folder():
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     config_glow.read(os.path.join(current_folder, config_glow_file))
+    print(os.path.join(current_folder, config_glow_file))
     default_folder = config_glow.get('Paths','default_raw_data_folder')  
     folder_path = filedialog.askdirectory(initialdir = default_folder)
     
@@ -380,6 +381,7 @@ def edit_metadata(event):
     if not additional_treatment_displayed:
         save_meta_button.grid(row=7, column=0, pady=10, columnspan=2)
 
+    edit_win.wait_visibility()  # wait until the window is actually on screen
     edit_win.grab_set()
     root.wait_window(edit_win)
 
@@ -484,7 +486,8 @@ def save_to_excel():
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
      
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        base_dir = config_glow.get('Paths','default_saving_folder')  
+        base_dir = config_glow.get('Paths','default_saving_folder') 
+        print("hahahaha",base_dir) 
 
 
         #folder_name = f"{formatted_date}_{assay_str}_{cell_line_str}_{clone_str}_{drug_str}_{time_str}"

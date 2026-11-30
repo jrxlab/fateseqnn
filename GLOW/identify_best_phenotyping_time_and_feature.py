@@ -59,6 +59,7 @@ def ask_repository():
     tk.Button(dialog, text="Create New Repository", command=create_new, width=30).pack(pady=5)
 
     dialog.transient(root)
+    dialog.wait_visibility()
     dialog.grab_set()
     root.wait_window(dialog)
     return repo_path
@@ -88,6 +89,7 @@ def create_excel_and_run():
     
         tk.Button(dialog, text="OK", command=on_ok).pack(pady=5)
         dialog.transient(root)
+        dialog.wait_visibility()
         dialog.grab_set()
         root.wait_window(dialog)
         

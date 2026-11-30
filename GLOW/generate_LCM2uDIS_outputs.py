@@ -79,7 +79,7 @@ class ConfigGUI(tk.Tk):
         self.root = root
         self.vars = {}
         self.config = configparser.ConfigParser()
-        self.config.read(default_config_path)  # Read config file
+        self.config.read(default_config_path, encoding='utf-8')  # Read config file
 
         # Main frame to contain the canvas and scrollbar
         self.main_frame = ttk.Frame(self.root)
@@ -120,17 +120,23 @@ class ConfigGUI(tk.Tk):
 
 
         # Bind window close event to properly exit
-        self.root.protocol("WM_DELETE_WINDOW", self._close_window)
+        self.root.protocol("WM_DELETE_WINDOW", self._close_app)
         self._close_window()
-     
-    
-        
+
+
+
     def _close_window(self):
         # pass
         try:
             self.destroy()
         except tk.TclError:
             pass  # window already destroyed
+
+    def _close_app(self):
+        try:
+            self.root.destroy()
+        except tk.TclError:
+            pass
 
     def _on_frame_resize(self, event):
         """
@@ -270,7 +276,7 @@ class ConfigGUI(tk.Tk):
                     combo.set(value)  # Set the current value
                     combo.grid(row=row_num, column=1, padx=5, pady=5, sticky="ew")
                     self.vars[f"{section}__{key}"] = combo
-               
+
                 elif key.startswith('ranking_feature'):
                     combo = ttk.Combobox(outer_frame,
                                          values=['slope_max', 'k', 'slope_mean_four_last_frames', 'NN_confidence'],
@@ -303,10 +309,15 @@ class ConfigGUI(tk.Tk):
             progress (int): The progress percentage to be displayed on the progress bar.
             message (str): The text message to be displayed alongside the progress bar.
         """
-        # Update the progress bar value
-        self.progress_bar['value'] = progress
-        # Update the label text
-        self.progress_label.config(text=message)
+        print(f"[{progress}%] {message}", flush=True)
+        try:
+            # Update the progress bar value
+            self.progress_bar['value'] = progress
+            # Update the label text
+            self.progress_label.config(text=message)
+            self.progress_window.update()
+        except (tk.TclError, AttributeError):
+            pass
 
     def _run_long_task(self, new_excel_file, config_path,progress_callback):
         """
@@ -321,20 +332,20 @@ class ConfigGUI(tk.Tk):
             group_by (str): The column name used to group data in the plot.
             progress_callback (function): The callback function to update progress.
         """
-       
+
         # Call the long-running interactive plot function with the progress callback
         is_true = launch_lcmm_post_cell_event_pipeline(new_excel_file, config_path,
                                                          progress_callback )
         if progress_callback and is_true:
             progress_callback(100, 'Tous les scripts ont été exécutés avec succès.')
         return is_true
-            
+
         # # After the task is complete, close the progress window and show the main GUI
         # self.root.after(30, self.progress_window.destroy)
         # self.root.after(30, self.root.destroy)
-       
-        
-   
+
+
+
 
     def _create_report(self):
         """
@@ -368,9 +379,15 @@ class ConfigGUI(tk.Tk):
             config_glow_file = "GLOW/config_glow.ini"
         # Get configuration for processing trajectories
         config_glow = configparser.ConfigParser()
-        config_glow.read(os.path.join(current_folder, config_glow_file))
+        config_glow.read(os.path.join(current_folder, config_glow_file), encoding='utf-8')
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
-        default_folder = config_glow.get('Paths','default_saving_folder')  
+        default_folder = config_glow.get('Paths','default_saving_folder')
+        if not os.path.isdir(default_folder):
+            messagebox.showwarning(
+                "Folder not found",
+                f"The default folder from config_glow.ini is not visible:\n{default_folder}\n\n"
+                "If you are using Docker, check that it is mounted in docker-compose.yml.")
+            default_folder = os.getcwd()
         # default_folder = os.path.join('/mnt', 'nas', '02_Analyzed_data', 'Image_analysis', '2025')
         new_excel_file = filedialog.askopenfilename(initialdir=default_folder, filetypes=[('Metadata...EndFrame', '*.xlsx')])
         if not  new_excel_file:
@@ -381,12 +398,16 @@ class ConfigGUI(tk.Tk):
 
         # Path to the config_plot.ini file in the same directory as the pkl file
         config_path = os.path.join(pkl_dir, 'config_uDIS_plot.ini')
-        
-  
+
+
         # Check if config_plot.ini already exists in the directory
         if not os.path.exists(config_path):
+            if not os.access(pkl_dir, os.W_OK):
+                messagebox.showerror("Error", f"Cannot write to the folder:\n{pkl_dir}")
+                return False
+
             # Save the updated config in that directory
-            with open(config_path, 'w') as configfile:
+            with open(config_path, 'w', encoding='utf-8') as configfile:
                 self.config.write(configfile)
 
             # Get the value for 'Group by' variable from the GUI (assuming it's stored in self.vars)
@@ -409,15 +430,20 @@ class ConfigGUI(tk.Tk):
             # Create and pack the label below the progress bar
             self.progress_label = ttk.Label(self.progress_frame, text="Starting...", width=30)
             self.progress_label.pack(fill=tk.X)
+            self.progress_window.update()
 
             # # Start the long-running task in a separate thread
             # # threading.Thread(target=self._run_long_task, args=( new_excel_file,
             #                                                     config_path,
             #                                                     self._update_progress),daemon=True).start()
-            launch_lcmm_post_cell_event_pipeline(new_excel_file, 
-                                                                      config_path,
-                                                             progress_callback =  self._update_progress)
-            
+            try:
+                launch_lcmm_post_cell_event_pipeline(new_excel_file,
+                                                     config_path,
+                                                     progress_callback =  self._update_progress)
+            except Exception as error:
+                messagebox.showerror("Error", f"The report generation failed:\n{error}")
+                raise
+
             # print(new_excel_file,config_path,self._update_progress)
             self._close_window()
             # lcmm_post_cell_events_pipeline.launch_lcmm_post_cell_event_pipeline(new_excel_file, config_path,
@@ -434,11 +460,11 @@ class ConfigGUI(tk.Tk):
             # self.root.after(10, self.root.destroy())
             sys.exit(0)
             return True
-        
+
         else:
             messagebox.showerror("Error", "Move or delete existing file " + config_path)
             return False
-    
+
 if __name__ == "__main__":
     # Main window
     root = tk.Tk()
@@ -446,9 +472,7 @@ if __name__ == "__main__":
     root.title("Generate LCM2uDIS Outputs (html report + palm coordinates)")  # Set the title of the window
     app = ConfigGUI(root)
     root.mainloop()
-    input("Press Enter to close the terminal...")
+    if sys.stdin.isatty() and not os.path.exists("/.dockerenv"):
+        input("Press Enter to close the terminal...")
     # root.quit()  # Stop the Tkinter event loop
     # root.destroy()  # Destroy the root window (this closes the window)
-
-
-

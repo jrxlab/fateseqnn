@@ -16,11 +16,12 @@ from tkinter import filedialog, simpledialog, messagebox
 import pandas as pd
 import os
 import subprocess
+import shutil
 import numpy as np
 from datetime import datetime
 import configparser
 # Import the function
-from ScPARK.post_raw_data_processing.report_generation.comparison_across_experiments.compare_LCM_conditions_plot import generate_comparative_html_report
+#from ScPARK.post_raw_data_processing.report_generation.comparison_across_experiments.compare_LCM_conditions_plot import generate_comparative_html_report
 
 def get_analyzed_LCMM_folder():
     home_dir = os.environ.get('HOME', "~")
@@ -32,13 +33,16 @@ def get_analyzed_LCMM_folder():
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     
-    config_glow.read(os.path.join(current_folder, config_glow_file))
-    config_glow.read(config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file), encoding='utf-8')
+    config_glow.read(config_glow_file, encoding='utf-8')
     analyzed_LCMM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
     return analyzed_LCMM_folder
 
 def find_folders_starting_with(starting_folder_name, search_root='.'):
     matching_folders = []
+    if not os.path.isdir(search_root):
+        print(f'Folder not found: {search_root}')
+        return matching_folders
     for folder in os.listdir(search_root):
             if folder.startswith(starting_folder_name):
                 full_path = os.path.join(search_root, folder)
@@ -72,6 +76,11 @@ def read_lcmm_excel_and_generate_sending_sheet(excel_path):
     final_df = pd.DataFrame()
     # for each date, 
     for date in lcmm_exp_list_date_pdf.Date:
+        parsed_date = pd.to_datetime(date, errors='coerce')
+        if pd.isna(parsed_date):
+            print(f'Skipped (not a date): {date}')
+            continue
+        date = parsed_date.strftime('%Y-%m-%d')
         year = date[:4]
         year_folder = os.path.join(analyzed_LCMM_folder,year)
         starting_folder_name = date.replace('-','')+'_LCMM'
@@ -94,6 +103,18 @@ def read_lcmm_excel_and_generate_sending_sheet(excel_path):
         else:
             print(f'No corresponding folder to {date} in {year_folder}.')               
     return final_df
+
+def open_with_default_application(file_path):
+    if shutil.which('xdg-open') is None:
+        return False
+    try:
+        process = subprocess.Popen(['xdg-open', file_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        return False
+    try:
+        return process.wait(timeout=5) == 0
+    except subprocess.TimeoutExpired:
+        return True
 
 def ask_repository():
     """Ask user to select or create a repository."""
@@ -128,6 +149,7 @@ def ask_repository():
     tk.Button(dialog, text="Create New Repository", command=create_new, width=30).pack(pady=5)
 
     dialog.transient(root)
+    dialog.wait_visibility()
     dialog.grab_set()
     root.wait_window(dialog)
     return repo_path
@@ -160,6 +182,7 @@ def create_excel_and_run():
     
         tk.Button(dialog, text="OK", command=on_ok).pack(pady=5)
         dialog.transient(root)
+        dialog.wait_visibility()
         dialog.grab_set()
         root.wait_window(dialog)
         
@@ -191,8 +214,11 @@ def create_excel_and_run():
         # Open Excel to let user fill data
         
         # subprocess.Popen(f'start "" "{excel_path}"', shell=True)
-        subprocess.run(['xdg-open',f"{excel_path}"])
-        messagebox.showinfo("Edit Excel", f"Please fill the Excel file:\n{excel_path}\n\nSave it!\n\nClick OK when you're done and Excel is closed.")
+        if open_with_default_application(excel_path):
+            how_to_open = ""
+        else:
+            how_to_open = "Open it on your computer (for example from the file manager), fill it in, then "
+        messagebox.showinfo("Edit Excel", f"Please fill the Excel file:\n{excel_path}\n\n{how_to_open}Save it!\n\nClick OK when you're done and Excel is closed.")
 
         # Read back to ensure it's not empty
         df_check = pd.read_excel(excel_path)
@@ -205,10 +231,11 @@ def create_excel_and_run():
         # save excel
         parent_folder_path = os.path.dirname(excel_path)
         parent_folder_name = os.path.basename(parent_folder_path)
-        cell_info_df.to_excel(os.path.join(parent_folder_path,parent_folder_name+f"{current_date}_{current_time}_cell_info.xlsx"), index = False)
+        output_path = os.path.join(parent_folder_path,parent_folder_name+f"{current_date}_{current_time}_cell_info.xlsx")
+        cell_info_df.to_excel(output_path, index = False)
         
 
-        messagebox.showinfo("Success", "Order sheet generated successfully.")
+        messagebox.showinfo("Success", f"Order sheet generated successfully:\n{output_path}")
         
         # Close the GUI window
         root.destroy()

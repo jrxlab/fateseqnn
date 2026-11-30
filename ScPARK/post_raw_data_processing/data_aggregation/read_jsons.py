@@ -13,11 +13,46 @@ def parse_arguments():
     parser.add_argument('path_to_excel', help='Path to the Excel metadata file')
     parser.add_argument('--feature', help='Feature to use for trajectories', default="avg(CFP⊖bckgnd÷YFP⊖bckgnd)")
     parser.add_argument('--cell_events_from_file', help='Path to the cell events file')
+    parser.add_argument('--death_from_pickle', action='store_true',
+                        help="Take death times from the pkl with the most 'corrected' in its name")
 
     return parser.parse_args()
 
+
+def find_most_corrected_pickle(folder, preferred_prefix):
+    candidates = [f for f in os.listdir(folder) if f.endswith('.pkl') and 'corrected' in f]
+    if not candidates:
+        return None
+    max_count = max(f.count('corrected') for f in candidates)
+    best = [f for f in candidates if f.count('corrected') == max_count]
+    if len(best) > 1:
+        exact_name = preferred_prefix + '_' + '_'.join(['corrected'] * max_count) + '.pkl'
+        if exact_name in best:
+            return os.path.join(folder, exact_name)
+        same_experiment = [f for f in best if f.startswith(preferred_prefix)]
+        if same_experiment:
+            best = same_experiment
+        best.sort(key=lambda f: os.path.getmtime(os.path.join(folder, f)), reverse=True)
+        print(f"Several pkl have {max_count} 'corrected' in their name: {best}. Using the most recent one.")
+    return os.path.join(folder, best[0])
+
+
+def load_death_times_from_pickle(pickle_path):
+    pickle_df = pd.read_pickle(pickle_path)
+    return {
+        (str(position), str(cell_id)): death_time
+        for position, cell_id, death_time in zip(pickle_df['Position'],
+                                                 pickle_df['Original Cell ID'],
+                                                 pickle_df['Death Time'])
+    }
+
+
 if __name__ == "__main__":
     args = parse_arguments()
+
+    if args.death_from_pickle and args.cell_events_from_file:
+        print("Error: --death_from_pickle and --cell_events_from_file cannot be used together.")
+        sys.exit(1)
 
     # Load metadata from Excel passed as the first argument
     metadata_path = args.path_to_excel
@@ -67,6 +102,22 @@ if __name__ == "__main__":
         output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'_' + args.feature +'.pkl'
     else:
         output_file_path = result_path[:treat_index] + result_path[endframe_index:] +'.pkl'
+
+    pickle_death_times = None
+    if args.death_from_pickle:
+        pkl_prefix = result_path[:treat_index] + result_path[endframe_index:]
+        pickle_folder = os.path.dirname(pkl_prefix)
+        death_pickle_path = find_most_corrected_pickle(pickle_folder, os.path.basename(pkl_prefix))
+        if death_pickle_path is None:
+            print(f"Error: --death_from_pickle was given but no pkl with 'corrected' in its name was found in {pickle_folder}")
+            sys.exit(1)
+        n_corrected = os.path.basename(death_pickle_path).count('corrected')
+        output_file_path = pkl_prefix + '_' + args.feature + '_' + '_'.join(['corrected'] * n_corrected) + '.pkl'
+        if os.path.abspath(death_pickle_path) == os.path.abspath(output_file_path):
+            print(f"Error: the pkl used for death times would be overwritten by the output: {output_file_path}")
+            sys.exit(1)
+        print(f"Death times are taken from: {death_pickle_path}")
+        pickle_death_times = load_death_times_from_pickle(death_pickle_path)
 
     for _, row in tqdm(metadata_df.iterrows(), total=metadata_df.shape[0], desc="Processing"):
         # Construct the feature_file_path
@@ -118,6 +169,15 @@ if __name__ == "__main__":
         # Create a dictionary from death_time_column for mapping
         # Map the death times to avg_CFP_by_YFP and insert it at position 1 in the DataFrame
         death_time_mapped = avg_CFP_by_YFP.index.map(death_time_column.to_dict())
+
+        if pickle_death_times is not None:
+            keys = [(str(row['Position']), str(cell_id)) for cell_id in avg_CFP_by_YFP.index]
+            n_found = sum(key in pickle_death_times for key in keys)
+            death_time_mapped = [pickle_death_times.get(key, json_death_time)
+                                 for key, json_death_time in zip(keys, death_time_mapped)]
+            print(f"Position {row['Position']}: {n_found}/{len(keys)} death times from the pkl, "
+                  f"{len(keys) - n_found} from the json")
+
         avg_CFP_by_YFP.insert(1, 'Death Time', death_time_mapped)
         
         avg_CFP_by_YFP.insert(1,'Centroid Last Frame', centroid.iloc[:, -1])

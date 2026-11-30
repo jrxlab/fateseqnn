@@ -10,6 +10,8 @@ Created on Mon Jul 15 16:37:51 2024
 # =============================================================================
 import pandas as pd
 import os
+import re
+import shutil
 import numpy as np
 import matplotlib.pyplot as plt
 import copy
@@ -36,8 +38,8 @@ def get_analyzed_LCM_folder():
     # Get configuration for processing trajectories
     config_glow = configparser.ConfigParser()
     print( config_glow_file)
-    config_glow.read(os.path.join(current_folder, config_glow_file))
-    config_glow.read(config_glow_file)
+    config_glow.read(os.path.join(current_folder, config_glow_file), encoding='utf-8')
+    config_glow.read(config_glow_file, encoding='utf-8')
     analyzed_LCM_folder = config_glow.get('Paths','path_to_analyzed_LCM_folder')
     return analyzed_LCM_folder
     
@@ -67,19 +69,24 @@ def get_corrected_pkl_path(result_path):
 
     '''
 
- 
-    list_corrected_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('corrected*.pkl') ]
-    
-    if len(list_corrected_pkl)>0 :
-       pkl_path =  longest_string(list_corrected_pkl)
-    else:
-       list_pkl = [os.path.join(result_path,f) for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith('20') ]
-       pkl_path =  longest_string(list_pkl)
+    list_pkl = [f for f in os.listdir(result_path) if f.endswith('.pkl') and f.startswith('20')]
+    list_corrected_pkl = [f for f in list_pkl if 'corrected' in f]
 
-    if os.path.exists(pkl_path):
-        return pkl_path
+    if len(list_corrected_pkl)>0 :
+        max_count = max(f.count('corrected') for f in list_corrected_pkl)
+        best = [f for f in list_corrected_pkl if f.count('corrected') == max_count]
+        without_feature = [f for f in best if re.search(r'EndFrame\d+(_corrected)+\.pkl$', f)]
+        candidates = without_feature if without_feature else best
+        pkl_name = min(candidates, key=len)
     else:
+        without_feature = [f for f in list_pkl if re.search(r'EndFrame\d+\.pkl$', f)]
+        pkl_name = longest_string(without_feature) if without_feature else longest_string(list_pkl)
+
+    if pkl_name is None:
         raise ValueError(f'No pkl in {result_path}')
+    pkl_path = os.path.join(result_path, pkl_name)
+    print(f'Pkl used: {pkl_path}')
+    return pkl_path
 
 def save_fig_as_html_and_open_it(fig, pathway_html_file):
     '''
@@ -99,6 +106,12 @@ def save_fig_as_html_and_open_it(fig, pathway_html_file):
     '''
     fig.write_html(pathway_html_file)
     webbrowser.open(pathway_html_file)
+
+def normalize_date(date):
+    parsed_date = pd.to_datetime(date, errors='coerce')
+    if pd.isna(parsed_date):
+        return None
+    return parsed_date.strftime('%Y-%m-%d')
 
 def get_parent_folder_pkl(date, analyzed_LCM_folder):
     year = date[:4]
@@ -139,7 +152,10 @@ def get_pkls(path_to_xl,analyzed_LCM_folder):
     nb_total_wells = 0
     for i,row in df_paths.iterrows():
         # print(row)
-        date = row['Date']
+        date = normalize_date(row['Date'])
+        if date is None:
+            print(f"Row {i + 2} skipped: '{row['Date']}' is not a date.")
+            continue
         
        
     
@@ -158,6 +174,7 @@ def get_pkls(path_to_xl,analyzed_LCM_folder):
                 df =  pd.read_pickle(pkl_path)
             else:
                 print(f'{pkl_path} does not exist, modify Specific Pickle row in .xlsx. Date {date} removed from analysis.')
+                continue
             
         if not type(row['Wells'])== str:
             wells_to_keep = df['Well'].drop_duplicates().to_list()
@@ -167,6 +184,8 @@ def get_pkls(path_to_xl,analyzed_LCM_folder):
             nb_total_wells +=len(wells_to_keep)
         dict_pkl[name_exp] = {'df':df, 'wells_to_keep':wells_to_keep}
         
+    if not dict_pkl:
+        raise ValueError(f'No valid experiment found in {path_to_xl}. Check the Date column and remove the example rows.')
     
     return dict_pkl, nb_total_wells
 def generate_first_page(dict_pkl):
@@ -184,12 +203,17 @@ def generate_comparative_html_report(path_to_xl, cutoff_time_list,
     
     # Generate first page of the report
     dict_fig = generate_first_page(dict_pkl)
+
+    output_path = Path(path_to_xl).parent
+    working_config_path = os.path.join(output_path, 'config_uDIS_plot' + additional_saving_name + '.ini')
+    shutil.copyfile(config_path, working_config_path)
+    config_path = working_config_path
     
     # Get original cutoff time
     # Create a ConfigParser object
     config = configparser.ConfigParser()
     # Read the config file
-    config.read(config_path)
+    config.read(config_path, encoding='utf-8')
     
     time_limit_cutoff_original = config.getint('TimeInMinutes', 'time_limit_cutoff')
     time_step = config.getint('TimeInMinutes', 'time_step')
@@ -202,7 +226,7 @@ def generate_comparative_html_report(path_to_xl, cutoff_time_list,
             config['TimeInMinutes']['time_limit_cutoff'] = str(cutoff_time)  # Replace 'new_value' with the desired value
 
             # Write the changes back to the config file
-            with open(config_path, 'w') as configfile:
+            with open(config_path, 'w', encoding='utf-8') as configfile:
                 config.write(configfile)
 
             print("Configuration updated successfully.")
@@ -233,7 +257,7 @@ def generate_comparative_html_report(path_to_xl, cutoff_time_list,
         config['TimeInMinutes']['time_limit_cutoff'] = str(time_limit_cutoff_original)  # Replace 'new_value' with the desired value
 
         # Write the changes back to the config file
-        with open(config_path, 'w') as configfile:
+        with open(config_path, 'w', encoding='utf-8') as configfile:
             config.write(configfile)
 
         print("Configuration updated successfully.")
@@ -242,8 +266,6 @@ def generate_comparative_html_report(path_to_xl, cutoff_time_list,
         
         
     # Create output html path
-    path = Path(path_to_xl)
-    output_path = path.parent
     path_to_html_report = os.path.join(
         output_path, 'phenotype_prediction_time_and_feature_comparative_report'+additional_saving_name+'.html')
     
@@ -488,9 +510,14 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
         # Remove dead cells and divided cells
         print(cutoff_time)
         print(list(df_pkl_analyzed['Death Time']))
-        df_pkl_analyzed = df_pkl_analyzed[df_pkl_analyzed['Death Time']*time_step>= cutoff_time]
+        df_pkl_analyzed = df_pkl_analyzed[pd.to_numeric(df_pkl_analyzed['Death Time'], errors='coerce')*time_step>= cutoff_time]
         print(list(df_pkl_analyzed['Death Time']))
         # df_pkl_analyzed = df_pkl_analyzed[df_pkl_analyzed['Death Time']> 0]
+
+        df_pkl_analyzed = df_pkl_analyzed.copy()
+        for feature in features_to_compare:
+            if feature in df_pkl_analyzed.columns:
+                df_pkl_analyzed[feature] = pd.to_numeric(df_pkl_analyzed[feature], errors='coerce')
         
         
         # print(list(df_pkl_analyzed.columns))
@@ -522,7 +549,7 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
       
         for feat_ind,feature in enumerate(features_to_compare):
             for well in list(df_pkl_analyzed['Well'].drop_duplicates()):
-                df_pkl_analyzed_per_well = df_pkl_analyzed[df_pkl_analyzed['Well'] == well]
+                df_pkl_analyzed_per_well = df_pkl_analyzed[df_pkl_analyzed['Well'] == well].copy()
                
                 df_pkl_analyzed_per_well.loc[:,'hover_text'] = 'W: '+\
                     df_pkl_analyzed_per_well.loc[:,'Well'].astype(str) +\
@@ -560,7 +587,7 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
                     df_outliers.loc[name_pkl.split('_')[0] + '-'+well+'-'+feature+'-'+'T','Outliers'] = nb_of_outlier_tol
                     presence_of_tol_outlier = True
                     
-                except ValueError  :
+                except (ValueError, TypeError):
                     nb_of_outlier_tol = "-"
                     df_outliers.loc[name_pkl.split('_')[0] + '-'+well+'-'+feature+'-'+'T','Outliers'] = 0
                     presence_of_tol_outlier = False
@@ -572,7 +599,7 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
                     nb_of_outlier_sen = sen_df[sen_df[feature]>s_threshold].shape[0]
                     df_outliers.loc[name_pkl.split('_')[0] + '-'+well+'-'+feature+'-'+'S','Outliers'] = nb_of_outlier_sen
                     presence_of_sen_outlier = True
-                except ValueError  :
+                except (ValueError, TypeError):
                     nb_of_outlier_sen = "-" 
                     df_outliers.loc[name_pkl.split('_')[0] + '-'+well+'-'+feature+'-'+'S','Outliers'] = 0
                     presence_of_sen_outlier = False
@@ -639,7 +666,7 @@ def generate_page_one_cutoff_time(dict_pkl, nb_wells, config_path,features_to_co
                 # add traj
                 config_features = configparser.ConfigParser()
                 # Read the config file
-                config_features.read(config_path)
+                config_features.read(config_path, encoding='utf-8')
                 time_step = \
                     config_features.getfloat('TimeInMinutes', 'time_step')
                 ind_cutoff = int(
@@ -741,4 +768,3 @@ if __name__ == "__main__":
                          config_path = config_path ,
                          features_to_compare = ['slope_max','slope_mean_four_last_frames','k'],
                          additional_saving_name  = '') #'k','slope_max','slope_mean_four_last_frames'
-    
