@@ -70,7 +70,7 @@ Type each command in a terminal and press Enter. Wait for each command to finish
 
 ## Requirements
 
-- A **Linux** computer (Ubuntu recommended) with a graphical desktop.
+- A **Linux** cluster (Ubuntu recommended) with a graphical desktop, with or without SLURM ( a computer is enough but the image analysis pipeline will run in sequential and will be slow).
 - About **50 GB** of free disk space.
 - **Docker Engine** installed: follow https://docs.docker.com/engine/install/ubuntu/
   (Docker Desktop is not supported: the graphical tools cannot open windows with it.)
