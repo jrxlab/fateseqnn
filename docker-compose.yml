@@ -2,14 +2,12 @@ services:
   app:
     image: ${FATESEQ_IMAGE:-mariellepere/fateseq:1.0}
     pull_policy: missing
-
     user: "${UID:-1000}:${GID:-1000}"
     group_add:
       - "${DOCKER_GID:-999}"
-
     network_mode: host
+    pid: host                          # required for munge/SLURM authentication
     working_dir: ${PWD}
-
     environment:
       - DISPLAY=${DISPLAY}
       - XAUTHORITY=/tmp/.Xauthority
@@ -17,19 +15,20 @@ services:
       - PYTHONUTF8=1
       - PYTHONPATH=${PWD}
       - FATESEQ_IMAGE=${FATESEQ_IMAGE:-mariellepere/fateseq:1.0}
-
     volumes:
       - ${PWD}:${PWD}
       - ${DATABASE_DIR}:${DATABASE_DIR}
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ${XAUTHORITY:-${HOME}/.Xauthority}:/tmp/.Xauthority:ro
       - /var/run/docker.sock:/var/run/docker.sock
-      # - /mnt/nas:/mnt/nas
-
+      - /mnt/nas:/mnt/nas
+      # SLURM
+      - /etc/slurm:/etc/slurm:ro
+      - /var/run/munge:/var/run/munge:ro
+      - /etc/munge:/etc/munge:ro
     stdin_open: true
     tty: true
     command: ["python", "-c", "print('Usage - docker compose run --rm app python <script.py>')"]
-
     # deploy:
     #   resources:
     #     reservations:
