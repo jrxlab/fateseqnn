@@ -1,6 +1,6 @@
 services:
   app:
-    image: ${FATESEQ_IMAGE:-mariellepere/fateseq:1.1}
+    image: ${FATESEQ_IMAGE:-mariellepere/fateseq:1.2}
     pull_policy: missing
     user: "${UID:-1000}:${GID:-1000}"
     group_add:
@@ -21,11 +21,18 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ${XAUTHORITY:-${HOME}/.Xauthority}:/tmp/.Xauthority:ro
       - /var/run/docker.sock:/var/run/docker.sock
-      - #/mnt/nas:/mnt/nas
+      - /mnt/nas:/mnt/nas
       # SLURM
       - /etc/slurm:/etc/slurm:ro
       - /var/run/munge:/var/run/munge:ro
       - /etc/munge:/etc/munge:ro
+      - /usr/bin/sbatch:/usr/bin/sbatch:ro
+      - /usr/bin/srun:/usr/bin/srun:ro
+      - /usr/bin/squeue:/usr/bin/squeue:ro
+      - /usr/bin/scancel:/usr/bin/scancel:ro
+      - /usr/lib/x86_64-linux-gnu/slurm-wlm:/usr/lib/x86_64-linux-gnu/slurm-wlm:ro
+      - /etc/passwd:/etc/passwd:ro
+      - /etc/group:/etc/group:ro
     stdin_open: true
     tty: true
     command: ["python", "-c", "print('Usage - docker compose run --rm app python <script.py>')"]
