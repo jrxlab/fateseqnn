@@ -12,6 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libglib2.0-0 \
         libtk8.6 \
         libtcl8.6 \
+        munge \          
+        libmunge-dev \   
     && rm -rf /var/lib/apt/lists/*
 
 # 1) Download complete copies of the packages that are broken in the venv,
