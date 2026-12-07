@@ -1,6 +1,6 @@
 # FateSeqNN
 
-**FateSeqNN** is a suite of software tools that automates cell-fate prediction and report generation for long-term live-cell microscopy (LCM) and laser microdissection (uDIS). Its purpose is to build a consistent single-cell multi-omic database of isogenic cancer cells responding to death ligands, pairing the time-resolved dynamics of a fluorescent apoptosis reporter, measured by live-cell imaging, with the forecasted drug response and the RNA-sequencing profile of the same cell, across human cancer cell lines.
+**FateSeqNN** is a suite of software tools that automates cell-fate prediction and report generation for long-term live-cell microscopy (LCM) and laser-capture microdissection (uDIS). Its purpose is to build a consistent single-cell multi-omic database of isogenic cancer cells responding to death ligands, pairing the time-resolved dynamics of a fluorescent apoptosis reporter, measured by live-cell imaging, with the forecasted drug response and the RNA-sequencing profile of the same cell, across human cancer cell lines.
 
 FateSeqNN automates and scales the [fate-seq](https://www.cell.com/cell-systems/fulltext/S2405-4712(20)30330-6) method for higher throughput and better reproducibility (fate-seq 2.0). fate-seq is a live-cell microscopy pipeline (with an associated [STAR Protocol](https://www.sciencedirect.com/science/article/pii/S2666166722004804)) that forecasts, before commitment, whether each cell is sensitive or tolerant to TRAIL (tumor-necrosis-factor-related apoptosis-inducing ligand) from its early caspase-8 activation dynamics, then isolates the predicted-sensitive and predicted-tolerant cells by laser-capture microdissection and sequences each one, building a unique single-cell multi-omic database. From these paired data, differentially expressed genes and candidate therapeutic co-targets are identified, to rationally design drug combinations with TRAIL that improve its efficacy.
 
@@ -444,6 +444,6 @@ FateSeqNN integrates a [modified version of the cell-events-pipeline](https://gi
 
 - **Asma Chalabi** prepared and curated the training dataset used by the cell-events-pipeline, trained the U-Net model used for image segmentation, and parameterized the filters used for cell phenotyping. A detailed description is available in her [PhD thesis](https://theses.fr/279971583).
 - The modified repository was adapted from Eric Debreuve’s [original cell-events-pipeline](https://src.koda.cnrs.fr/eric.debreuve/cell-events-pipeline/-/blob/main/), which was forked in April 2024. The overall architecture of the original pipeline was retained.
-- The image-processing approach was originally inspired by the work of [Roux et al.](https://doi.org/10.15252/msb.20145584).
+- The live-cell analysis approach was originally inspired from [Roux et al. 2015](https://doi.org/10.15252/msb.20145584).
 
 --
